@@ -62,10 +62,10 @@ top. As in Scratch, y grows upwards.
 
 | Scratch | Java |
 | --- | --- |
-| go to x: () y: () | `setPosition(x, y)` |
-| change x by () | `changeX(10)` |
-| set y to () | `setY(0)` |
-| x position | `getX()` |
+| :scratchblock[go to x: (0) y: (0)] | `setPosition(x, y)` |
+| :scratchblock[change x by (10)] | `changeX(10)` |
+| :scratchblock[set y to (0)] | `setY(0)` |
+| :scratchblock[(x position)] | `getX()` |
 
 ## Costumes
 
@@ -170,11 +170,11 @@ class Walker extends Sprite {
 
 | Scratch | Java |
 | --- | --- |
-| set size to () % | `setSize(50)` |
-| point in direction () | `setDirection(90)` |
-| turn ↻ () degrees | `turnRight(15)` |
-| point towards mouse-pointer | `pointTowardsMousePointer()` |
-| set rotation style | `setRotationStyle(RotationStyle.LEFT_RIGHT)` |
+| :scratchblock[set size to (50) %] | `setSize(50)` |
+| :scratchblock[point in direction (90)] | `setDirection(90)` |
+| :scratchblock[turn cw (15) degrees] | `turnRight(15)` |
+| :scratchblock[point towards [mouse-pointer v]] | `pointTowardsMousePointer()` |
+| :scratchblock[set rotation style [left-right v]] | `setRotationStyle(RotationStyle.LEFT_RIGHT)` |
 
 Move the mouse over the stage:
 

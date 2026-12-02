@@ -82,11 +82,11 @@ hide it or remove it. Otherwise one touch counts many times.
 
 | Scratch | Java |
 | --- | --- |
-| touching edge? | `isTouchingEdge()` |
-| if on edge, bounce | `ifOnEdgeBounce()` |
-| touching color []? | `isTouchingColor(new Color(255, 0, 0))` |
-| color [] is touching []? | `isColorTouchingColor(a, b)` |
-| distance to [] | `distanceToSprite(other)` |
+| :scratchblock[<touching [edge v]?>] | `isTouchingEdge()` |
+| :scratchblock[if on edge, bounce] | `ifOnEdgeBounce()` |
+| :scratchblock[<touching color [#ff0000]?>] | `isTouchingColor(new Color(255, 0, 0))` |
+| :scratchblock[<color [#ff0000] is touching [#0000ff]?>] | `isColorTouchingColor(a, b)` |
+| :scratchblock[(distance to [Sprite1 v])] | `distanceToSprite(other)` |
 
 ## Hitboxes
 

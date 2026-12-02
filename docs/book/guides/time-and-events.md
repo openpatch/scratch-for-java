@@ -117,11 +117,11 @@ right moment:
 
 | Scratch | Java |
 | --- | --- |
-| when [space] key pressed | `whenKeyPressed(KeyCode key)` |
-| when this sprite clicked | `whenClicked()` |
-| when I receive [message] | `whenIReceive(String message)` |
-| when backdrop switches to [] | `whenBackdropSwitches(String name)` |
-| when I start as a clone | `whenStartsAsClone()` |
+| :scratchblock[when [space v] key pressed] | `whenKeyPressed(KeyCode key)` |
+| :scratchblock[when this sprite clicked] | `whenClicked()` |
+| :scratchblock[when I receive [message v]] | `whenIReceive(String message)` |
+| :scratchblock[when backdrop switches to [night v]] | `whenBackdropSwitches(String name)` |
+| :scratchblock[when I start as a clone] | `whenStartsAsClone()` |
 
 The name and the parameter must be exactly right. Otherwise Java sees a new
 method of yours, and nobody calls it. Write `@Override` on the line above: then

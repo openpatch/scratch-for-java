@@ -79,9 +79,9 @@ something and return straight away, and `run()` carries on:
 
 | Block | In Java | How to find out that it is done |
 | --- | --- | --- |
-| `ask [] and wait` | `ask("...")` | `isAsking()` becomes false, see [Guess the Number](/tutorials/guess-the-number) |
-| `glide () secs to x: () y: ()` | `glide(1, 100, 0)` | `isGliding()` becomes false |
-| `say [] for () seconds` | `say("Hi!", 2)` | The speech bubble disappears by itself |
+| :scratchblock[ask [] and wait] | `ask("...")` | `isAsking()` becomes false, see [Guess the Number](/tutorials/guess-the-number) |
+| :scratchblock[glide (1) secs to x: (100) y: (0)] | `glide(1, 100, 0)` | `isGliding()` becomes false |
+| :scratchblock[say [Hi!] for (2) seconds] | `say("Hi!", 2)` | The speech bubble disappears by itself |
 
 If something should happen one after another, keep a variable that remembers
 which step you are at, and move on to the next step when the current one is done.

@@ -64,11 +64,11 @@ the editor to see them all.
 
 | Scratch | Java |
 | --- | --- |
-| mouse x, mouse y | `getMouseX()`, `getMouseY()` |
-| mouse down? | `isMouseDown()` |
-| when this sprite clicked | `whenClicked()` |
-| touching mouse-pointer? | `isTouchingMousePointer()` |
-| go to mouse-pointer | `goToMousePointer()` |
+| :scratchblock[(mouse x)] :scratchblock[(mouse y)] | `getMouseX()`, `getMouseY()` |
+| :scratchblock[<mouse down?>] | `isMouseDown()` |
+| :scratchblock[when this sprite clicked] | `whenClicked()` |
+| :scratchblock[<touching [mouse-pointer v]?>] | `isTouchingMousePointer()` |
+| :scratchblock[go to [mouse-pointer v]] | `goToMousePointer()` |
 
 `whenMouseClicked(MouseCode button)` is called for a click anywhere on the stage.
 `button` is `MouseCode.LEFT` or `MouseCode.RIGHT`.

@@ -43,10 +43,10 @@ class Coin extends Sprite {
 
 | Scratch | Java |
 | --- | --- |
-| start sound [] | `playSound("handleCoins")` |
-| stop all sounds | `stopAllSounds()` |
-| set volume to () % | `setVolume(50)` |
-| change volume by () | `changeVolume(-10)` |
+| :scratchblock[start sound [handleCoins v]] | `playSound("handleCoins")` |
+| :scratchblock[stop all sounds] | `stopAllSounds()` |
+| :scratchblock[set volume to (50) %] | `setVolume(50)` |
+| :scratchblock[change volume by (-10)] | `changeVolume(-10)` |
 
 `playSound` does nothing while the same sound is still playing. For a sound that
 may overlap itself, like quick shots, use `playSoundCopy("laser", 100)`, where 100 is the volume.

@@ -53,11 +53,11 @@ class Painter extends Sprite {
 
 | Scratch | Java |
 | --- | --- |
-| pen down, pen up | `getPen().down()`, `getPen().up()` |
-| set pen color to () | `getPen().setColor(255, 0, 0)` (red, green, blue) |
-| change pen color by () | `getPen().changeColor(10)` |
-| set pen size to () | `getPen().setSize(4)` |
-| erase all | `getPen().eraseAll()` or `eraseAll()` on the stage |
+| :scratchblock[pen down] :scratchblock[pen up] | `getPen().down()`, `getPen().up()` |
+| :scratchblock[set pen color to [#ff0000]] | `getPen().setColor(255, 0, 0)` (red, green, blue) |
+| :scratchblock[change pen (color v) by (10)] | `getPen().changeColor(10)` |
+| :scratchblock[set pen size to (4)] | `getPen().setSize(4)` |
+| :scratchblock[erase all] | `getPen().eraseAll()` or `eraseAll()` on the stage |
 
 The lines are drawn behind the sprites.
 
