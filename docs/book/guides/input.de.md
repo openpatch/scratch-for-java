@@ -1,0 +1,215 @@
+---
+name: Tastatur, Maus und Controller
+---
+
+# Tastatur, Maus und Controller
+
+Im Browser gilt: **Klicke zuerst auf die Bühne.** Erst dann bekommt sie die
+Tasten.
+
+## Tasten
+
+Es gibt zwei Arten, nach Tasten zu fragen:
+
+- `isKeyPressed(KeyCode.RIGHT)` in `run()` fragt: *Ist die Taste gerade
+  gedrückt?* Das brauchst du zum Laufen.
+- `whenKeyPressed(KeyCode key)` wird **einmal** pro Tastendruck aufgerufen. Das
+  brauchst du zum Springen, Schießen oder um ein Menü zu öffnen.
+
+:::onlineide{height="440px" libraries="scratch"}
+
+```java Keys.java
+
+void main() {
+  Window window = new Window(480, 360);
+  Stage stage = new Stage();
+  stage.addBackdrop("background");
+  stage.add(new Player());
+  window.setStage(stage);
+}
+
+class Player extends Sprite {
+  public Player() {
+    this.addCostume("alienGreen_stand");
+    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
+    this.setY(-80);
+  }
+
+  public void run() {
+    if (this.isKeyPressed(KeyCode.LEFT)) {
+      this.setDirection(-90);
+      this.move(4);
+    }
+    if (this.isKeyPressed(KeyCode.RIGHT)) {
+      this.setDirection(90);
+      this.move(4);
+    }
+  }
+
+  public void whenKeyPressed(KeyCode key) {
+    if (key == KeyCode.SPACE) {
+      this.say("Hopp!", 0.5);
+    }
+  }
+}
+```
+
+:::
+
+Namen der Tasten: `KeyCode.A` bis `KeyCode.Z`, `KeyCode.DIGIT_0` bis `DIGIT_9`,
+`LEFT`, `RIGHT`, `UP`, `DOWN`, `SPACE`, `ENTER`, `ESCAPE` und weitere. Tippe
+`KeyCode.` im Editor, um alle zu sehen.
+
+## Die Maus
+
+| Scratch | Java |
+| --- | --- |
+| :scratchblock[(Maus x-Position)] :scratchblock[(Maus y-Position)] | `getMouseX()`, `getMouseY()` |
+| :scratchblock[<Maustaste gedrückt?>] | `isMouseDown()` |
+| :scratchblock[Wenn diese Figur angeklickt wird] | `whenClicked()` |
+| :scratchblock[<wird [Mauszeiger v] berührt?>] | `isTouchingMousePointer()` |
+| :scratchblock[gehe zu [Mauszeiger v]] | `goToMousePointer()` |
+
+`whenMouseClicked(MouseCode button)` wird bei einem Klick irgendwo auf der Bühne
+aufgerufen. `button` ist `MouseCode.LEFT` oder `MouseCode.RIGHT`.
+
+:::onlineide{height="440px" libraries="scratch"}
+
+```java Catch.java
+
+void main() {
+  Window window = new Window(480, 360);
+  Stage stage = new Stage();
+  stage.setColor(40, 40, 70);
+  stage.add(new Gem());
+  window.setStage(stage);
+}
+
+class Gem extends Sprite {
+  private int points = 0;
+
+  public Gem() {
+    this.addCostume("gemBlue");
+    this.showVariable("Punkte", () -> points);
+  }
+
+  public void whenClicked() {
+    this.points = this.points + 1;
+    this.goToRandomPosition();
+  }
+}
+```
+
+:::
+
+## Controller
+
+Schließ einen Controller an und drücke eine Taste darauf. Dann findet das Spiel
+ihn. Die Namen sind die eines Xbox-Controllers: `A`, `B`, `X`, `Y`, `DPAD_UP`,
+`START`, …
+
+```java
+if (Gamepad.isButtonPressed(GamepadButton.A)) {
+  this.say("A!");
+}
+Vector2 stick = Gamepad.getStick(GamepadStick.LEFT); // x und y von -1 bis 1
+this.changeX(5 * stick.getX());
+```
+
+`whenGamepadButtonPressed(GamepadButton button)` funktioniert wie
+`whenKeyPressed`, in einer Figur oder Bühne mit `implements GamepadListener`.
+
+Die meisten Spiele brauchen das aber gar nicht. Aktionen erledigen Tastatur und
+Controller auf einmal.
+
+## Aktionen
+
+Eine Aktion gibt etwas, das der Spieler tut, einen Namen, zum Beispiel
+`"jump"`. Du ordnest ihr einmal Tasten und Controllerknöpfe zu. Danach fragt das
+Spiel nur noch nach dem Namen:
+
+:::onlineide{height="440px" libraries="scratch"}
+
+```java Jumper.java
+
+void main() {
+  Actions.bind("left", KeyCode.LEFT, KeyCode.A);
+  Actions.bind("left", GamepadAxis.LEFT_STICK_LEFT);
+  Actions.bind("right", KeyCode.RIGHT, KeyCode.D);
+  Actions.bind("right", GamepadAxis.LEFT_STICK_RIGHT);
+  Actions.bind("jump", KeyCode.SPACE, KeyCode.W);
+  Actions.bind("jump", GamepadButton.A);
+
+  Window window = new Window(480, 360);
+  Stage stage = new Stage();
+  stage.addBackdrop("background");
+  stage.add(new Jumper());
+  window.setStage(stage);
+}
+
+class Jumper extends Sprite implements ActionListener {
+  public Jumper() {
+    this.addCostume("alienGreen_stand");
+    this.setY(-80);
+  }
+
+  public void run() {
+    // -1 für links, 1 für rechts, dazwischen bei einem Stick
+    this.changeX(5 * Actions.getAxis("left", "right"));
+  }
+
+  public void whenActionPressed(String action) {
+    if (action.equals("jump")) {
+      this.changeY(60);
+    }
+  }
+
+  public void whenActionReleased(String action) {
+    if (action.equals("jump")) {
+      this.changeY(-60);
+    }
+  }
+}
+```
+
+:::
+
+- `Actions.bind(name, …)` fügt Tasten, Maustasten, Controllerknöpfe oder
+  Stickrichtungen hinzu. Jeder Aufruf ergänzt, was schon da ist.
+- `Actions.isPressed("jump")` ist das `isKeyPressed` der Aktion.
+- `Actions.getAxis("left", "right")` gibt eine Zahl von -1 bis 1. Ein wenig
+  gedrückter Stick gibt eine kleine Zahl, und die Figur geht langsam.
+- `whenActionPressed` und `whenActionReleased` werden auf der Bühne und auf
+  jeder Figur mit `implements ActionListener` aufgerufen.
+
+Sechs Aktionen gibt es schon, ohne dass du sie zuordnest: `ui_up`, `ui_down`,
+`ui_left`, `ui_right` (Pfeiltasten, WASD, Steuerkreuz, linker Stick),
+`ui_accept` (Enter, Leertaste, A) und `ui_back` (Escape, Rücktaste, B).
+[Menüs](/guides/menus) benutzen sie.
+
+### Spieler wählen ihre Tasten
+
+`Actions.rebind("jump")` wartet auf die nächste Taste oder den nächsten Knopf
+und ordnet sie `"jump"` zu. Eine Taste ersetzt die Tasten, ein Controllerknopf
+die Knöpfe. Escape bricht ab.
+
+`Actions.getBindingName("jump")` gibt den Namen der Taste, den du dem Spieler
+zeigen kannst, zum Beispiel `"Space"`, oder `"A"`, solange er einen Controller
+benutzt.
+
+Speichere die Wahl des Spielers und lade sie beim Start des Spiels. Der Text ist
+eine ID für dein Spiel, wie beim [Speichern](/guides/saving):
+
+```java
+Actions.saveBindings("org.example.jumper"); // nachdem der Spieler gewählt hat
+Actions.loadBindings("org.example.jumper"); // in main, nach Actions.bind
+```
+
+Das [Pausemenü-Beispiel](/examples/pause-menu) hat ein Menü dafür.
+
+## Weiter
+
+- [Menüs und Pausemenüs](/guides/menus)
+- [Actions](/reference/actions/Actions),
+  [KeyCode](/reference/Sprite/isKeyPressed) und
+  [Gamepad](/reference/gamepad/Gamepad) in der Referenz

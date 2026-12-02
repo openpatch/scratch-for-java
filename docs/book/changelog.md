@@ -2,6 +2,7 @@
 name: Changelog
 index: 100
 lang: en
+translate: false
 ---
 
 ## 5.8.0

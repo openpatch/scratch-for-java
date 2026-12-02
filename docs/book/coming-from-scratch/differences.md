@@ -144,7 +144,7 @@ public class Player extends Sprite {
 
 ## Clones
 
-Clones work like in Scratch. `clone()` is *create clone of myself*,
+Clones work like in Scratch. `createClone()` is *create clone of myself*,
 `whenStartsAsClone()` is *when I start as a clone*, and `deleteThisClone()`
 removes it again. A clone starts with a copy of the original's variables. Its
 constructor does not run again.
@@ -154,6 +154,7 @@ when green flag clicked
 forever
 create clone of [myself v]
 wait (1) seconds
+end
 
 when I start as a clone
 go to [random position v]
@@ -186,7 +187,7 @@ objects of the same class with `new`, as the coins in
 **922 pictures and 266 sounds are built in.** Browse them on the
 [Sprites](/sprites) and [Sounds](/sounds) pages and use them by name, for example
 `addCostume("bunny1_stand")`. You can also use your own files, see
-[Costumes, Backdrops and Sounds](/guides/sprites).
+[Sprites and costumes](/guides/sprites#your-own-pictures).
 
 ## Bringing a Scratch project along
 

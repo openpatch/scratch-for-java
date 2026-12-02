@@ -50,5 +50,40 @@
     }
   },
   "license": "CC-BY-NC-SA",
-  "language": "en"
+  "language": "en",
+  "languages": [
+    "en",
+    "de"
+  ],
+  "translations": {
+    "de": {
+      "description": "Eine Bibliothek, die Scratch in Java nachbildet",
+      "links": [
+        {
+          "label": "JavaDoc",
+          "href": "/javadocs"
+        },
+        {
+          "label": "Kontakt",
+          "links": [
+            {
+              "label": "E-Mail",
+              "icon": "📧",
+              "href": "mailto:contact@openpatch.org"
+            },
+            {
+              "label": "Mastodon",
+              "icon": "🐘",
+              "href": "https://fosstodon.org/@openpatch"
+            },
+            {
+              "label": "Matrix (Chat)",
+              "icon": "👨‍💻",
+              "href": "https://matrix.to/#/#hyperbook:matrix.org"
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

@@ -1,6 +1,7 @@
 ---
 name: Moving from 6.x to 7.0
 index: 110
+translate: false
 ---
 
 # Moving from 6.x to 7.0
