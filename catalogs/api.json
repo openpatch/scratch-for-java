@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "libraryVersion": "7.1.1",
-  "browserVersion": "7.1.1-browser.1",
+  "libraryVersion": "7.2.0",
+  "browserVersion": "7.2.0-browser.1",
   "methods": [
     {
       "id": "Camera/changeX(double)",
@@ -9932,6 +9932,28 @@
       }
     },
     {
+      "id": "Stage/close()",
+      "memberId": "Stage/close",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "close",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Closes this pause menu: the stage it paused (see [pauseWith(Stage)](pauseWith)) runs on. Does\nnothing for a stage that is no open pause menu.",
+      "description": "Closes this pause menu: the stage it paused (see [pauseWith(Stage)](pauseWith)) runs on. Does\nnothing for a stage that is no open pause menu.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/close",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Stage/constructor()",
       "memberId": "Stage/constructor",
       "owner": "org.openpatch.scratch.Stage",
@@ -10466,6 +10488,28 @@
       }
     },
     {
+      "id": "Stage/getPausedStage()",
+      "memberId": "Stage/getPausedStage",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "getPausedStage",
+      "static": false,
+      "returnType": "Stage",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the stage this pause menu paused, or null when this stage is no open pause menu",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/getPausedStage",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Stage/getShaders()",
       "memberId": "Stage/getShaders",
       "owner": "org.openpatch.scratch.Stage",
@@ -10766,6 +10810,36 @@
           "description": "Wechselt zum nächsten Hintergrund"
         }
       }
+    },
+    {
+      "id": "Stage/pauseWith(Stage)",
+      "memberId": "Stage/pauseWith",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "pauseWith",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Stage"
+      ],
+      "parameterNames": [
+        "menu"
+      ],
+      "params": [
+        "Stage menu"
+      ],
+      "summary": "Pauses this stage under a menu, e.g. when the player presses Escape: from the next tick on\nonly the menu runs and gets input. It is drawn over this stage, which stands still and shows\nthrough darkened (unless the menu has a backdrop). The menu ends with [close()](close), and this\nstage runs on where it stopped. Switching to another stage ends both.",
+      "description": "Pauses this stage under a menu, e.g. when the player presses Escape: from the next tick on\nonly the menu runs and gets input. It is drawn over this stage, which stands still and shows\nthrough darkened (unless the menu has a backdrop). The menu ends with [close()](close), and this\nstage runs on where it stopped. Switching to another stage ends both.\n\nOnly the stage on screen can be paused, and one menu at a time. Music, sounds and timers\ngo on while paused.",
+      "scratchblock": null,
+      "paramDocs": [
+        "menu: the pause menu, a stage of its own"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/pauseWith",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Stage/pickRandom(int,int)",
@@ -11959,7 +12033,7 @@
       "paramDocs": [
         "text: what it says",
         "x: x of its position",
-        "y: y of its position (the first line's baseline)",
+        "y: y of its position (the middle of the first line; further lines hang below)",
         "width: where lines wrap; 0 for no wrapping"
       ],
       "returns": null,
@@ -12004,7 +12078,7 @@
       "paramDocs": [
         "text: what it says",
         "x: x of its position",
-        "y: y of its position: the first baseline for plain text, the bottom edge of a box",
+        "y: y of its position: the middle of the first line for plain text, the bottom edge of\n    a box",
         "width: where lines wrap; 0 for no wrapping",
         "style: plain, box, speech or thought bubble"
       ],
@@ -14864,6 +14938,50 @@
       }
     },
     {
+      "id": "Window/getMusicVolume()",
+      "memberId": "Window/getMusicVolume",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "getMusicVolume",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the volume of the background music, from 0 to 100",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/getMusicVolume",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Window/getSoundVolume()",
+      "memberId": "Window/getSoundVolume",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "getSoundVolume",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the volume of every sound sprites and stages play, from 0 to 100",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/getSoundVolume",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Window/getStage()",
       "memberId": "Window/getStage",
       "owner": "org.openpatch.scratch.Window",
@@ -14936,6 +15054,50 @@
           "description": "Gibt genau dann true zurück, wenn die Fehlersuche eingeschaltet ist"
         }
       }
+    },
+    {
+      "id": "Window/isFullScreen()",
+      "memberId": "Window/isFullScreen",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "isFullScreen",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether the window fills the screen, by [useFullScreen()](useFullScreen),\n    [setFullScreen(boolean)](setFullScreen), F11 or Alt+Enter",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/isFullScreen",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Window/isMusicPlaying()",
+      "memberId": "Window/isMusicPlaying",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "isMusicPlaying",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether background music was started with [playMusic(String)](playMusic) and not\n    stopped",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/isMusicPlaying",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Window/isPaused()",
@@ -15052,6 +15214,70 @@
       }
     },
     {
+      "id": "Window/playMusic(String)",
+      "memberId": "Window/playMusic",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "playMusic",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "path"
+      ],
+      "params": [
+        "String path"
+      ],
+      "summary": "Plays background music on a loop. It keeps playing when the stage changes, and only one\ntrack plays at a time: a new one replaces the old, and the track that is already playing\nplays on (so every stage may ask for its music). Long Ogg files are streamed, so a song of\nseveral minutes costs little memory.",
+      "description": "Plays background music on a loop. It keeps playing when the stage changes, and only one\ntrack plays at a time: a new one replaces the old, and the track that is already playing\nplays on (so every stage may ask for its music). Long Ogg files are streamed, so a song of\nseveral minutes costs little memory.",
+      "scratchblock": null,
+      "paramDocs": [
+        "path: a WAV or OGG file, e.g. `\"assets/theme.ogg\"`, or a built-in sound's name"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/playMusic",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Window/playMusic(String,double)",
+      "memberId": "Window/playMusic",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "playMusic",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "double"
+      ],
+      "parameterNames": [
+        "path",
+        "seconds"
+      ],
+      "params": [
+        "String path",
+        "double seconds"
+      ],
+      "summary": "Plays background music on a loop, fading from the current track to the new one.",
+      "description": "Plays background music on a loop, fading from the current track to the new one.",
+      "scratchblock": null,
+      "paramDocs": [
+        "path: a WAV or OGG file, e.g. `\"assets/boss.ogg\"`, or a built-in sound's name",
+        "seconds: how long the old track fades out while the new one fades in"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/playMusic",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Window/resume()",
       "memberId": "Window/resume",
       "owner": "org.openpatch.scratch.Window",
@@ -15108,6 +15334,36 @@
       }
     },
     {
+      "id": "Window/setFullScreen(boolean)",
+      "memberId": "Window/setFullScreen",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "setFullScreen",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "boolean"
+      ],
+      "parameterNames": [
+        "fullScreen"
+      ],
+      "params": [
+        "boolean fullScreen"
+      ],
+      "summary": "Switches between full screen (a borderless window at the screen's size) and a window, e.g.\nfrom an options menu. Players can also switch with F11 or Alt+Enter. In a browser, full\nscreen is only allowed right after a click or key press, so it may stay a window there.",
+      "description": "Switches between full screen (a borderless window at the screen's size) and a window, e.g.\nfrom an options menu. Players can also switch with F11 or Alt+Enter. In a browser, full\nscreen is only allowed right after a click or key press, so it may stay a window there.",
+      "scratchblock": null,
+      "paramDocs": [
+        "fullScreen: true for full screen, false for a window"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/setFullScreen",
+      "availability": "desktop-only",
+      "availabilityReason": "A page may only enter fullscreen right after a click or key press, and learner code runs later; this only reports a limitation. isFullScreen() works and reports the output panel's fullscreen.",
+      "translations": {}
+    },
+    {
       "id": "Window/setGameSpeed(double)",
       "memberId": "Window/setGameSpeed",
       "owner": "org.openpatch.scratch.Window",
@@ -15133,6 +15389,66 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Window/setGameSpeed",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Window/setMusicVolume(double)",
+      "memberId": "Window/setMusicVolume",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "setMusicVolume",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "volume"
+      ],
+      "params": [
+        "double volume"
+      ],
+      "summary": "Sets the volume of the background music, e.g. from an options menu. Sounds of sprites and\nstages are not affected.",
+      "description": "Sets the volume of the background music, e.g. from an options menu. Sounds of sprites and\nstages are not affected.",
+      "scratchblock": null,
+      "paramDocs": [
+        "volume: from 0 to 100 (the default)"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/setMusicVolume",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Window/setSoundVolume(double)",
+      "memberId": "Window/setSoundVolume",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "setSoundVolume",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "volume"
+      ],
+      "params": [
+        "double volume"
+      ],
+      "summary": "Sets the volume of every sound sprites and stages play, e.g. from an options menu, on top of\ntheir own volumes. The background music is not affected.",
+      "description": "Sets the volume of every sound sprites and stages play, e.g. from an options menu, on top of\ntheir own volumes. The background music is not affected.",
+      "scratchblock": null,
+      "paramDocs": [
+        "volume: from 0 to 100 (the default)"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/setSoundVolume",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -15189,6 +15505,28 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Window/step",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Window/stopMusic()",
+      "memberId": "Window/stopMusic",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "stopMusic",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Stops the background music.",
+      "description": "Stops the background music.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/stopMusic",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -15488,6 +15826,534 @@
           "description": "Wird beim Beenden des Programms aufgerufen"
         }
       }
+    },
+    {
+      "id": "actions/ActionListener/whenActionPressed(String)",
+      "memberId": "actions/ActionListener/whenActionPressed",
+      "owner": "org.openpatch.scratch.actions.ActionListener",
+      "className": "ActionListener",
+      "methodName": "whenActionPressed",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "action"
+      ],
+      "params": [
+        "String action"
+      ],
+      "summary": "An action started.",
+      "description": "An action started.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name, as bound with [Actions.bind(String, org.openpatch.scratch.KeyCode...)](../Actions/bind)"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/ActionListener/whenActionPressed",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/ActionListener/whenActionReleased(String)",
+      "memberId": "actions/ActionListener/whenActionReleased",
+      "owner": "org.openpatch.scratch.actions.ActionListener",
+      "className": "ActionListener",
+      "methodName": "whenActionReleased",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "action"
+      ],
+      "params": [
+        "String action"
+      ],
+      "summary": "An action ended.",
+      "description": "An action ended.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/ActionListener/whenActionReleased",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/bind(String,KeyCode[])",
+      "memberId": "actions/Actions/bind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "bind",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "org.openpatch.scratch.KeyCode[]"
+      ],
+      "parameterNames": [
+        "action",
+        "keys"
+      ],
+      "params": [
+        "String action",
+        "KeyCode[] keys"
+      ],
+      "summary": "Binds keys to an action, in addition to what it is bound to already.",
+      "description": "Binds keys to an action, in addition to what it is bound to already.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name, e.g. \"jump\"",
+        "keys: the keys"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/bind",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/bind(String,MouseCode[])",
+      "memberId": "actions/Actions/bind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "bind",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "org.openpatch.scratch.MouseCode[]"
+      ],
+      "parameterNames": [
+        "action",
+        "buttons"
+      ],
+      "params": [
+        "String action",
+        "MouseCode[] buttons"
+      ],
+      "summary": "Binds mouse buttons to an action, in addition to what it is bound to already.",
+      "description": "Binds mouse buttons to an action, in addition to what it is bound to already.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name, e.g. \"shoot\"",
+        "buttons: the mouse buttons"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/bind",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/bind(String,GamepadButton[])",
+      "memberId": "actions/Actions/bind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "bind",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "org.openpatch.scratch.gamepad.GamepadButton[]"
+      ],
+      "parameterNames": [
+        "action",
+        "buttons"
+      ],
+      "params": [
+        "String action",
+        "GamepadButton[] buttons"
+      ],
+      "summary": "Binds controller buttons to an action, in addition to what it is bound to already.",
+      "description": "Binds controller buttons to an action, in addition to what it is bound to already.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name, e.g. \"jump\"",
+        "buttons: the buttons, on any player's controller"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/bind",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/bind(String,GamepadAxis[])",
+      "memberId": "actions/Actions/bind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "bind",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "org.openpatch.scratch.gamepad.GamepadAxis[]"
+      ],
+      "parameterNames": [
+        "action",
+        "axes"
+      ],
+      "params": [
+        "String action",
+        "GamepadAxis[] axes"
+      ],
+      "summary": "Binds stick directions or triggers to an action, in addition to what it is bound to already.",
+      "description": "Binds stick directions or triggers to an action, in addition to what it is bound to already.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name, e.g. \"left\"",
+        "axes: the stick directions or triggers, on any player's controller"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/bind",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/cancelRebind()",
+      "memberId": "actions/Actions/cancelRebind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "cancelRebind",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Stops waiting for a key or button; the action keeps what it was bound to.",
+      "description": "Stops waiting for a key or button; the action keeps what it was bound to.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/cancelRebind",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/getAxis(String,String)",
+      "memberId": "actions/Actions/getAxis",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "getAxis",
+      "static": true,
+      "returnType": "double",
+      "parameterTypes": [
+        "java.lang.String",
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "negative",
+        "positive"
+      ],
+      "params": [
+        "String negative",
+        "String positive"
+      ],
+      "summary": "One direction from two opposite actions, e.g. `getAxis(\"left\", \"right\")` for walking.",
+      "description": "One direction from two opposite actions, e.g. `getAxis(\"left\", \"right\")` for walking.",
+      "scratchblock": null,
+      "paramDocs": [
+        "negative: the action that counts down to -1, e.g. \"left\"",
+        "positive: the action that counts up to 1, e.g. \"right\""
+      ],
+      "returns": "from -1 to 1; 0 when neither or both are pressed",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/getAxis",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/getBindingName(String)",
+      "memberId": "actions/Actions/getBindingName",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "getBindingName",
+      "static": true,
+      "returnType": "String",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "action"
+      ],
+      "params": [
+        "String action"
+      ],
+      "summary": "What to tell the player to press for an action, for the device they use now (see\n[isUsingGamepad()](isUsingGamepad)): \"Space\", \"A\", \"Left stick left\", \\u2026 The first one bound counts.",
+      "description": "What to tell the player to press for an action, for the device they use now (see\n[isUsingGamepad()](isUsingGamepad)): \"Space\", \"A\", \"Left stick left\", \\u2026 The first one bound counts.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name"
+      ],
+      "returns": "the name of a key or button; empty when nothing is bound",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/getBindingName",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/getValue(String)",
+      "memberId": "actions/Actions/getValue",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "getValue",
+      "static": true,
+      "returnType": "double",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "action"
+      ],
+      "params": [
+        "String action"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name"
+      ],
+      "returns": "how far the action is pressed: 0 or 1 for keys and buttons, anything between for\n    sticks and triggers",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/getValue",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/isPressed(String)",
+      "memberId": "actions/Actions/isPressed",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "isPressed",
+      "static": true,
+      "returnType": "boolean",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "action"
+      ],
+      "params": [
+        "String action"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name"
+      ],
+      "returns": "whether the action is pressed: one of its keys or buttons is down, or a stick bound\n    to it is pushed more than half-way",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/isPressed",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/isRebinding()",
+      "memberId": "actions/Actions/isRebinding",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "isRebinding",
+      "static": true,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether [rebind(String)](rebind) is waiting for a key or button",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/isRebinding",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/isUsingGamepad()",
+      "memberId": "actions/Actions/isUsingGamepad",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "isUsingGamepad",
+      "static": true,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether the player last used a controller (else keyboard or mouse): menus can show\n    \"Press A\" instead of \"Press Space\"",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/isUsingGamepad",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/loadBindings(String)",
+      "memberId": "actions/Actions/loadBindings",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "loadBindings",
+      "static": true,
+      "returnType": "boolean",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "gameId"
+      ],
+      "params": [
+        "String gameId"
+      ],
+      "summary": "Loads the player's choices of keys and buttons saved with [saveBindings(String)](saveBindings). Call\nit once when the game starts, before or after binding the actions.",
+      "description": "Loads the player's choices of keys and buttons saved with [saveBindings(String)](saveBindings). Call\nit once when the game starts, before or after binding the actions.",
+      "scratchblock": null,
+      "paramDocs": [
+        "gameId: the game's ID, as for [SaveData](../SaveData/index)"
+      ],
+      "returns": "whether choices were there to load; if they could not be read, the reason is printed",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/loadBindings",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/rebind(String)",
+      "memberId": "actions/Actions/rebind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "rebind",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "action"
+      ],
+      "params": [
+        "String action"
+      ],
+      "summary": "Lets the player choose a new key or button for an action, e.g. from an options menu: the\nnext key, mouse button, controller button or stick direction pressed replaces what the action\nwas bound to on that device (a key replaces the keys and mouse buttons, a controller button the\ncontroller's). Escape cancels. While it waits, no action is pressed, so menus do not react to\nthe new key.",
+      "description": "Lets the player choose a new key or button for an action, e.g. from an options menu: the\nnext key, mouse button, controller button or stick direction pressed replaces what the action\nwas bound to on that device (a key replaces the keys and mouse buttons, a controller button the\ncontroller's). Escape cancels. While it waits, no action is pressed, so menus do not react to\nthe new key.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/rebind",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/resetBindings()",
+      "memberId": "actions/Actions/resetBindings",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "resetBindings",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Forgets the player's choices: every action is bound as the game's code says again.",
+      "description": "Forgets the player's choices: every action is bound as the game's code says again.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/resetBindings",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/saveBindings(String)",
+      "memberId": "actions/Actions/saveBindings",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "saveBindings",
+      "static": true,
+      "returnType": "boolean",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "gameId"
+      ],
+      "params": [
+        "String gameId"
+      ],
+      "summary": "Saves the player's choices of keys and buttons, in the same place as [SaveData](../SaveData/index) saves.",
+      "description": "Saves the player's choices of keys and buttons, in the same place as [SaveData](../SaveData/index) saves.",
+      "scratchblock": null,
+      "paramDocs": [
+        "gameId: the game's ID, as for [SaveData](../SaveData/index), e.g. \"org.example.mygame\""
+      ],
+      "returns": "whether it was saved; if not, the reason is printed",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/saveBindings",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "actions/Actions/unbind(String)",
+      "memberId": "actions/Actions/unbind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "className": "Actions",
+      "methodName": "unbind",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "action"
+      ],
+      "params": [
+        "String action"
+      ],
+      "summary": "Removes an action and everything bound to it.",
+      "description": "Removes an action and everything bound to it.",
+      "scratchblock": null,
+      "paramDocs": [
+        "action: the action's name"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/actions/Actions/unbind",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "drawing/BitmapText/addGlyph(char,String)",
@@ -19987,6 +20853,800 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/tiled/TilesetImage/constructor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Button/constructor(String)",
+      "memberId": "ui/Button/constructor",
+      "owner": "org.openpatch.scratch.ui.Button",
+      "className": "Button",
+      "methodName": "constructor",
+      "static": false,
+      "returnType": "Button",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "String text"
+      ],
+      "summary": "A button of 200 × 40 stage pixels.",
+      "description": "A button of 200 × 40 stage pixels.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the label"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Button/constructor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Button/whenPressed()",
+      "memberId": "ui/Button/whenPressed",
+      "owner": "org.openpatch.scratch.ui.Button",
+      "className": "Button",
+      "methodName": "whenPressed",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Called when the button is pressed. Override it with what the button does.",
+      "description": "Called when the button is pressed. Override it with what the button does.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Button/whenPressed",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Choice/constructor(String,String[])",
+      "memberId": "ui/Choice/constructor",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "className": "Choice",
+      "methodName": "constructor",
+      "static": false,
+      "returnType": "Choice",
+      "parameterTypes": [
+        "java.lang.String",
+        "java.lang.String[]"
+      ],
+      "parameterNames": [
+        "text",
+        "options"
+      ],
+      "params": [
+        "String text",
+        "String[] options"
+      ],
+      "summary": "A choice of 300 × 40 stage pixels that starts at the first option.",
+      "description": "A choice of 300 × 40 stage pixels that starts at the first option.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the label",
+        "options: the options, at least one"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Choice/constructor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Choice/getIndex()",
+      "memberId": "ui/Choice/getIndex",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "className": "Choice",
+      "methodName": "getIndex",
+      "static": false,
+      "returnType": "int",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the position of the option chosen, from 0",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Choice/getIndex",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Choice/getSelected()",
+      "memberId": "ui/Choice/getSelected",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "className": "Choice",
+      "methodName": "getSelected",
+      "static": false,
+      "returnType": "String",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the option chosen",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Choice/getSelected",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Choice/setSelected(String)",
+      "memberId": "ui/Choice/setSelected",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "className": "Choice",
+      "methodName": "setSelected",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "option"
+      ],
+      "params": [
+        "String option"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "option: the option to choose; one it does not have is ignored. [whenChanged(String)](whenChanged) is not called"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Choice/setSelected",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Choice/whenChanged(String)",
+      "memberId": "ui/Choice/whenChanged",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "className": "Choice",
+      "methodName": "whenChanged",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "option"
+      ],
+      "params": [
+        "String option"
+      ],
+      "summary": "Called when the player chooses another option (not by [setSelected(String)](setSelected)).",
+      "description": "Called when the player chooses another option (not by [setSelected(String)](setSelected)).",
+      "scratchblock": null,
+      "paramDocs": [
+        "option: the option chosen now"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Choice/whenChanged",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Slider/constructor(String,double,double,double)",
+      "memberId": "ui/Slider/constructor",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "className": "Slider",
+      "methodName": "constructor",
+      "static": false,
+      "returnType": "Slider",
+      "parameterTypes": [
+        "java.lang.String",
+        "double",
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "text",
+        "min",
+        "max",
+        "value"
+      ],
+      "params": [
+        "String text",
+        "double min",
+        "double max",
+        "double value"
+      ],
+      "summary": "A slider of 300 × 40 stage pixels, in 20 steps.",
+      "description": "A slider of 300 × 40 stage pixels, in 20 steps.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the label",
+        "min: the smallest value",
+        "max: the largest value",
+        "value: the value it starts at"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Slider/constructor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Slider/getStep()",
+      "memberId": "ui/Slider/getStep",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "className": "Slider",
+      "methodName": "getStep",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "how much left and right change the value",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Slider/getStep",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Slider/getValue()",
+      "memberId": "ui/Slider/getValue",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "className": "Slider",
+      "methodName": "getValue",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the value",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Slider/getValue",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Slider/setStep(double)",
+      "memberId": "ui/Slider/setStep",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "className": "Slider",
+      "methodName": "setStep",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "step"
+      ],
+      "params": [
+        "double step"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "step: how much left and right change the value; the mouse snaps to it too"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Slider/setStep",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Slider/setValue(double)",
+      "memberId": "ui/Slider/setValue",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "className": "Slider",
+      "methodName": "setValue",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "value"
+      ],
+      "params": [
+        "double value"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "value: the new value, kept between the smallest and the largest; [whenChanged(double)](whenChanged) is not called"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Slider/setValue",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Slider/whenChanged(double)",
+      "memberId": "ui/Slider/whenChanged",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "className": "Slider",
+      "methodName": "whenChanged",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "value"
+      ],
+      "params": [
+        "double value"
+      ],
+      "summary": "Called when the player changes the value (not by [setValue(double)](setValue)).",
+      "description": "Called when the player changes the value (not by [setValue(double)](setValue)).",
+      "scratchblock": null,
+      "paramDocs": [
+        "value: the new value"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Slider/whenChanged",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Toggle/constructor(String,boolean)",
+      "memberId": "ui/Toggle/constructor",
+      "owner": "org.openpatch.scratch.ui.Toggle",
+      "className": "Toggle",
+      "methodName": "constructor",
+      "static": false,
+      "returnType": "Toggle",
+      "parameterTypes": [
+        "java.lang.String",
+        "boolean"
+      ],
+      "parameterNames": [
+        "text",
+        "on"
+      ],
+      "params": [
+        "String text",
+        "boolean on"
+      ],
+      "summary": "A toggle of 300 × 40 stage pixels.",
+      "description": "A toggle of 300 × 40 stage pixels.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the label",
+        "on: whether it starts on"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Toggle/constructor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Toggle/isOn()",
+      "memberId": "ui/Toggle/isOn",
+      "owner": "org.openpatch.scratch.ui.Toggle",
+      "className": "Toggle",
+      "methodName": "isOn",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether it is on",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Toggle/isOn",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Toggle/setOn(boolean)",
+      "memberId": "ui/Toggle/setOn",
+      "owner": "org.openpatch.scratch.ui.Toggle",
+      "className": "Toggle",
+      "methodName": "setOn",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "boolean"
+      ],
+      "parameterNames": [
+        "on"
+      ],
+      "params": [
+        "boolean on"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "on: whether it is on; [whenChanged(boolean)](whenChanged) is not called"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Toggle/setOn",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Toggle/whenChanged(boolean)",
+      "memberId": "ui/Toggle/whenChanged",
+      "owner": "org.openpatch.scratch.ui.Toggle",
+      "className": "Toggle",
+      "methodName": "whenChanged",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "boolean"
+      ],
+      "parameterNames": [
+        "on"
+      ],
+      "params": [
+        "boolean on"
+      ],
+      "summary": "Called when the player flips the toggle (not by [setOn(boolean)](setOn)).",
+      "description": "Called when the player flips the toggle (not by [setOn(boolean)](setOn)).",
+      "scratchblock": null,
+      "paramDocs": [
+        "on: whether it is on now"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Toggle/whenChanged",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/draw(Drawing)",
+      "memberId": "ui/Widget/draw",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "draw",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.drawing.Drawing"
+      ],
+      "parameterNames": [
+        "drawing"
+      ],
+      "params": [
+        "Drawing drawing"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "drawing: "
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/draw",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/focus()",
+      "memberId": "ui/Widget/focus",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "focus",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Gives this widget the focus, e.g. the first button of a menu when it opens.",
+      "description": "Gives this widget the focus, e.g. the first button of a menu when it opens.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/focus",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/getLabel()",
+      "memberId": "ui/Widget/getLabel",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "getLabel",
+      "static": false,
+      "returnType": "String",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the label",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/getLabel",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/hide()",
+      "memberId": "ui/Widget/hide",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "hide",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/hide",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/isEnabled()",
+      "memberId": "ui/Widget/isEnabled",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "isEnabled",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether players can use this widget",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/isEnabled",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/isFocused()",
+      "memberId": "ui/Widget/isFocused",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "isFocused",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether this widget has the focus",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/isFocused",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/setBackgroundColor(Color)",
+      "memberId": "ui/Widget/setBackgroundColor",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setBackgroundColor",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Color"
+      ],
+      "parameterNames": [
+        "color"
+      ],
+      "params": [
+        "Color color"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "color: the panel's colour; with an alpha below 255 the stage shows through"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setBackgroundColor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/setEnabled(boolean)",
+      "memberId": "ui/Widget/setEnabled",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setEnabled",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "boolean"
+      ],
+      "parameterNames": [
+        "enabled"
+      ],
+      "params": [
+        "boolean enabled"
+      ],
+      "summary": "A disabled widget is drawn faded and cannot get the focus or be pressed.",
+      "description": "A disabled widget is drawn faded and cannot get the focus or be pressed.",
+      "scratchblock": null,
+      "paramDocs": [
+        "enabled: whether players can use it"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setEnabled",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/setFocusColor(Color)",
+      "memberId": "ui/Widget/setFocusColor",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setFocusColor",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Color"
+      ],
+      "parameterNames": [
+        "color"
+      ],
+      "params": [
+        "Color color"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "color: the ring and highlight of the focused widget"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setFocusColor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/setLabel(String)",
+      "memberId": "ui/Widget/setLabel",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setLabel",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "String text"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the new label"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setLabel",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/setTextColor(Color)",
+      "memberId": "ui/Widget/setTextColor",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setTextColor",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Color"
+      ],
+      "parameterNames": [
+        "color"
+      ],
+      "params": [
+        "Color color"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "color: the label's colour"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setTextColor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/show()",
+      "memberId": "ui/Widget/show",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "show",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/show",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}

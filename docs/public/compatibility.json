@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "desktopVersion": "7.1.1",
+  "desktopVersion": "7.2.0",
   "browser": {
-    "version": "7.1.1-browser.1",
+    "version": "7.2.0-browser.1",
     "flavors": {
       "standard": {
         "libraries": [
@@ -10058,7 +10058,7 @@
           "parameterDescriptions": [
             "what it says",
             "x of its position",
-            "y of its position (the first line's baseline)",
+            "y of its position (the middle of the first line; further lines hang below)",
             "where lines wrap; 0 for no wrapping"
           ],
           "description": "A plain text.",
@@ -10088,7 +10088,7 @@
           "parameterDescriptions": [
             "what it says",
             "x of its position",
-            "y of its position: the first baseline for plain text, the bottom edge of a box",
+            "y of its position: the middle of the first line for plain text, the bottom edge of\n    a box",
             "where lines wrap; 0 for no wrapping",
             "plain, box, speech or thought bubble"
           ],
