@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "libraryVersion": "7.1.1",
-  "browserVersion": "7.1.1-browser.1",
+  "libraryVersion": "7.2.0",
+  "browserVersion": "7.2.0-browser.1",
   "examples": [
     {
       "id": "demo/cat",
       "kind": "demo",
       "source": "examples/src/main/java/demos/cat",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -25,7 +25,7 @@
       "id": "demo/catPlatformer",
       "kind": "demo",
       "source": "examples/src/main/java/demos/catPlatformer",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "cat",
@@ -75,7 +75,7 @@
       "id": "demo/clock",
       "kind": "demo",
       "source": "examples/src/main/java/demos/clock",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -125,7 +125,7 @@
       "id": "demo/coinCollector",
       "kind": "demo",
       "source": "examples/src/main/java/demos/coinCollector",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -154,7 +154,7 @@
       "id": "demo/donutIO",
       "kind": "demo",
       "source": "examples/src/main/java/demos/donutIO",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -212,7 +212,7 @@
       "id": "demo/glide",
       "kind": "demo",
       "source": "examples/src/main/java/demos/glide",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -226,10 +226,39 @@
       ]
     },
     {
+      "id": "demo/pauseMenu",
+      "kind": "demo",
+      "source": "examples/src/main/java/demos/pauseMenu",
+      "libraryVersion": "7.2.0",
+      "flavour": "standard",
+      "requiredSheets": [
+        "platformer",
+        "tappy_plane"
+      ],
+      "files": [
+        {
+          "path": "GemHunt.java",
+          "sha256": "4a979bb439eed778aa047aac2a34bb72a9da0523d3360e3ac0f2a09a93bdfdcb"
+        },
+        {
+          "path": "GemMenu.java",
+          "sha256": "76bc2024bd72adf16cd5bef228249b5a02e1ab20932bafada03d8158cfa75496"
+        },
+        {
+          "path": "GemStage.java",
+          "sha256": "163a2ed3bbd7972f4e5a884602afc2ac199d492f3d2c571063ec1851e282559d"
+        },
+        {
+          "path": "README.md",
+          "sha256": "88ba814119f301cdf78b9fad3c44d9b6932df686ee771df8aa00f3d53291c3e9"
+        }
+      ]
+    },
+    {
       "id": "demo/pipes",
       "kind": "demo",
       "source": "examples/src/main/java/demos/pipes",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -259,7 +288,7 @@
       "id": "demo/quiz",
       "kind": "demo",
       "source": "examples/src/main/java/demos/quiz",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -276,7 +305,7 @@
       "id": "demo/rainbowVine",
       "kind": "demo",
       "source": "examples/src/main/java/demos/rainbowVine",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -290,7 +319,7 @@
       "id": "demo/randomDot",
       "kind": "demo",
       "source": "examples/src/main/java/demos/randomDot",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -304,7 +333,7 @@
       "id": "demo/robot",
       "kind": "demo",
       "source": "examples/src/main/java/demos/robot",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -326,7 +355,7 @@
       "id": "demo/saveSlots",
       "kind": "demo",
       "source": "examples/src/main/java/demos/saveSlots",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -355,7 +384,7 @@
       "id": "demo/saving",
       "kind": "demo",
       "source": "examples/src/main/java/demos/saving",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -373,7 +402,7 @@
       "id": "demo/sensing",
       "kind": "demo",
       "source": "examples/src/main/java/demos/sensing",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -395,7 +424,7 @@
       "id": "demo/shader",
       "kind": "demo",
       "source": "examples/src/main/java/demos/shader",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -461,7 +490,7 @@
       "id": "demo/shakespeare",
       "kind": "demo",
       "source": "examples/src/main/java/demos/shakespeare",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -487,7 +516,7 @@
       "id": "demo/smartRocket",
       "kind": "demo",
       "source": "examples/src/main/java/demos/smartRocket",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -529,7 +558,7 @@
       "id": "demo/stressTest",
       "kind": "demo",
       "source": "examples/src/main/java/demos/stressTest",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -927,7 +956,7 @@
       "id": "demo/tiled",
       "kind": "demo",
       "source": "examples/src/main/java/demos/tiled",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -1033,7 +1062,7 @@
       "id": "demo/timedDot",
       "kind": "demo",
       "source": "examples/src/main/java/demos/timedDot",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -1047,7 +1076,7 @@
       "id": "demo/timer",
       "kind": "demo",
       "source": "examples/src/main/java/demos/timer",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -1061,7 +1090,7 @@
       "id": "demo/ui",
       "kind": "demo",
       "source": "examples/src/main/java/demos/ui",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -1091,7 +1120,7 @@
       "id": "demo/volume",
       "kind": "demo",
       "source": "examples/src/main/java/demos/volume",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -1108,7 +1137,7 @@
       "id": "tutorial/Halloween",
       "kind": "tutorial",
       "source": "docs/archives/Halloween",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -1206,7 +1235,7 @@
       "id": "tutorial/bouncy-hedgehog",
       "kind": "tutorial",
       "source": "docs/archives/bouncy-hedgehog",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -1252,7 +1281,7 @@
       "id": "tutorial/bouncy-hedgehog-100",
       "kind": "tutorial",
       "source": "docs/archives/bouncy-hedgehog-100",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -1298,7 +1327,7 @@
       "id": "tutorial/cat",
       "kind": "tutorial",
       "source": "docs/archives/cat",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [
@@ -1320,7 +1349,7 @@
       "id": "tutorial/catch-the-coins-100",
       "kind": "tutorial",
       "source": "docs/archives/catch-the-coins-100",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -1353,7 +1382,7 @@
       "id": "tutorial/dodge-the-rocks-100",
       "kind": "tutorial",
       "source": "docs/archives/dodge-the-rocks-100",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -1394,7 +1423,7 @@
       "id": "tutorial/getting-started-100",
       "kind": "tutorial",
       "source": "docs/archives/getting-started-100",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "jumper",
@@ -1423,7 +1452,7 @@
       "id": "tutorial/guess-the-number-100",
       "kind": "tutorial",
       "source": "docs/archives/guess-the-number-100",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -1448,7 +1477,7 @@
       "id": "tutorial/make-it-walk-100",
       "kind": "tutorial",
       "source": "docs/archives/make-it-walk-100",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -1477,7 +1506,7 @@
       "id": "tutorial/red-light-green-light-100",
       "kind": "tutorial",
       "source": "docs/archives/red-light-green-light-100",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [
         "platformer",
@@ -1510,7 +1539,7 @@
       "id": "tutorial/vs-code-starter",
       "kind": "tutorial",
       "source": "docs/archives/vs-code-starter",
-      "libraryVersion": "7.1.1",
+      "libraryVersion": "7.2.0",
       "flavour": "standard",
       "requiredSheets": [],
       "files": [

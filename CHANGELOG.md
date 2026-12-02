@@ -1,8 +1,69 @@
 ---
 name: Changelog
-index: 89
+index: 90
 lang: en
 ---
+
+## 7.2.0
+
+
+
+Background music and volume settings for options menus. `Window.playMusic(path)` plays a
+track on a loop that keeps playing across stages; asking again for the track that plays lets it
+play on, and `playMusic(path, seconds)` crossfades to a new one. `stopMusic()` and
+`isMusicPlaying()` go with it. `Window.setMusicVolume` and `Window.setSoundVolume` (0 to 100) set
+the volume of the music and of every sound sprites and stages play, on top of their own volumes.
+
+Long sounds stream: an Ogg file longer than 20 seconds keeps only its encoded file in memory and
+is decoded while it plays, for music and for sounds of sprites and stages alike. A 3-minute song
+takes about 1 MB instead of 32 MB. Nothing changes for programs.
+
+`Window.setFullScreen(boolean)` and `Window.isFullScreen()` switch between full screen and a
+window while the game runs, e.g. from an options menu (F11 and Alt+Enter still work). In the
+browser, full screen stays the output panel's button.
+
+A released game (`-Dscratch4j.release`, set by Studio's export) shows its name in the title bar
+instead of "Scratch for Java", names its window after the game for Linux desktops (X11 class,
+Wayland app id) and, with `-Dscratch4j.icon=<png>`, shows the game's icon in the title bar and
+taskbar on Windows and Linux (X11).
+
+
+Input actions: the new extension `scratch-actions` (in the `-all` jar and the online IDE) gives
+what players do a name and binds keys, mouse buttons and controller buttons or sticks to it.
+`Actions.bind("jump", KeyCode.SPACE)` and `Actions.bind("jump", GamepadButton.A)` add to an
+action; `Actions.isPressed("jump")`, `Actions.getValue(...)` and `Actions.getAxis("left", "right")`
+ask for it, the latter two analog on a stick. Stages and sprites that implement `ActionListener`
+are told when an action starts and ends. A stick counts as pressed from half-way and lets go
+below 40 %, so it does not flicker; a key tapped faster than a tick still presses its action.
+
+Players can choose their own keys: `Actions.rebind("jump")` takes the next key or button for that
+device (Escape cancels; no action reacts while it waits), `Actions.getBindingName("jump")` says
+what to press for the device in use ("Space" or "A", see `Actions.isUsingGamepad()`), and
+`Actions.saveBindings(gameId)` / `Actions.loadBindings(gameId)` keep the choices next to the
+game's `SaveData`. Every game has the menu actions `ui_up`, `ui_down`, `ui_left`, `ui_right`,
+`ui_accept` and `ui_back` with keyboard and controller defaults.
+
+`GamepadAxis` (in `scratch-gamepad`) names one direction of a stick or a trigger, for binding.
+
+
+Menus and pause menus.
+
+`Stage.pauseWith(menu)` pauses the stage on screen under a menu stage: only the menu runs and
+hears input, drawn over the paused stage, which stands still and shows through darkened (a
+backdrop of the menu's covers it). `menu.close()` lets the paused stage run on where it stopped,
+`menu.getPausedStage()` names it, and switching to another stage ends both.
+
+The new extension `scratch-ui` (in the `-all` jar and the online IDE) has widgets for menus:
+`Button` (`whenPressed()`), `Toggle` (`whenChanged(boolean)`), `Slider` (`whenChanged(double)`,
+in steps) and `Choice` (`whenChanged(String)`). They are sprites on the UI layer that players use
+with the mouse, the keyboard or a controller: the arrow keys, WASD, the D-pad or the left stick
+move the focus to the nearest widget in that direction (wrapping around, repeating while held),
+Enter, Space or A press, and left and right change a slider or choice. Navigation uses the menu
+actions `ui_*` of `scratch-actions`, so players can rebind it. `focus()` chooses where the focus
+starts; `setLabel`, `setEnabled` and the colour setters change a widget.
+
+In the online IDE, `Drawing.polygon` now draws a colour's alpha, as on the desktop.
+
 
 ## 7.1.1
 
