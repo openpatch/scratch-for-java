@@ -29,7 +29,7 @@
   ],
   "referenceValidation": {
     "flavor": "standard",
-    "examples": 355,
+    "examples": 380,
     "knownUnsupportedExamples": 0
   },
   "members": [
@@ -8299,6 +8299,28 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Stage/close",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "close",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Closes this pause menu: the stage it paused (see [pauseWith(Stage)](pauseWith)) runs on. Does\nnothing for a stage that is no open pause menu.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Stage/constructor",
       "owner": "org.openpatch.scratch.Stage",
       "signatures": [
@@ -8773,6 +8795,28 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Stage/getPausedStage",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "getPausedStage",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Stage",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the stage this pause menu paused, or null when this stage is no open pause menu",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Stage/getShaders",
       "owner": "org.openpatch.scratch.Stage",
       "signatures": [
@@ -9025,6 +9069,34 @@
           "description": "Switches to the next backdrop, after the last to the first.",
           "returnDescription": "",
           "scratchblock": "next backdrop",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Stage/pauseWith",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "pauseWith",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Stage"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "menu"
+          ],
+          "parameterDescriptions": [
+            "the pause menu, a stage of its own"
+          ],
+          "description": "Pauses this stage under a menu, e.g. when the player presses Escape: from the next tick on\nonly the menu runs and gets input. It is drawn over this stage, which stands still and shows\nthrough darkened (unless the menu has a backdrop). The menu ends with [close()](close), and this\nstage runs on where it stopped. Switching to another stage ends both.\n\nOnly the stage on screen can be paused, and one menu at a time. Music, sounds and timers\ngo on while paused.",
+          "returnDescription": "",
+          "scratchblock": "",
           "since": ""
         }
       ],
@@ -12379,6 +12451,50 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Window/getMusicVolume",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "getMusicVolume",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the volume of the background music, from 0 to 100",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Window/getSoundVolume",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "getSoundVolume",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the volume of every sound sprites and stages play, from 0 to 100",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Window/getStage",
       "owner": "org.openpatch.scratch.Window",
       "signatures": [
@@ -12436,6 +12552,50 @@
           "parameterDescriptions": [],
           "description": "",
           "returnDescription": "whether debug mode is on",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Window/isFullScreen",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "isFullScreen",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the window fills the screen, by [useFullScreen()](useFullScreen),\n    [setFullScreen(boolean)](setFullScreen), F11 or Alt+Enter",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Window/isMusicPlaying",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "isMusicPlaying",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether background music was started with [playMusic(String)](playMusic) and not\n    stopped",
           "scratchblock": "",
           "since": ""
         }
@@ -12555,6 +12715,56 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Window/playMusic",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "playMusic",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "path"
+          ],
+          "parameterDescriptions": [
+            "a WAV or OGG file, e.g. `\"assets/theme.ogg\"`, or a built-in sound's name"
+          ],
+          "description": "Plays background music on a loop. It keeps playing when the stage changes, and only one\ntrack plays at a time: a new one replaces the old, and the track that is already playing\nplays on (so every stage may ask for its music). Long Ogg files are streamed, so a song of\nseveral minutes costs little memory.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "playMusic",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "path",
+            "seconds"
+          ],
+          "parameterDescriptions": [
+            "a WAV or OGG file, e.g. `\"assets/boss.ogg\"`, or a built-in sound's name",
+            "how long the old track fades out while the new one fades in"
+          ],
+          "description": "Plays background music on a loop, fading from the current track to the new one.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Window/resume",
       "owner": "org.openpatch.scratch.Window",
       "signatures": [
@@ -12605,6 +12815,34 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Window/setFullScreen",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "setFullScreen",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "boolean"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "fullScreen"
+          ],
+          "parameterDescriptions": [
+            "true for full screen, false for a window"
+          ],
+          "description": "Switches between full screen (a borderless window at the screen's size) and a window, e.g.\nfrom an options menu. Players can also switch with F11 or Alt+Enter. In a browser, full\nscreen is only allowed right after a click or key press, so it may stay a window there.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "A page may only enter fullscreen right after a click or key press, and learner code runs later; this only reports a limitation. isFullScreen() works and reports the output panel's fullscreen.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Window/setGameSpeed",
       "owner": "org.openpatch.scratch.Window",
       "signatures": [
@@ -12623,6 +12861,62 @@
             "the game speed"
           ],
           "description": "How fast the game runs: 1 is normal, 2 twice as fast, 0.5 half as fast; up to 8. Each tick\nstill is 1/60 s of game time; there are more or fewer of them per second.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Window/setMusicVolume",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "setMusicVolume",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "volume"
+          ],
+          "parameterDescriptions": [
+            "from 0 to 100 (the default)"
+          ],
+          "description": "Sets the volume of the background music, e.g. from an options menu. Sounds of sprites and\nstages are not affected.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Window/setSoundVolume",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "setSoundVolume",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "volume"
+          ],
+          "parameterDescriptions": [
+            "from 0 to 100 (the default)"
+          ],
+          "description": "Sets the volume of every sound sprites and stages play, e.g. from an options menu, on top of\ntheir own volumes. The background music is not affected.",
           "returnDescription": "",
           "scratchblock": "",
           "since": ""
@@ -12673,6 +12967,28 @@
           "parameterNames": [],
           "parameterDescriptions": [],
           "description": "While paused: runs exactly one tick.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Window/stopMusic",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "stopMusic",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Stops the background music.",
           "returnDescription": "",
           "scratchblock": "",
           "since": ""
@@ -12943,6 +13259,490 @@
           "parameterNames": [],
           "parameterDescriptions": [],
           "description": "Called when the program ends, on the game thread. Override it to save, say.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/ActionListener/constructor",
+      "owner": "org.openpatch.scratch.actions.ActionListener",
+      "signatures": [],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/ActionListener/whenActionPressed",
+      "owner": "org.openpatch.scratch.actions.ActionListener",
+      "signatures": [
+        {
+          "name": "whenActionPressed",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "action"
+          ],
+          "parameterDescriptions": [
+            "the action's name, as bound with [Actions.bind(String, org.openpatch.scratch.KeyCode...)](../Actions/bind)"
+          ],
+          "description": "An action started.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/ActionListener/whenActionReleased",
+      "owner": "org.openpatch.scratch.actions.ActionListener",
+      "signatures": [
+        {
+          "name": "whenActionReleased",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "action"
+          ],
+          "parameterDescriptions": [
+            "the action's name"
+          ],
+          "description": "An action ended.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/bind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "bind",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String",
+            "org.openpatch.scratch.KeyCode[]"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "action",
+            "keys"
+          ],
+          "parameterDescriptions": [
+            "the action's name, e.g. \"jump\"",
+            "the keys"
+          ],
+          "description": "Binds keys to an action, in addition to what it is bound to already.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "bind",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String",
+            "org.openpatch.scratch.MouseCode[]"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "action",
+            "buttons"
+          ],
+          "parameterDescriptions": [
+            "the action's name, e.g. \"shoot\"",
+            "the mouse buttons"
+          ],
+          "description": "Binds mouse buttons to an action, in addition to what it is bound to already.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "bind",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String",
+            "org.openpatch.scratch.gamepad.GamepadButton[]"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "action",
+            "buttons"
+          ],
+          "parameterDescriptions": [
+            "the action's name, e.g. \"jump\"",
+            "the buttons, on any player's controller"
+          ],
+          "description": "Binds controller buttons to an action, in addition to what it is bound to already.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "bind",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String",
+            "org.openpatch.scratch.gamepad.GamepadAxis[]"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "action",
+            "axes"
+          ],
+          "parameterDescriptions": [
+            "the action's name, e.g. \"left\"",
+            "the stick directions or triggers, on any player's controller"
+          ],
+          "description": "Binds stick directions or triggers to an action, in addition to what it is bound to already.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/cancelRebind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "cancelRebind",
+          "constructor": false,
+          "static": true,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Stops waiting for a key or button; the action keeps what it was bound to.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/constructor",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/getAxis",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "getAxis",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String",
+            "java.lang.String"
+          ],
+          "returns": "double",
+          "parameterNames": [
+            "negative",
+            "positive"
+          ],
+          "parameterDescriptions": [
+            "the action that counts down to -1, e.g. \"left\"",
+            "the action that counts up to 1, e.g. \"right\""
+          ],
+          "description": "One direction from two opposite actions, e.g. `getAxis(\"left\", \"right\")` for walking.",
+          "returnDescription": "from -1 to 1; 0 when neither or both are pressed",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/getBindingName",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "getBindingName",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "java.lang.String",
+          "parameterNames": [
+            "action"
+          ],
+          "parameterDescriptions": [
+            "the action's name"
+          ],
+          "description": "What to tell the player to press for an action, for the device they use now (see\n[isUsingGamepad()](isUsingGamepad)): \"Space\", \"A\", \"Left stick left\", \\u2026 The first one bound counts.",
+          "returnDescription": "the name of a key or button; empty when nothing is bound",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/getValue",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "getValue",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "double",
+          "parameterNames": [
+            "action"
+          ],
+          "parameterDescriptions": [
+            "the action's name"
+          ],
+          "description": "",
+          "returnDescription": "how far the action is pressed: 0 or 1 for keys and buttons, anything between for\n    sticks and triggers",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/isPressed",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "isPressed",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "action"
+          ],
+          "parameterDescriptions": [
+            "the action's name"
+          ],
+          "description": "",
+          "returnDescription": "whether the action is pressed: one of its keys or buttons is down, or a stick bound\n    to it is pushed more than half-way",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/isRebinding",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "isRebinding",
+          "constructor": false,
+          "static": true,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether [rebind(String)](rebind) is waiting for a key or button",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/isUsingGamepad",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "isUsingGamepad",
+          "constructor": false,
+          "static": true,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the player last used a controller (else keyboard or mouse): menus can show\n    \"Press A\" instead of \"Press Space\"",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/loadBindings",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "loadBindings",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "gameId"
+          ],
+          "parameterDescriptions": [
+            "the game's ID, as for [SaveData](../SaveData/index)"
+          ],
+          "description": "Loads the player's choices of keys and buttons saved with [saveBindings(String)](saveBindings). Call\nit once when the game starts, before or after binding the actions.",
+          "returnDescription": "whether choices were there to load; if they could not be read, the reason is printed",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/rebind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "rebind",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "action"
+          ],
+          "parameterDescriptions": [
+            "the action's name"
+          ],
+          "description": "Lets the player choose a new key or button for an action, e.g. from an options menu: the\nnext key, mouse button, controller button or stick direction pressed replaces what the action\nwas bound to on that device (a key replaces the keys and mouse buttons, a controller button the\ncontroller's). Escape cancels. While it waits, no action is pressed, so menus do not react to\nthe new key.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/resetBindings",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "resetBindings",
+          "constructor": false,
+          "static": true,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Forgets the player's choices: every action is bound as the game's code says again.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/saveBindings",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "saveBindings",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "gameId"
+          ],
+          "parameterDescriptions": [
+            "the game's ID, as for [SaveData](../SaveData/index), e.g. \"org.example.mygame\""
+          ],
+          "description": "Saves the player's choices of keys and buttons, in the same place as [SaveData](../SaveData/index) saves.",
+          "returnDescription": "whether it was saved; if not, the reason is printed",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "actions/Actions/unbind",
+      "owner": "org.openpatch.scratch.actions.Actions",
+      "signatures": [
+        {
+          "name": "unbind",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "action"
+          ],
+          "parameterDescriptions": [
+            "the action's name"
+          ],
+          "description": "Removes an action and everything bound to it.",
           "returnDescription": "",
           "scratchblock": "",
           "since": ""
@@ -18745,6 +19545,769 @@
           "static": false,
           "parameters": [],
           "returns": "org.openpatch.scratch.tiled.TilesetImage",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Button/constructor",
+      "owner": "org.openpatch.scratch.ui.Button",
+      "signatures": [
+        {
+          "name": "Button",
+          "constructor": true,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "org.openpatch.scratch.ui.Button",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the label"
+          ],
+          "description": "A button of 200 × 40 stage pixels.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Button/whenPressed",
+      "owner": "org.openpatch.scratch.ui.Button",
+      "signatures": [
+        {
+          "name": "whenPressed",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Called when the button is pressed. Override it with what the button does.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Choice/constructor",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "signatures": [
+        {
+          "name": "Choice",
+          "constructor": true,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "java.lang.String[]"
+          ],
+          "returns": "org.openpatch.scratch.ui.Choice",
+          "parameterNames": [
+            "text",
+            "options"
+          ],
+          "parameterDescriptions": [
+            "the label",
+            "the options, at least one"
+          ],
+          "description": "A choice of 300 × 40 stage pixels that starts at the first option.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Choice/getIndex",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "signatures": [
+        {
+          "name": "getIndex",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "int",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the position of the option chosen, from 0",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Choice/getSelected",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "signatures": [
+        {
+          "name": "getSelected",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.lang.String",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the option chosen",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Choice/setSelected",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "signatures": [
+        {
+          "name": "setSelected",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "option"
+          ],
+          "parameterDescriptions": [
+            "the option to choose; one it does not have is ignored. [whenChanged(String)](whenChanged) is not called"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Choice/whenChanged",
+      "owner": "org.openpatch.scratch.ui.Choice",
+      "signatures": [
+        {
+          "name": "whenChanged",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "option"
+          ],
+          "parameterDescriptions": [
+            "the option chosen now"
+          ],
+          "description": "Called when the player chooses another option (not by [setSelected(String)](setSelected)).",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Slider/constructor",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "signatures": [
+        {
+          "name": "Slider",
+          "constructor": true,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "double",
+            "double",
+            "double"
+          ],
+          "returns": "org.openpatch.scratch.ui.Slider",
+          "parameterNames": [
+            "text",
+            "min",
+            "max",
+            "value"
+          ],
+          "parameterDescriptions": [
+            "the label",
+            "the smallest value",
+            "the largest value",
+            "the value it starts at"
+          ],
+          "description": "A slider of 300 × 40 stage pixels, in 20 steps.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Slider/getStep",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "signatures": [
+        {
+          "name": "getStep",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "how much left and right change the value",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Slider/getValue",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "signatures": [
+        {
+          "name": "getValue",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the value",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Slider/setStep",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "signatures": [
+        {
+          "name": "setStep",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "step"
+          ],
+          "parameterDescriptions": [
+            "how much left and right change the value; the mouse snaps to it too"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Slider/setValue",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "signatures": [
+        {
+          "name": "setValue",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "value"
+          ],
+          "parameterDescriptions": [
+            "the new value, kept between the smallest and the largest; [whenChanged(double)](whenChanged) is not called"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Slider/whenChanged",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "signatures": [
+        {
+          "name": "whenChanged",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "value"
+          ],
+          "parameterDescriptions": [
+            "the new value"
+          ],
+          "description": "Called when the player changes the value (not by [setValue(double)](setValue)).",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Toggle/constructor",
+      "owner": "org.openpatch.scratch.ui.Toggle",
+      "signatures": [
+        {
+          "name": "Toggle",
+          "constructor": true,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "boolean"
+          ],
+          "returns": "org.openpatch.scratch.ui.Toggle",
+          "parameterNames": [
+            "text",
+            "on"
+          ],
+          "parameterDescriptions": [
+            "the label",
+            "whether it starts on"
+          ],
+          "description": "A toggle of 300 × 40 stage pixels.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Toggle/isOn",
+      "owner": "org.openpatch.scratch.ui.Toggle",
+      "signatures": [
+        {
+          "name": "isOn",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether it is on",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Toggle/setOn",
+      "owner": "org.openpatch.scratch.ui.Toggle",
+      "signatures": [
+        {
+          "name": "setOn",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "boolean"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "on"
+          ],
+          "parameterDescriptions": [
+            "whether it is on; [whenChanged(boolean)](whenChanged) is not called"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Toggle/whenChanged",
+      "owner": "org.openpatch.scratch.ui.Toggle",
+      "signatures": [
+        {
+          "name": "whenChanged",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "boolean"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "on"
+          ],
+          "parameterDescriptions": [
+            "whether it is on now"
+          ],
+          "description": "Called when the player flips the toggle (not by [setOn(boolean)](setOn)).",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/constructor",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/draw",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "draw",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.drawing.Drawing"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "drawing"
+          ],
+          "parameterDescriptions": [
+            ""
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/focus",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "focus",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Gives this widget the focus, e.g. the first button of a menu when it opens.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/getLabel",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "getLabel",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.lang.String",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the label",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/hide",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "hide",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/isEnabled",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "isEnabled",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether players can use this widget",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/isFocused",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "isFocused",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether this widget has the focus",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/setBackgroundColor",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "setBackgroundColor",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Color"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "color"
+          ],
+          "parameterDescriptions": [
+            "the panel's colour; with an alpha below 255 the stage shows through"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/setEnabled",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "setEnabled",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "boolean"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "enabled"
+          ],
+          "parameterDescriptions": [
+            "whether players can use it"
+          ],
+          "description": "A disabled widget is drawn faded and cannot get the focus or be pressed.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/setFocusColor",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "setFocusColor",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Color"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "color"
+          ],
+          "parameterDescriptions": [
+            "the ring and highlight of the focused widget"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/setLabel",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "setLabel",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the new label"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/setTextColor",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "setTextColor",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Color"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "color"
+          ],
+          "parameterDescriptions": [
+            "the label's colour"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/show",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "show",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
           "parameterNames": [],
           "parameterDescriptions": [],
           "description": "",

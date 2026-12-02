@@ -19,19 +19,19 @@ class AudioEngineTest {
     int buffer = engine.buffer(data);
     if (engine.isSilent()) {
       assertEquals(0, buffer);
-      assertEquals(0, engine.play(buffer, 1, false));
+      assertEquals(0, engine.play(data, 1, false, false));
       assertFalse(engine.isPlaying(0));
       return;
     }
     assertEquals(buffer, engine.buffer(data), "uploaded once");
-    engine.setMasterVolume(0.05); // quiet: this runs on developers' machines
-    int a = engine.play(buffer, 1, false), b = engine.play(buffer, 1, false);
+    engine.setSoundVolume(0.05); // quiet: this runs on developers' machines
+    int a = engine.play(data, 1, false, false), b = engine.play(data, 1, false, false);
     assertTrue(engine.isPlaying(a) && engine.isPlaying(b), "two copies at once");
     engine.stop(a);
     assertFalse(engine.isPlaying(a));
     assertTrue(engine.isPlaying(b));
     engine.stopAll();
     assertFalse(engine.isPlaying(b));
-    engine.setMasterVolume(1);
+    engine.setSoundVolume(1);
   }
 }

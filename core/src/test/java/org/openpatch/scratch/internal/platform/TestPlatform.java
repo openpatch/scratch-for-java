@@ -101,6 +101,11 @@ public final class TestPlatform implements Platform {
   }
 
   @Override
+  public VorbisStream openVorbis(byte[] encoded, String name) throws IOException {
+    return TestVorbisStream.open(encoded, name);
+  }
+
+  @Override
   public void showError(String title, String message) {
     System.err.println(title + ": " + message);
   }

@@ -1245,6 +1245,48 @@ public class Stage {
    */
   public void run() {}
 
+  // ---- pause menus ---------------------------------------------------------------------
+
+  /**
+   * Pauses this stage under a menu, e.g. when the player presses Escape: from the next tick on
+   * only the menu runs and gets input. It is drawn over this stage, which stands still and shows
+   * through darkened (unless the menu has a backdrop). The menu ends with {@link #close()}, and this
+   * stage runs on where it stopped. Switching to another stage ends both.
+   *
+   * <p>Only the stage on screen can be paused, and one menu at a time. Music, sounds and timers
+   * go on while paused.
+   *
+   * @param menu the pause menu, a stage of its own
+   *
+   * @example.files StagePauseWith.java
+   */
+  public void pauseWith(Stage menu) {
+    Game.current().pauseWith(this, menu);
+  }
+
+  /**
+   * Closes this pause menu: the stage it paused (see {@link #pauseWith(Stage)}) runs on. Does
+   * nothing for a stage that is no open pause menu.
+   *
+   * @example.files StagePauseWith.java
+   */
+  public void close() {
+    Game game = Game.currentOrNull();
+    if (game != null) {
+      game.closePauseMenu(this);
+    }
+  }
+
+  /**
+   * @return the stage this pause menu paused, or null when this stage is no open pause menu
+   *
+   * @example.files StagePauseWith.java
+   */
+  public Stage getPausedStage() {
+    Game game = Game.currentOrNull();
+    return game == null ? null : game.pausedUnder(this);
+  }
+
   // ---- the tick and the draw list (through SceneBridge) ------------------------------------
 
   void tick() {

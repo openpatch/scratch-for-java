@@ -34,6 +34,41 @@ public interface Platform {
   /** An Ogg Vorbis file as 16-bit samples. */
   Pcm decodeVorbis(byte[] encoded, String name) throws IOException;
 
+  /**
+   * An Ogg Vorbis file decoded piece by piece (long sounds and music stream instead of decoding
+   * whole), or null where the platform only decodes whole files.
+   *
+   * @param encoded the whole file; the stream keeps its own copy
+   * @throws IOException when the bytes are no Ogg Vorbis file
+   */
+  default VorbisStream openVorbis(byte[] encoded, String name) throws IOException {
+    return null;
+  }
+
+  /** A decoder that hands out an Ogg Vorbis file's samples a piece at a time. */
+  interface VorbisStream extends AutoCloseable {
+    int channels();
+
+    int sampleRate();
+
+    /** The length in seconds. */
+    double seconds();
+
+    /**
+     * Decodes the next samples into {@code out} from {@code offset}, at most {@code length} bytes:
+     * interleaved signed 16-bit, little-endian.
+     *
+     * @return the bytes written, a whole number of frames; 0 at the end (or for less than a frame)
+     */
+    int read(byte[] out, int offset, int length);
+
+    /** Back to the first sample. */
+    void rewind();
+
+    @Override
+    void close();
+  }
+
   /** A released game's error box: there is no console to read the error in. */
   void showError(String title, String message);
 

@@ -88,6 +88,13 @@ final class GlfwDisplay implements Display {
       // fullscreen is meant borderless: Alt+Tab or a click on another monitor must not minimise it
       glfwWindowHint(GLFW_AUTO_ICONIFY, GLFW_FALSE);
       glfwWindowHint(GLFW_VISIBLE, visible ? GLFW_TRUE : GLFW_FALSE);
+      String appId = appId();
+      if (appId != null) {
+        // what Linux docks match the game's .desktop entry by (Studio's export: StartupWMClass)
+        glfwWindowHintString(GLFW_X11_CLASS_NAME, appId);
+        glfwWindowHintString(GLFW_X11_INSTANCE_NAME, appId);
+        glfwWindowHintString(GLFW_WAYLAND_APP_ID, appId);
+      }
       long window = glfwCreateWindow(width, height, title, 0, 0);
       if (window == 0) {
         throw new IllegalStateException("no OpenGL 3.3 core context");
@@ -104,6 +111,41 @@ final class GlfwDisplay implements Display {
     glfwSetCursorPosCallback(window, (win, x, y) -> input.pointer(x, y));
     glfwSetMouseButtonCallback(window, (win, button, action, mods) -> input.button(button, action, mods));
     glfwSetScrollCallback(window, (win, dx, dy) -> input.scroll(dx, dy));
+  }
+
+  /**
+   * A released game's id for the window system: its name with only letters, digits, {@code _} and
+   * {@code -}, as Studio's export names the {@code .desktop} file; null when not released.
+   */
+  static String appId() {
+    String name = System.getProperty("scratch4j.release");
+    if (name == null) {
+      return null;
+    }
+    String id = name.replaceAll("[^A-Za-z0-9_-]", "");
+    return id.isEmpty() ? null : id;
+  }
+
+  @Override
+  public void setIcon(int width, int height, int[] argb) {
+    int platform = glfwGetPlatform();
+    if (platform != GLFW_PLATFORM_WIN32 && platform != GLFW_PLATFORM_X11) {
+      return; // macOS: the bundle's icon; Wayland: the desktop entry's (GLFW would report an error)
+    }
+    try (MemoryStack stack = MemoryStack.stackPush()) {
+      java.nio.ByteBuffer rgba = org.lwjgl.system.MemoryUtil.memAlloc(width * height * 4);
+      try {
+        for (int p : argb) {
+          rgba.put((byte) (p >> 16)).put((byte) (p >> 8)).put((byte) p).put((byte) (p >>> 24));
+        }
+        rgba.flip();
+        GLFWImage.Buffer images = GLFWImage.malloc(1, stack);
+        images.get(0).set(width, height, rgba);
+        glfwSetWindowIcon(this.handle, images);
+      } finally {
+        org.lwjgl.system.MemoryUtil.memFree(rgba);
+      }
+    }
   }
 
   private GLFWVidMode mode() {

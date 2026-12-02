@@ -96,6 +96,8 @@ public final class Game {
   private final java.util.concurrent.atomic.AtomicInteger steps = new java.util.concurrent.atomic.AtomicInteger();
   // a transition in progress (game thread only)
   private Stage transitionFrom;
+  /** The stage under an open pause menu (the current stage then), or null. */
+  private Stage pausedStage;
   private DrawList transitionFromList;
   private String transitionName, transitionSource;
   private int transitionTicks, transitionTick;
@@ -250,6 +252,15 @@ public final class Game {
    * one.
    */
   public void setStage(Stage stage) {
+    Stage paused = this.pausedStage;
+    if (paused != null) {
+      // a pause menu goes away with the stage it paused, unless that one comes back
+      this.pausedStage = null;
+      if (paused != stage) {
+        scene().shown(paused, false);
+        this.extensions.stageDisposed(paused);
+      }
+    }
     Stage old = this.stage;
     if (old == stage) {
       return;
@@ -264,6 +275,43 @@ public final class Game {
     if (stage != null) {
       scene().shown(stage, true);
     }
+  }
+
+  /**
+   * Pauses the stage on screen under {@code menu}: from the next tick on only the menu runs and
+   * gets input, drawn over the paused stage, which stands still and shows through darkened.
+   * Game thread.
+   *
+   * @throws IllegalStateException when {@code paused} is not on screen or a menu is open already
+   */
+  public void pauseWith(Stage paused, Stage menu) {
+    if (menu == null || menu == paused) {
+      throw new IllegalArgumentException("pauseWith needs another stage as the menu.");
+    }
+    if (this.stage != paused) {
+      throw new IllegalStateException("Only the stage on screen can be paused.");
+    }
+    if (this.pausedStage != null) {
+      throw new IllegalStateException("A pause menu is open already.");
+    }
+    this.pausedStage = paused;
+    this.stage = menu;
+    this.keysPressedHere.clear();
+    this.buttonsPressedHere.clear();
+    scene().shown(menu, true);
+  }
+
+  /** Closes {@code menu} if it is the open pause menu: the paused stage runs on. Game thread. */
+  public void closePauseMenu(Stage menu) {
+    if (this.pausedStage == null || this.stage != menu) {
+      return;
+    }
+    this.setStage(this.pausedStage);
+  }
+
+  /** The stage paused under {@code menu}, or null when {@code menu} is no open pause menu. */
+  public Stage pausedUnder(Stage menu) {
+    return this.stage == menu ? this.pausedStage : null;
   }
 
   /**
@@ -482,6 +530,10 @@ public final class Game {
       return null;
     }
     DrawList list = scene().draw(stage, this.tick);
+    Stage paused = this.pausedStage;
+    if (paused != null) {
+      list = list.over(scene().draw(paused, this.tick));
+    }
     if (this.transitionFrom != null) {
       list = list.withTransition(new org.openpatch.scratch.internal.draw.TransitionDraw(this.transitionFromList,
           this.transitionName, this.transitionSource, this.transitionTick / (double) this.transitionTicks));

@@ -32,6 +32,17 @@ class WebExportTest {
           if (this.isKeyPressed(KeyCode.SPACE)) {
             this.playSound("handleCoins");
           }
+          // music, volumes and fullscreen compile for the browser too (music runs a thread there)
+          Window window = Window.getInstance();
+          if (this.isKeyPressed(KeyCode.M) && !window.isMusicPlaying()) {
+            window.playMusic("handleCoins", 1);
+            window.setMusicVolume(window.getMusicVolume() / 2);
+            window.setSoundVolume(window.getSoundVolume() / 2);
+            window.setFullScreen(!window.isFullScreen());
+          }
+          if (this.isKeyPressed(KeyCode.S)) {
+            window.stopMusic();
+          }
         }
 
         public static void main(String[] args) {

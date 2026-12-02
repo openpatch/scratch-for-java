@@ -36,6 +36,7 @@ and sometimes several screens.
 | [Donut IO](/examples/donut-io) | Switching between stages, and many sprites at once |
 | [Robot](/examples/robot) | A stage and a sprite class of their own, with hitboxes shown |
 | [Sensing](/examples/sensing) | Touching the mouse pointer, and hitboxes of your own |
+| [Pause Menu](/examples/pause-menu) | Keyboard or controller, a pause menu with sliders, keys players choose, and music |
 
 ## Going further
 

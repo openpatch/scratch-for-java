@@ -127,6 +127,11 @@ public final class DesktopPlatform implements Platform {
   }
 
   @Override
+  public VorbisStream openVorbis(byte[] encoded, String name) throws IOException {
+    return StbVorbisStream.open(encoded, name);
+  }
+
+  @Override
   public void showError(String title, String message) {
     TinyFileDialogs.tinyfd_messageBox(title, message, "ok", "error", 1);
   }

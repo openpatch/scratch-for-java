@@ -130,6 +130,9 @@ class OnlineExampleTest {
         + "import org.openpatch.scratch.recorder.*;\n"
         + "import org.openpatch.scratch.save.*;\n"
         + "import org.openpatch.scratch.tiled.*;\n"
+        + "import org.openpatch.scratch.gamepad.*;\n"
+        + "import org.openpatch.scratch.actions.*;\n"
+        + "import org.openpatch.scratch.ui.*;\n"
         + online;
   }
 

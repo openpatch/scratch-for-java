@@ -37,11 +37,27 @@ public final class SoundBank {
 
   /** Decodes a WAV or OGG file (once per path in the program) and names it. */
   public void add(String name, String path) {
-    this.sounds.put(name, DECODED.computeIfAbsent(path, p -> {
+    this.sounds.put(name, load(path, "sound"));
+  }
+
+  /**
+   * The sound at {@code path}, decoded once per path in the program (a long Ogg file is only
+   * opened: it streams).
+   *
+   * @param type what it is for, for the debug note on files loaded after the loading screen
+   * @throws IllegalArgumentException when there is no such sound or it cannot be decoded
+   */
+  public static SoundData load(String path, String type) {
+    return DECODED.computeIfAbsent(path, p -> {
       SoundData data = SoundData.load(p);
-      Assets.noteLoadedLate("sound", p);
+      Assets.noteLoadedLate(type, p);
       return data;
-    }));
+    });
+  }
+
+  /** The sound at {@code path} if it was loaded already, else null. */
+  public static SoundData loaded(String path) {
+    return DECODED.get(path);
   }
 
   /** Starts a sound unless it is playing already. */
@@ -55,7 +71,7 @@ public final class SoundBank {
     if (handle != null && engine.isPlaying(handle)) {
       return;
     }
-    this.playing.put(name, engine.play(engine.buffer(data), this.volume / 100, false));
+    this.playing.put(name, engine.play(data, this.volume / 100, false, false));
   }
 
   /** Starts another copy of a sound, at a volume of its own (0–100); returns its handle. */
@@ -65,7 +81,7 @@ public final class SoundBank {
       return 0;
     }
     AudioEngine engine = AudioEngine.get();
-    int handle = engine.play(engine.buffer(data), clamp(volume) / 100 * this.volume / 100, false);
+    int handle = engine.play(data, clamp(volume) / 100 * this.volume / 100, false, false);
     this.copies.add(handle);
     return handle;
   }

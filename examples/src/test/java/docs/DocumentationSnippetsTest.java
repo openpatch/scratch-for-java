@@ -346,6 +346,8 @@ class DocumentationSnippetsTest {
         + "import org.openpatch.scratch.drawing.*;\n"
         + "import org.openpatch.scratch.save.*;\n"
         + "import org.openpatch.scratch.tiled.*;\nimport java.io.*;\n"
+        + "import org.openpatch.scratch.gamepad.*;\nimport org.openpatch.scratch.actions.*;\n"
+        + "import org.openpatch.scratch.ui.*;\n"
         + "import java.text.*;\nimport java.util.*;\n" + block;
   }
 }

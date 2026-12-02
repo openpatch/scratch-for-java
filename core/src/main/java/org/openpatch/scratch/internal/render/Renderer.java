@@ -139,7 +139,10 @@ public final class Renderer {
     glClear(GL_COLOR_BUFFER_BIT);
     TransitionDraw transition = list.transition();
     if (transition == null || transition.from() == null) {
-      this.renderStage(list, null, framebufferWidth, framebufferHeight, frame);
+      if (list.under() != null) {
+        this.renderStage(list.under(), null, framebufferWidth, framebufferHeight, frame, false);
+      }
+      this.renderStage(list, null, framebufferWidth, framebufferHeight, frame, list.under() != null);
     } else {
       int w = (int) Math.round(frame[2]), h = (int) Math.round(frame[3]);
       this.frameA = this.sized(this.frameA, w, h, 1);
@@ -174,7 +177,10 @@ public final class Renderer {
     this.capture = this.sized(this.capture, w, h, 1);
     TransitionDraw transition = withTransition ? list.transition() : null;
     if (transition == null || transition.from() == null) {
-      this.renderStage(list, this.capture, w, h, whole);
+      if (list.under() != null) {
+        this.renderStage(list.under(), this.capture, w, h, whole, false);
+      }
+      this.renderStage(list, this.capture, w, h, whole, list.under() != null);
     } else {
       this.captureFrom = this.sized(this.captureFrom, w, h, 1);
       this.captureTo = this.sized(this.captureTo, w, h, 1);
@@ -237,12 +243,21 @@ public final class Renderer {
   }
 
   private void renderStage(DrawList list, Target out, int targetW, int targetH, double[] frame) {
+    this.renderStage(list, out, targetW, targetH, frame, false);
+  }
+
+  /**
+   * @param over true for a pause menu over the stage just drawn into {@code out}: its world
+   *     picture (with its see-through background) is blended over what is there, not cleared
+   */
+  private void renderStage(DrawList list, Target out, int targetW, int targetH, double[] frame, boolean over) {
     boolean intoTarget = out != null;
     this.uploadCanvases(list);
     int w = list.width(), h = list.height();
     // smooth pixel art draws the world straight into the window, at its resolution: there is no
-    // world picture to blend or shade (a stage with shaders takes the crisp path instead)
-    boolean deviceWorld = !intoTarget && this.smoothWorld && list.stageShaders().isEmpty();
+    // world picture to blend or shade (a stage with shaders takes the crisp path instead); a pause
+    // menu needs its world picture to blend it over the paused stage
+    boolean deviceWorld = !intoTarget && this.smoothWorld && list.stageShaders().isEmpty() && !over;
     Texture worldPicture = null;
     if (!deviceWorld) {
       // 1. the world layers at stage resolution
@@ -264,7 +279,7 @@ public final class Renderer {
       }
       this.world.resolve();
       worldPicture = this.applyStageShaders(list, this.world);
-      if (this.smoothing > 0 && !intoTarget) {
+      if (this.smoothing > 0 && !intoTarget && !over) {
         // the window's own stage only: transitions draw two stages a frame, and captures stay
         // reproducible and leave the previous picture alone
         worldPicture = this.smooth(worldPicture, w, h);
@@ -274,7 +289,9 @@ public final class Renderer {
     // 2. into the letterbox, then what is drawn at the target's resolution
     if (intoTarget) {
       out.bind();
-      clear(0xff000000);
+      if (!over) {
+        clear(0xff000000);
+      }
     } else {
       glBindFramebuffer(GL_FRAMEBUFFER, 0);
       glViewport(0, 0, targetW, targetH);

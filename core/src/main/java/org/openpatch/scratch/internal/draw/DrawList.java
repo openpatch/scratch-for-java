@@ -27,6 +27,8 @@ import java.util.List;
  * @param overlayItems what extensions draw above everything, and the debug panel, in stage
  *     coordinates; left out of captures
  * @param cursor the image shown instead of the mouse pointer, or null for the system's
+ * @param under the stage paused under this one ({@code Stage.pauseWith}), drawn first and seen
+ *     through this one's dimmed background, or null
  */
 public record DrawList(
     int stageId,
@@ -45,12 +47,35 @@ public record DrawList(
     List<MonitorDraw> monitors,
     TransitionDraw transition,
     List<Item> overlayItems,
-    CursorDraw cursor) {
+    CursorDraw cursor,
+    DrawList under) {
+
+  /** What a pause menu's background becomes: the paused stage shows through, darkened. */
+  public static final int PAUSE_DIM = 0x99000000;
+
+  /** A list with no stage under it. */
+  public DrawList(int stageId, long tick, int width, int height, int stageColor, SpriteDraw backdrop,
+      CameraDraw camera, List<LayerDraw> layers, List<TextDraw> overlay, List<TextDraw> ui, AskDraw ask,
+      boolean debug, List<ShaderDraw> stageShaders, List<MonitorDraw> monitors, TransitionDraw transition,
+      List<Item> overlayItems, CursorDraw cursor) {
+    this(stageId, tick, width, height, stageColor, backdrop, camera, layers, overlay, ui, ask, debug, stageShaders,
+        monitors, transition, overlayItems, cursor, null);
+  }
 
   /** The same list with a transition in front of it. */
   public DrawList withTransition(TransitionDraw transition) {
     return new DrawList(this.stageId, this.tick, this.width, this.height, this.stageColor, this.backdrop, this.camera,
         this.layers, this.overlay, this.ui, this.ask, this.debug, this.stageShaders, this.monitors, transition,
-        this.overlayItems, this.cursor);
+        this.overlayItems, this.cursor, this.under);
+  }
+
+  /**
+   * This list as a pause menu over {@code under}: its background becomes {@link #PAUSE_DIM}, so
+   * the paused stage shows through darkened (a backdrop of the menu's still covers it).
+   */
+  public DrawList over(DrawList under) {
+    return new DrawList(this.stageId, this.tick, this.width, this.height, PAUSE_DIM, this.backdrop, this.camera,
+        this.layers, this.overlay, this.ui, this.ask, this.debug, this.stageShaders, this.monitors, this.transition,
+        this.overlayItems, this.cursor, under);
   }
 }

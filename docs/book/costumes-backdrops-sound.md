@@ -38,6 +38,20 @@ this.addCostume("hero", "assets/hero.png");
 Anything with a file ending is treated as a path, anything without one is looked
 up in the built-in library.
 
+## Music
+
+A sound added with `addSound` belongs to its sprite or stage and plays once. For
+background music, let the window play it: it loops, plays on when the stage
+changes, and fades from one track to the next.
+
+```java
+Window.getInstance().playMusic("assets/theme.ogg");
+```
+
+Music and sounds each have a volume players can change in an options menu, and
+long Ogg files are streamed instead of filling the memory. See
+[Finishing a game](/finishing-a-game#music-and-volume).
+
 ## Which way a costume faces
 
 A sprite with direction 90 faces right, just like in Scratch. That is why every

@@ -55,7 +55,10 @@ public final class WindowHost {
   private static final long UPLOAD_NANOS = 4_000_000;
   private static final long MAKING_STAGE_NANOS = 200_000_000;
   private double cursorX, cursorY;
-  private boolean fullScreen;
+  private volatile boolean fullScreen;
+  /** What the game asked for with {@link #setFullScreen}: 1 full screen, 0 windowed, -1 nothing. */
+  private final java.util.concurrent.atomic.AtomicInteger fullScreenRequest =
+      new java.util.concurrent.atomic.AtomicInteger(-1);
   private boolean vsync;
   /** The screen's refresh period: with working vsync, swaps come no faster than this. */
   private long refreshPeriod = 1_000_000_000L / 60;
@@ -121,11 +124,29 @@ public final class WindowHost {
     Platform.get().exit(0);
   }
 
+  /**
+   * The window's icon from an image file ({@code -Dscratch4j.icon}, set by Studio's export).
+   * A missing or broken file only costs the icon.
+   */
+  private void useIcon(String path) {
+    if (path == null || path.isBlank()) {
+      return;
+    }
+    try {
+      var image = org.openpatch.scratch.internal.image.Image.decode(
+          java.nio.file.Files.readAllBytes(java.nio.file.Path.of(path)), path);
+      this.display.setIcon(image.getWidth(), image.getHeight(), image.getArgb());
+    } catch (java.io.IOException | RuntimeException e) {
+      System.err.println("Scratch for Java: could not use the window icon " + path + ": " + e.getMessage());
+    }
+  }
+
   private void open() {
     boolean hidden = System.getProperty("scratch4j.preview") != null || Boolean.getBoolean("scratch4j.hidden");
     int[] size = this.initialSize();
     this.display.open(size[0], size[1], this.settings.title(), !hidden, new Input());
     this.windowOpen = true;
+    this.useIcon(System.getProperty("scratch4j.icon"));
     this.vsyncNeedsFocus = this.display.vsyncNeedsFocus();
     this.vsyncWorks = !"false".equals(System.getProperty("scratch4j.vsync"));
     this.vsync = this.wantsVsync();
@@ -171,6 +192,10 @@ public final class WindowHost {
     int swaps = 0, fastSwaps = 0;
     while (!this.display.shouldClose() && !this.closeRequested) {
       this.display.pollEvents();
+      int request = this.fullScreenRequest.getAndSet(-1);
+      if (request >= 0 && (request == 1) != this.fullScreen) {
+        this.toggleFullScreen();
+      }
       long now = System.nanoTime();
       DrawList list;
       if (this.loadingScreen != null) {
@@ -487,6 +512,20 @@ public final class WindowHost {
     double left = Math.floor((framebuffer[0] - sw * scale) / 2), top = Math.floor((framebuffer[1] - sh * scale) / 2);
     double sx = (x * toFb - left) / scale - sw / 2.0, sy = sh / 2.0 - (y * toFb - top) / scale;
     return new double[] {sx, sy};
+  }
+
+  /**
+   * Asks for full screen or a window; the window thread switches before the next frame. Any
+   * thread.
+   */
+  public void setFullScreen(boolean fullScreen) {
+    this.fullScreenRequest.set(fullScreen ? 1 : 0);
+  }
+
+  /** Full screen, or about to be: a request not yet carried out counts. Any thread. */
+  public boolean isFullScreen() {
+    int request = this.fullScreenRequest.get();
+    return request >= 0 ? request == 1 : this.fullScreen;
   }
 
   /** Borderless window at the screen's size, and back. */

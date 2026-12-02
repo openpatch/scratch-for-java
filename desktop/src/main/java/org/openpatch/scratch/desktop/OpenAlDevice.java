@@ -59,8 +59,11 @@ final class OpenAlDevice implements AudioDevice {
         ? (bits == 8 ? AL_FORMAT_MONO8 : AL_FORMAT_MONO16)
         : (bits == 8 ? AL_FORMAT_STEREO8 : AL_FORMAT_STEREO16);
     // alBufferData copies on upload, so a scratch direct buffer is enough and ours to free
-    ByteBuffer direct = MemoryUtil.memAlloc(samples.length).put(samples).flip();
     int buffer = alGenBuffers();
+    if (samples.length == 0) {
+      return buffer; // filled later (a stream's)
+    }
+    ByteBuffer direct = MemoryUtil.memAlloc(samples.length).put(samples).flip();
     if (bits == 8) {
       alBufferData(buffer, format, direct, sampleRate);
     } else {
@@ -96,6 +99,43 @@ final class OpenAlDevice implements AudioDevice {
   @Override
   public void stop(int source) {
     alSourceStop(source);
+    alSourcei(source, AL_BUFFER, 0); // detaches its buffer and its queue: both may be deleted or reused
+  }
+
+  @Override
+  public boolean canStream() {
+    return true;
+  }
+
+  @Override
+  public void fillBuffer(int buffer, byte[] samples, int length, int channels, int bits, int sampleRate) {
+    int format = channels == 1
+        ? (bits == 8 ? AL_FORMAT_MONO8 : AL_FORMAT_MONO16)
+        : (bits == 8 ? AL_FORMAT_STEREO8 : AL_FORMAT_STEREO16);
+    ByteBuffer direct = MemoryUtil.memAlloc(length).put(samples, 0, length).flip();
+    if (bits == 8) {
+      alBufferData(buffer, format, direct, sampleRate);
+    } else {
+      alBufferData(buffer, format, direct.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer(), sampleRate);
+    }
+    MemoryUtil.memFree(direct);
+  }
+
+  @Override
+  public void queue(int source, int buffer) {
+    alSourceQueueBuffers(source, buffer);
+  }
+
+  @Override
+  public int unqueueProcessed(int source) {
+    return alGetSourcei(source, AL_BUFFERS_PROCESSED) > 0 ? alSourceUnqueueBuffers(source) : 0;
+  }
+
+  @Override
+  public void playQueued(int source, float gain) {
+    alSourcei(source, AL_LOOPING, AL_FALSE); // the queue loops by being refilled
+    alSourcef(source, AL_GAIN, gain);
+    alSourcePlay(source);
   }
 
   @Override

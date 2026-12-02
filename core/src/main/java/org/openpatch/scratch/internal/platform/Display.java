@@ -73,6 +73,12 @@ public interface Display {
    */
   boolean setFullScreen(boolean fullScreen);
 
+  /**
+   * The window's icon (taskbar, title bar) from straight ARGB pixels. Platforms that take the
+   * icon from elsewhere (a macOS app bundle, a Wayland desktop entry, a web page) ignore it.
+   */
+  default void setIcon(int width, int height, int[] argb) {}
+
   /** A mouse pointer from straight ARGB pixels; 0 when the platform has none. */
   long createCursor(int width, int height, int[] argb, int hotX, int hotY);
 

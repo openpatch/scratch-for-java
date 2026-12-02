@@ -29,6 +29,10 @@
       "status": "desktop-only",
       "reason": "The embedded browser output uses its enclosing page; this desktop window option only reports a limitation."
     },
+    "Window/setFullScreen": {
+      "status": "desktop-only",
+      "reason": "A page may only enter fullscreen right after a click or key press, and learner code runs later; this only reports a limitation. isFullScreen() works and reports the output panel's fullscreen."
+    },
     "Window/useSplashLogo": {
       "status": "desktop-only",
       "reason": "The browser has no desktop splash window. This option only reports a limitation."

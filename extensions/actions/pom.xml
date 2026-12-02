@@ -1,0 +1,66 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.openpatch</groupId>
+        <artifactId>scratch-parent</artifactId>
+        <version>7.1.1</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <!-- Input actions (Actions, ActionListener): named actions bound to keys, mouse buttons and
+         controller buttons or sticks, rebindable by players and saved with SaveData. Reads the
+         controllers through scratch-gamepad, so desktop only like it. -->
+    <artifactId>scratch-actions</artifactId>
+    <packaging>jar</packaging>
+    <name>Scratch for Java: Actions</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.openpatch</groupId>
+            <artifactId>scratch</artifactId>
+        </dependency>
+        <!-- tests decode images and open sound through the desktop platform -->
+        <dependency>
+            <groupId>org.openpatch</groupId>
+            <artifactId>scratch-desktop</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.openpatch</groupId>
+            <artifactId>scratch-gamepad</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openpatch</groupId>
+            <artifactId>scratch-save</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-testCompile</id>
+                        <configuration>
+                            <!-- the tests (not the extension) run a headless game, post input and drive
+                                 the input snapshot, which the core does not export -->
+                            <compilerArgs>
+                                <arg>--add-exports</arg>
+                                <arg>org.openpatch.scratch/org.openpatch.scratch.internal=org.openpatch.scratch.actions</arg>
+                                <arg>--add-exports</arg>
+                                <arg>org.openpatch.scratch/org.openpatch.scratch.internal.input=org.openpatch.scratch.actions</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

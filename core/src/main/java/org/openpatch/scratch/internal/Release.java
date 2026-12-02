@@ -31,6 +31,11 @@ public final class Release {
     return NAME != null && !NAME.isBlank();
   }
 
+  /** The released game's name, or null when this run is not a released game. */
+  public static String name() {
+    return isOn() ? NAME : null;
+  }
+
   /** Once, before anything is printed: stdout and stderr go to the log file as well. */
   public static synchronized void start() {
     if (!isOn() || log != null) {

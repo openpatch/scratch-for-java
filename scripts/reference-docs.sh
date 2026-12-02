@@ -34,7 +34,7 @@ OUT="$WORK/reference"
 # the packages of the public API, shared by both runs below
 PACKAGES="org.openpatch.scratch org.openpatch.scratch.extension \
   org.openpatch.scratch.tiled org.openpatch.scratch.save org.openpatch.scratch.recorder \
-  org.openpatch.scratch.drawing org.openpatch.scratch.gamepad"
+  org.openpatch.scratch.drawing org.openpatch.scratch.gamepad org.openpatch.scratch.actions org.openpatch.scratch.ui"
 
 echo "reference-docs: writing the pages"
 javadoc -quiet -public \

@@ -96,7 +96,7 @@ desktop/                 artifact `scratch-desktop`: the Platform on LWJGL (GLFW
 web/                     artifact `scratch-web`: the Platform in a browser (WebGL2, canvas, Web
                          Audio; s4j.js), and export/WebExport, which compiles a game with TeaVM
                          (Wasm GC, strict) into a web page
-extensions/{tiled,save,recorder,drawing}/   `scratch-<name>`, package org.openpatch.scratch.<name>,
+extensions/{tiled,save,recorder,drawing,gamepad,actions,ui}/   `scratch-<name>`, package org.openpatch.scratch.<name>,
                          public API only, registered through ServiceLoader
 all/                     fat jar + src/build/BuildChecks.java
 examples/                demos/ (runnable projects), reference/ (one example per documented

@@ -66,7 +66,7 @@ public class Text {
    *
    * @param text what it says
    * @param x x of its position
-   * @param y y of its position (the first line's baseline)
+   * @param y y of its position (the middle of the first line; further lines hang below)
    * @param width where lines wrap; 0 for no wrapping
    */
   public Text(String text, double x, double y, double width) {
@@ -78,7 +78,8 @@ public class Text {
    *
    * @param text what it says
    * @param x x of its position
-   * @param y y of its position: the first baseline for plain text, the bottom edge of a box
+   * @param y y of its position: the middle of the first line for plain text, the bottom edge of
+   *     a box
    * @param width where lines wrap; 0 for no wrapping
    * @param style plain, box, speech or thought bubble
    */

@@ -52,6 +52,8 @@
         <module>extensions/recorder</module>
         <module>extensions/drawing</module>
         <module>extensions/gamepad</module>
+        <module>extensions/actions</module>
+        <module>extensions/ui</module>
         <module>all</module>
         <module>examples</module>
     </modules>

@@ -7,15 +7,23 @@ import org.openpatch.scratch.internal.image.Images;
 import org.openpatch.scratch.internal.platform.Platform;
 
 /**
- * A sound decoded to raw PCM, ready for the audio device: 8- or 16-bit, mono or stereo, little-endian as
- * WAV stores it (8-bit unsigned, 16-bit signed).
+ * A sound ready for the audio device: decoded to raw PCM, 8- or 16-bit, mono or stereo,
+ * little-endian as WAV stores it (8-bit unsigned, 16-bit signed). An Ogg file longer than
+ * {@link #STREAM_SECONDS} is <em>streamed</em> instead where the platform can: only the encoded
+ * file is kept, and each playback decodes it a piece at a time (a 3-minute song is ~3 MB instead
+ * of ~32 MB).
  */
 public final class SoundData {
+
+  /** Ogg files longer than this stream instead of being decoded whole. */
+  public static final double STREAM_SECONDS = 20;
 
   private final int channels;
   private final int sampleRate;
   private final int bits;
-  private final byte[] pcm;
+  private final byte[] pcm; // null when streamed
+  private final byte[] encoded; // the Ogg file when streamed, else null
+  private final String name;
   private final double seconds;
 
   private SoundData(int channels, int sampleRate, int bits, byte[] pcm) {
@@ -23,7 +31,48 @@ public final class SoundData {
     this.sampleRate = sampleRate;
     this.bits = bits;
     this.pcm = pcm;
+    this.encoded = null;
+    this.name = null;
     this.seconds = pcm.length / (channels * sampleRate * (bits / 8.0));
+  }
+
+  private SoundData(int channels, int sampleRate, double seconds, byte[] encoded, String name) {
+    this.channels = channels;
+    this.sampleRate = sampleRate;
+    this.bits = 16;
+    this.pcm = null;
+    this.encoded = encoded;
+    this.name = name;
+    this.seconds = seconds;
+  }
+
+  /** Whether this sound streams: {@link #pcm()} is null, {@link #openStream()} decodes it. */
+  public boolean isStreamed() {
+    return this.encoded != null;
+  }
+
+  /**
+   * A new decoder for a streamed sound, from its first sample; each playback has its own.
+   *
+   * @throws IOException when it cannot be decoded
+   */
+  public Platform.VorbisStream openStream() throws IOException {
+    if (this.encoded == null) {
+      throw new IllegalStateException("not a streamed sound");
+    }
+    return Platform.get().openVorbis(this.encoded, this.name);
+  }
+
+  /** An Ogg file as a streamed sound whatever its length (tests: the built-in sounds are short). */
+  static SoundData streamed(byte[] ogg, String name) throws IOException {
+    try (Platform.VorbisStream probe = Platform.get().openVorbis(ogg, name)) {
+      return new SoundData(probe.channels(), probe.sampleRate(), probe.seconds(), ogg, name);
+    }
+  }
+
+  /** A streamed sound decoded whole, for an audio device that cannot stream; else this. */
+  public SoundData decodedWhole() throws IOException {
+    return this.encoded == null ? this : decodeOggWhole(this.encoded, this.name);
   }
 
   /** The channel count: 1 for mono, 2 for stereo. */
@@ -41,7 +90,7 @@ public final class SoundData {
     return this.bits;
   }
 
-  /** The decoded PCM. Callers must not modify the returned array. */
+  /** The decoded PCM, null for a streamed sound. Callers must not modify the returned array. */
   public byte[] pcm() {
     return this.pcm;
   }
@@ -146,6 +195,20 @@ public final class SoundData {
   }
 
   private static SoundData decodeOgg(byte[] file, String name) throws IOException {
+    Platform.VorbisStream probe = Platform.get().openVorbis(file, name);
+    if (probe != null) {
+      try {
+        if (probe.seconds() > STREAM_SECONDS && (probe.channels() == 1 || probe.channels() == 2)) {
+          return new SoundData(probe.channels(), probe.sampleRate(), probe.seconds(), file, name);
+        }
+      } finally {
+        probe.close();
+      }
+    }
+    return decodeOggWhole(file, name);
+  }
+
+  private static SoundData decodeOggWhole(byte[] file, String name) throws IOException {
     Platform.Pcm pcm = Platform.get().decodeVorbis(file, name);
     if (pcm.channels() != 1 && pcm.channels() != 2) {
       throw new IOException(name + ": only mono and stereo sounds are supported");

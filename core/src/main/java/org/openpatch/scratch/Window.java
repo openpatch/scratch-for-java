@@ -82,8 +82,14 @@ public class Window {
     this.game.setPixelArt(pixelArt);
     this.game.getExtensions().install(
         org.openpatch.scratch.internal.Extensions.discover(List.copyOf(registered), Extension.coreVersion()));
-    this.host = WindowHost.start(this.game, this, new WindowHost.Settings(this.getLibraryTitle(), fullScreen,
+    this.host = WindowHost.start(this.game, this, new WindowHost.Settings(windowTitle(), fullScreen,
         pixelArt, smoothPixelArt, frameSmoothing, splashLogo, assets, List.copyOf(registered)));
+  }
+
+  /** A released game's window shows its name; anything else is "Scratch for Java". */
+  private String windowTitle() {
+    String name = org.openpatch.scratch.internal.Release.name();
+    return name != null ? name : this.getLibraryTitle();
   }
 
   /**
@@ -367,6 +373,118 @@ public class Window {
   /** @return whether a transition is in progress */
   public boolean isTransitioning() {
     return this.game.isTransitioning();
+  }
+
+  /**
+   * Switches between full screen (a borderless window at the screen's size) and a window, e.g.
+   * from an options menu. Players can also switch with F11 or Alt+Enter. In a browser, full
+   * screen is only allowed right after a click or key press, so it may stay a window there.
+   *
+   * @param fullScreen true for full screen, false for a window
+   *
+   * @example.files WindowSetFullScreen.java
+   */
+  public void setFullScreen(boolean fullScreen) {
+    this.host.setFullScreen(fullScreen);
+  }
+
+  /**
+   * @return whether the window fills the screen, by {@link #useFullScreen()},
+   *     {@link #setFullScreen(boolean)}, F11 or Alt+Enter
+   *
+   * @example.files WindowSetFullScreen.java
+   */
+  public boolean isFullScreen() {
+    return this.host.isFullScreen();
+  }
+
+  // ---- music and volume ---------------------------------------------------------------
+
+  /**
+   * Plays background music on a loop. It keeps playing when the stage changes, and only one
+   * track plays at a time: a new one replaces the old, and the track that is already playing
+   * plays on (so every stage may ask for its music). Long Ogg files are streamed, so a song of
+   * several minutes costs little memory.
+   *
+   * @param path a WAV or OGG file, e.g. {@code "assets/theme.ogg"}, or a built-in sound's name
+   *
+   * @example.files WindowPlayMusic.java
+   */
+  public void playMusic(String path) {
+    org.openpatch.scratch.internal.MusicPlayer.get().play(path, 0);
+  }
+
+  /**
+   * Plays background music on a loop, fading from the current track to the new one.
+   *
+   * @param path a WAV or OGG file, e.g. {@code "assets/boss.ogg"}, or a built-in sound's name
+   * @param seconds how long the old track fades out while the new one fades in
+   *
+   * @example.files WindowPlayMusic.java
+   */
+  public void playMusic(String path, double seconds) {
+    org.openpatch.scratch.internal.MusicPlayer.get().play(path, seconds);
+  }
+
+  /**
+   * Stops the background music.
+   *
+   * @example.files WindowPlayMusic.java
+   */
+  public void stopMusic() {
+    org.openpatch.scratch.internal.MusicPlayer.get().stop(0);
+  }
+
+  /**
+   * @return whether background music was started with {@link #playMusic(String)} and not
+   *     stopped
+   *
+   * @example.files WindowPlayMusic.java
+   */
+  public boolean isMusicPlaying() {
+    return org.openpatch.scratch.internal.MusicPlayer.get().isPlaying();
+  }
+
+  /**
+   * Sets the volume of the background music, e.g. from an options menu. Sounds of sprites and
+   * stages are not affected.
+   *
+   * @param volume from 0 to 100 (the default)
+   *
+   * @example.files WindowSetMusicVolume.java
+   */
+  public void setMusicVolume(double volume) {
+    org.openpatch.scratch.internal.audio.AudioEngine.get().setMusicVolume(Math.max(0, Math.min(100, volume)) / 100);
+  }
+
+  /**
+   * @return the volume of the background music, from 0 to 100
+   *
+   * @example.files WindowSetMusicVolume.java
+   */
+  public double getMusicVolume() {
+    return org.openpatch.scratch.internal.audio.AudioEngine.get().getMusicVolume() * 100;
+  }
+
+  /**
+   * Sets the volume of every sound sprites and stages play, e.g. from an options menu, on top of
+   * their own volumes. The background music is not affected.
+   *
+   * @param volume from 0 to 100 (the default)
+   *
+   * @example.files WindowSetMusicVolume.java
+   */
+  public void setSoundVolume(double volume) {
+    org.openpatch.scratch.internal.audio.AudioEngine.get().setSoundVolume(Math.max(0, Math.min(100, volume)) / 100);
+  }
+
+  /**
+   * @return the volume of every sound sprites and stages play, from 0 to 100
+   *
+   * @example.files WindowSetMusicVolume.java
+   */
+  public double getSoundVolume() {
+    return org.openpatch.scratch.internal.audio.AudioEngine.get().getSoundVolume() * 100;
   }
 
   /**
