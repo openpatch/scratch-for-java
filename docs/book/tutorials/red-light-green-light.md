@@ -326,8 +326,8 @@ Make the referee wait a random time instead of always 2.2 seconds, so the stop
 cannot be predicted.
 
 :::collapsible{title="Hint"}
-Keep the waiting time in a :t[field]{#field} instead of writing `2200`. Every
-time the light changes, pick a new random time with `Random.randomInt`.
+Keep the waiting time in a :t[field]{#field} instead of writing `2.2`. Every
+time the light changes, pick a new random time with `Random.random`.
 :::
 
 :::collapsible{title="Solution"}
@@ -337,7 +337,7 @@ import org.openpatch.scratch.*;
 
 public class Referee extends Sprite {
   private boolean green = false;
-  private int delay = 2200;
+  private double delay = 2.2;
 
   public Referee() {
     this.addCostume("sign");
@@ -346,9 +346,9 @@ public class Referee extends Sprite {
   }
 
   public void run() {
-    if (this.getTimer().every((this.delay) / 1000.0)) {
+    if (this.getTimer().every(this.delay)) {
       this.green = !this.green;
-      this.delay = Random.randomInt(800, 3000);
+      this.delay = Random.random(0.8, 3);
       if (this.green) {
         this.say("Go!");
         this.broadcast("go");

@@ -60,7 +60,7 @@ a second and false the rest of the time.
 ![an alien moving its legs on the spot](/assets/make-it-walk-1.gif)
 
 The alien is walking on the spot. **That is all animation is.** Try changing
-`200` to `50` and to `600` and watch what happens.
+`0.2` to `0.05` and to `0.6` and watch what happens.
 
 :::alert{info}
 
@@ -148,7 +148,7 @@ public class WalkStage extends Stage {
 }
 ```
 
-Here it is running. Click **Start**, then use the arrow keys — the code is
+Here it is running. Press **▶**, then use the arrow keys — the code is
 editable, so change `3` to `8` and start it again.
 
 :::onlineide{height="520px" libraries="scratch"}

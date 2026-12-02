@@ -510,9 +510,7 @@ public void gameOver() {
   if (this.dodged > best) {
     best = this.dodged;
   }
-  Window.getInstance().setStage(
-      Window myWindow = new Window(480, 360);
-      myWindow.setStage(new TitleStage("You dodged " + this.dodged + ". Best: " + best)));
+  Window.getInstance().setStage(new TitleStage("You dodged " + this.dodged + ". Best: " + best));
 }
 ```
 

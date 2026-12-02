@@ -1,7 +1,6 @@
 ---
 name: Bouncing Hedgehog
 index: 6
-lang: en
 ---
 
 # Bouncing Hedgehog
@@ -294,8 +293,8 @@ this.addBackdrop("playground", "playground.jpg");
 The name is what you use later with `switchCostume`. File names must match
 exactly, including capital letters and the ending. You may need a different
 `setSize`, because these pictures are smaller than the built-in ones.
-[Costumes, Backdrops and Sounds](/guides/sprites) explains more, also
-about sounds.
+[Your own pictures](/guides/sprites#your-own-pictures) explains more, and
+[Sound and music](/guides/sound-and-music) does the same for sounds.
 
 The finished game with these pictures:
 
