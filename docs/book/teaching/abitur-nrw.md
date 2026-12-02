@@ -1,6 +1,6 @@
 ---
 name: Abiturklassen NRW
-index: 12
+index: 20
 ---
 
 # Abiturklassen NRW
@@ -25,13 +25,14 @@ you a list of sprites:
 | `scratch-<version>-nrw-all.jar` | the `List` of the Abiturklassen                  |
 
 Everything else is the same in both. If your course uses the Abiturklassen, take
-the NRW version from the [Download](/download) page.
+the NRW version:
+
+::download[Library (NRW)]{src="https://github.com/openpatch/scratch-for-java/releases/latest/download/scratch-{{VERSION}}-nrw-all.jar"}
 
 ## Setting up a project
 
-1. Download `scratch-<version>-nrw-all.jar` from the [Download](/download) page
-   and put it into the `+libs` folder of your project, as described in
-   [Setup](/setup).
+1. Download the NRW library above and put it into the `+libs` folder of your
+   project, as described in [Install](/install#vs-code).
 2. Get the Abiturklassen. QUA-LiS NRW publishes them on the Lehrplannavigator as
    [Implementationen von Klassen für das Zentralabitur ab 2018](https://lehrplannavigator.nrw.de/system/files/media/document/file/2020-03-11_implementationen_von_klassen_fuer_das_zentralabitur_ab_2018.zip)
    (ZIP). Your teacher may also hand them out.

@@ -1,6 +1,6 @@
 ---
 name: It doesn't work!
-index: 5
+index: 150
 ---
 
 # It doesn't work!
@@ -29,7 +29,7 @@ myWindow.setStage(new MyStage());
 
 In the browser and in Studio those lines are in the `void main()` at the top. In
 other editors they are in the `main` method of your stage (see
-[Setup](/setup)). Without `setStage` the window stays empty, and the library says
+[Install](/install#from-the-browser-to-your-own-computer)). Without `setStage` the window stays empty, and the library says
 so in the terminal.
 
 **It is off the stage or very small.** The middle of the stage is x: 0, y: 0. A
@@ -81,7 +81,7 @@ public void run() {
 
 `run()` is already called again and again, about 60 times a second. Take the loop
 out and let `run()` do the repeating. To wait, use a timer:
-[Differences to Scratch](/differences-scratch) shows how.
+[Differences to Scratch](/coming-from-scratch/differences) shows how.
 
 ## Something happens far too often
 

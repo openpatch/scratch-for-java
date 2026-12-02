@@ -86,7 +86,7 @@ public final class GenerateAssetPages {
     out.append("""
         ---
         name: Sprites
-        index: 8
+        index: 60
         styles:
           - /builtin.css
         scripts:
@@ -198,7 +198,7 @@ public final class GenerateAssetPages {
     out.append("""
         ---
         name: Sounds
-        index: 9
+        index: 61
         styles:
           - /builtin.css
         scripts:

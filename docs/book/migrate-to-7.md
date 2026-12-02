@@ -1,6 +1,6 @@
 ---
 name: Moving from 6.x to 7.0
-index: 14
+index: 110
 ---
 
 # Moving from 6.x to 7.0

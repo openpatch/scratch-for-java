@@ -1,6 +1,6 @@
 ---
 name: Differences to Scratch
-index: 4
+index: 10
 ---
 
 # Differences to Scratch
@@ -81,7 +81,7 @@ something and return straight away, and `run()` carries on:
 | --- | --- | --- |
 | `ask [] and wait` | `ask("...")` | `isAsking()` becomes false, see [Guess the Number](/tutorials/guess-the-number) |
 | `glide () secs to x: () y: ()` | `glide(1, 100, 0)` | `isGliding()` becomes false |
-| `say [] for () seconds` | `say("Hi!", 2000)` | The speech bubble disappears by itself |
+| `say [] for () seconds` | `say("Hi!", 2)` | The speech bubble disappears by itself |
 
 If something should happen one after another, keep a variable that remembers
 which step you are at, and move on to the next step when the current one is done.
@@ -186,11 +186,11 @@ objects of the same class with `new`, as the coins in
 **922 pictures and 266 sounds are built in.** Browse them on the
 [Sprites](/sprites) and [Sounds](/sounds) pages and use them by name, for example
 `addCostume("bunny1_stand")`. You can also use your own files, see
-[Costumes, Backdrops and Sounds](/costumes-backdrops-sound).
+[Costumes, Backdrops and Sounds](/guides/sprites).
 
 ## Bringing a Scratch project along
 
 Studio can import a `.sb3` file from Scratch. It turns costumes, sounds and many
 scripts into Java and makes a list of the places that need your attention, such
 as waits and scripts running at the same time.
-[Continue a Scratch project](/migration) explains how to work through that list.
+[Continue a Scratch project](/coming-from-scratch/continue-a-project) explains how to work through that list.

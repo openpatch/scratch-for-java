@@ -1,20 +1,30 @@
 ---
-name: Scratch → Java cheat sheet
-index: 3
+name: Coming from Scratch
+index: 30
 ---
 
-# Scratch → Java cheat sheet
+# Coming from Scratch
 
-Which Java line replaces which block. Inside a sprite or stage class, every
-method is called on `this`: `move (10) steps` becomes `this.move(10);`. Each line
-ends with a semicolon. Look a method up in the [documentation](/reference) to see
+You know Scratch? Then you know most of Scratch for Java already. This section
+has three parts:
+
+- **This page:** which Java line replaces which block.
+- **[Differences to Scratch](/coming-from-scratch/differences):** the few places
+  where Java asks you to think differently. Read it before your first game.
+- **[Continue a Scratch project](/coming-from-scratch/continue-a-project):** bring
+  an `.sb3` file into Studio and finish it in Java.
+
+## Cheat sheet
+
+Inside a sprite or stage class, every method is called on `this`:
+`move (10) steps` becomes `this.move(10);`. Each line ends with a semicolon. Look a method up in the [documentation](/reference) to see
 the block, an explanation and an example you can run.
 
 :::alert{info}
 Times are in **seconds**, as in Scratch: `0.5` is half a second.
 :::
 
-## Events
+### Events
 
 | Scratch | Java |
 | --- | --- |
@@ -27,7 +37,7 @@ Times are in **seconds**, as in Scratch: `0.5` is half a second.
 | broadcast [start] | `this.broadcast("start");` |
 | when I receive [start] | `public void whenIReceive(String message) { if (message.equals("start")) { ... } }` |
 
-## Motion
+### Motion
 
 | Scratch | Java |
 | --- | --- |
@@ -48,7 +58,7 @@ Times are in **seconds**, as in Scratch: `0.5` is half a second.
 | set rotation style [left-right] | `this.setRotationStyle(RotationStyle.LEFT_RIGHT);` |
 | (x position), (y position), (direction) | `this.getX()`, `this.getY()`, `this.getDirection()` |
 
-## Looks
+### Looks
 
 | Scratch | Java |
 | --- | --- |
@@ -69,7 +79,7 @@ Times are in **seconds**, as in Scratch: `0.5` is half a second.
 | go to [front] layer | `this.goToFrontLayer();` |
 | (costume [name]), (size) | `this.getCurrentCostumeName()`, `this.getSize()` |
 
-## Sound
+### Sound
 
 | Scratch | Java |
 | --- | --- |
@@ -79,11 +89,11 @@ Times are in **seconds**, as in Scratch: `0.5` is half a second.
 | set volume to (50) % | `this.setVolume(50);` |
 | change volume by (-10) | `this.changeVolume(-10);` |
 
-## Control
+### Control
 
 | Scratch | Java |
 | --- | --- |
-| forever | `run()` is already repeated, see [Differences to Scratch](/differences-scratch) |
+| forever | `run()` is already repeated, see [Differences to Scratch](/coming-from-scratch/differences) |
 | wait (1) seconds | `if (this.getTimer().every(1)) { ... }` inside `run()` |
 | repeat (10) | `for (int i = 0; i < 10; i++) { ... }` |
 | if <> then | `if (...) { ... }` |
@@ -95,7 +105,7 @@ Times are in **seconds**, as in Scratch: `0.5` is half a second.
 | when I start as a clone | `public void whenStartsAsClone() { ... }` |
 | delete this clone | `this.deleteThisClone();` |
 
-## Sensing
+### Sensing
 
 | Scratch | Java |
 | --- | --- |
@@ -111,7 +121,7 @@ Times are in **seconds**, as in Scratch: `0.5` is half a second.
 | (timer) | `this.getTimer().getSeconds()` |
 | reset timer | `this.getTimer().reset();`, then `this.getTimer().after(30)` is true after 30 seconds |
 
-## Operators
+### Operators
 
 | Scratch | Java |
 | --- | --- |
@@ -129,10 +139,10 @@ Times are in **seconds**, as in Scratch: `0.5` is half a second.
 | (round (2.6)) | `Operators.round(2.6)` |
 | ([sqrt] of (9)) | `Operators.sqrtOf(9)` |
 
-## Variables
+### Variables
 
 A variable for one sprite goes at the top of its class. A variable for all
-sprites goes into the stage. [Differences to Scratch](/differences-scratch#variables-belong-to-an-object)
+sprites goes into the stage. [Differences to Scratch](/coming-from-scratch/differences#variables-belong-to-an-object)
 shows both.
 
 | Scratch | Java |
@@ -146,7 +156,7 @@ shows both.
 | (item (1) of [names]) | `this.names.get(0)`: counting starts at 0 |
 | (length of [names]) | `this.names.size()` |
 
-## Pen
+### Pen
 
 Every sprite has a pen of its own, which draws wherever the sprite goes.
 

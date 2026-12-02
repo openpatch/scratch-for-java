@@ -1,6 +1,6 @@
 ---
 name: Tutorials
-index: 2
+index: 20
 ---
 
 # Tutorials
@@ -23,13 +23,13 @@ end how to use pictures of your own.
 | 7 | **[Dodge the Rocks](/tutorials/dodge-the-rocks)** | A window with a title, a game and a game over screen |
 
 Each chapter ends with **Things to try**: small extensions, each with a hint
-and a solution you can unfold. Stuck? [It doesn't work!](/troubleshooting) has the
-most common mistakes, and the [cheat sheet](/scratch-to-java) shows which Java
+and a solution you can unfold. Stuck? [It doesn't work!](/guides/troubleshooting) has the
+most common mistakes, and the [cheat sheet](/coming-from-scratch) shows which Java
 line replaces which block.
 
 ## For teachers
 
 Every code block on these pages is compiled as part of building this site, so
-nothing on them can quietly stop working. [For teachers](/classroom) has a plan
+nothing on them can quietly stop working. [For teachers](/teaching) has a plan
 for the unit, with the learning goal and the typical stumbling blocks of each
 chapter.

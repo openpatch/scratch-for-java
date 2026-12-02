@@ -6,7 +6,7 @@ tutorial.
 ## Step 1: Get the library
 
 Download `scratch-<version>-all.jar` from
-https://scratch4j.openpatch.org/download and put it in the `+libs` folder next
+https://scratch4j.openpatch.org/install#downloads and put it in the `+libs` folder next
 to this file.
 
 ## Step 2: Run it

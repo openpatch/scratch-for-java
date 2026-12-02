@@ -1,6 +1,6 @@
 ---
 name: Multiple Approach Design
-index: 11
+index: 10
 ---
 
 # Multiple Approach Design

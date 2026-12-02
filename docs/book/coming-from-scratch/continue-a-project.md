@@ -1,6 +1,6 @@
 ---
 name: Continue a Scratch project
-hide: true
+index: 20
 ---
 
 # Continue a Scratch project in Java
@@ -70,4 +70,4 @@ For an unsupported reporter, the generated `0` is only a placeholder.
 
 Check movement after a fixed number of frames, collisions with actual costumes,
 score changes and clone state. Seed randomness to reproduce failures. See
-[Differences to Scratch](/differences-scratch) and the [classroom course](/classroom).
+[Differences to Scratch](/coming-from-scratch/differences) and the [classroom course](/teaching).

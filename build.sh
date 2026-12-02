@@ -17,7 +17,8 @@ rm -rf "$PWD/docs/public/reference"
 # The version is written into these pages for the build and taken out again
 # afterwards. Substituting in place without restoring would burn one version
 # number into the sources, and every later release would ship the wrong one.
-VERSIONED_PAGES="$ROOT/docs/book/download.md $ROOT/docs/book/index.md $ROOT/docs/book/setup.md"
+# Every page that says {{VERSION}}, in every language.
+VERSIONED_PAGES=$(grep -rl --include="*.md" "{{VERSION}}" "$ROOT/docs/book")
 restore_versioned_pages() {
   for page in $VERSIONED_PAGES; do
     if [ -f "$page.orig" ]; then

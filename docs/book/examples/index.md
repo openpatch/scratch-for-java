@@ -1,6 +1,6 @@
 ---
 name: Examples
-index: 7
+index: 50
 ---
 
 # Examples

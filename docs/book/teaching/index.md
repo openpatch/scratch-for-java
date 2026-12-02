@@ -1,6 +1,6 @@
 ---
-name: For teachers
-index: 10
+name: Teaching
+index: 80
 ---
 
 # For teachers
@@ -18,8 +18,8 @@ This page helps you plan a unit with it.
 | | Good for | What you prepare |
 | --- | --- | --- |
 | **Browser** | The first lessons, homework, computers you cannot install anything on | Nothing. The editor is built into every tutorial. |
-| **Studio** | A whole unit on school computers, working offline | Install [Studio](/download). Java and the library are included. |
-| **VS Code** | Courses that already use it, or another Java editor | Add the library as described in [Setup](/setup). |
+| **Studio** | A whole unit on school computers, working offline | Install [Studio](/install#downloads). Java and the library are included. |
+| **VS Code** | Courses that already use it, or another Java editor | Add the library as described in [Install](/install#vs-code). |
 
 Starting in the browser and moving to Studio later works well. The
 code stays the same. Only the `void main()` at the top becomes a class of its own.
@@ -48,8 +48,8 @@ last chapter take longer.
 
 Every tutorial page names the Scratch block it replaces, so your students can keep
 the vocabulary they already have. The
-[Scratch → Java cheat sheet](/scratch-to-java) puts all of them on one page,
-and it is worth handing out. [Differences to Scratch](/differences-scratch)
+[Scratch → Java cheat sheet](/coming-from-scratch) puts all of them on one page,
+and it is worth handing out. [Differences to Scratch](/coming-from-scratch/differences)
 explains the few places where Java needs a different way of thinking. The most
 important one is that there is no `forever` and no `wait` inside a sprite.
 
@@ -60,11 +60,11 @@ solution to unfold. They work well for students who finish early.
 
 You can introduce objects from the first lesson, or start with one class and
 bring in classes later. Both work with this library.
-[Multiple Approach Design](/multiple-approach-design) shows the same project in
+[Multiple Approach Design](/teaching/approaches) shows the same project in
 each style, so you can choose the one that fits your course.
 
 If your course works with the classes of the NRW Zentralabitur (`List`, `Queue`,
-`Graph`, …), use the NRW version of the library: [Abiturklassen NRW](/abitur-nrw).
+`Graph`, …), use the NRW version of the library: [Abiturklassen NRW](/teaching/abitur-nrw).
 
 ## Material in German
 
@@ -110,6 +110,6 @@ import the pack, run the first project, save it, close Studio and open it again.
 
 ## When something goes wrong
 
-[It doesn't work!](/troubleshooting) collects the mistakes beginners make most
+[It doesn't work!](/guides/troubleshooting) collects the mistakes beginners make most
 often, and what the error messages mean. It is written for students, so you can
 send them there first.

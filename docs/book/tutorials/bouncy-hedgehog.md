@@ -294,7 +294,7 @@ this.addBackdrop("playground", "playground.jpg");
 The name is what you use later with `switchCostume`. File names must match
 exactly, including capital letters and the ending. You may need a different
 `setSize`, because these pictures are smaller than the built-in ones.
-[Costumes, Backdrops and Sounds](/costumes-backdrops-sound) explains more, also
+[Costumes, Backdrops and Sounds](/guides/sprites) explains more, also
 about sounds.
 
 The finished game with these pictures:

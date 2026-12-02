@@ -1,3 +1,16 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/setup", "destination": "/install", "permanent": true },
+    { "source": "/download", "destination": "/install#downloads", "permanent": true },
+    { "source": "/scratch-to-java", "destination": "/coming-from-scratch", "permanent": true },
+    { "source": "/differences-scratch", "destination": "/coming-from-scratch/differences", "permanent": true },
+    { "source": "/migration", "destination": "/coming-from-scratch/continue-a-project", "permanent": true },
+    { "source": "/troubleshooting", "destination": "/guides/troubleshooting", "permanent": true },
+    { "source": "/costumes-backdrops-sound", "destination": "/guides/sprites", "permanent": true },
+    { "source": "/finishing-a-game", "destination": "/guides/menus", "permanent": true },
+    { "source": "/classroom", "destination": "/teaching", "permanent": true },
+    { "source": "/multiple-approach-design", "destination": "/teaching/approaches", "permanent": true },
+    { "source": "/abitur-nrw", "destination": "/teaching/abitur-nrw", "permanent": true }
+  ]
 }

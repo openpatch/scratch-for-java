@@ -15,7 +15,7 @@ key for hurrying. Choose one, reload this page and it is still yours: the game
 saves it with `Actions.saveBindings` and loads it with `Actions.loadBindings`.
 
 The game uses three things that make a game feel finished; the page
-[Finishing a game](/finishing-a-game) explains each of them:
+[Finishing a game](/guides/menus) explains each of them:
 
 - **Actions** (`GemHunt`): what the player does has a name, and keys and
   controller buttons are bound to it, so the game asks for `"hurry"` instead of

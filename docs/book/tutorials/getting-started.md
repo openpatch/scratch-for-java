@@ -16,7 +16,7 @@ do not have to download a single picture.
 :::alert{info}
 You can do this whole page in the browser: every code box with a **▶** is a
 real editor. Working in Studio or VS Code instead? Get it ready with
-[Setup](/setup) first, then come back.
+[Install](/install) first, then come back.
 :::
 
 ## Step 1: A sprite on the stage
@@ -241,7 +241,7 @@ It needs no assets, only the library itself.
   and an example you can run and edit right there.
 - **[Sprites](/sprites)** and **[Sounds](/sounds)** — everything built in, with
   a search box.
-- **[Differences to Scratch](/differences-scratch)** — the few places where Java
+- **[Differences to Scratch](/coming-from-scratch/differences)** — the few places where Java
   makes you think differently.
 
 :::alert{warn}
