@@ -1,5 +1,6 @@
 ---
 name: Ochs am Berg
+translationOf: f7c2a66c89
 ---
 
 # Ochs am Berg

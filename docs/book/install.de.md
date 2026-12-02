@@ -1,5 +1,6 @@
 ---
 name: Installieren
+translationOf: e7d387d0ff
 ---
 
 # Installieren

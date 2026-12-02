@@ -1,5 +1,6 @@
 ---
 name: Menüs und Pausemenüs
+translationOf: 2a56725b1b
 ---
 
 # Menüs und Pausemenüs

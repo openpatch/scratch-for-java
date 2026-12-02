@@ -1,5 +1,6 @@
 ---
 name: Unterschiede zu Scratch
+translationOf: 0dc6b43ca5
 ---
 
 # Unterschiede zu Scratch

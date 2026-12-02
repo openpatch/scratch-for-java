@@ -1,5 +1,6 @@
 ---
 name: Dein Spiel weitergeben
+translationOf: 5347b9deaa
 ---
 
 # Dein Spiel weitergeben

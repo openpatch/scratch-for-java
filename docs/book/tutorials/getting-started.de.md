@@ -1,5 +1,6 @@
 ---
 name: Dein erstes Programm
+translationOf: 7579dac504
 ---
 
 # Dein erstes Programm

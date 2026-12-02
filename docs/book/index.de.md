@@ -1,5 +1,6 @@
 ---
 name: Willkommen
+translationOf: eb00a386f8
 ---
 
 # Scratch for Java

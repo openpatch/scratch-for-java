@@ -1,5 +1,6 @@
 ---
 name: Bühnen und das Fenster
+translationOf: b55851dae9
 ---
 
 # Bühnen und das Fenster

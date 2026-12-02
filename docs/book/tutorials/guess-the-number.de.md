@@ -1,5 +1,6 @@
 ---
 name: Zahlenraten
+translationOf: f8d1887970
 ---
 
 # Zahlenraten

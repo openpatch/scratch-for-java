@@ -1,5 +1,6 @@
 ---
 name: Münzen fangen
+translationOf: 3b3eb736e7
 ---
 
 # Münzen fangen

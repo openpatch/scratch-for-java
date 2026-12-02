@@ -1,5 +1,6 @@
 ---
 name: Karten mit Tiled
+translationOf: 3fbfa6aae3
 ---
 
 # Karten mit Tiled

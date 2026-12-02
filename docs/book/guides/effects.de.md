@@ -1,5 +1,6 @@
 ---
 name: Effekte
+translationOf: 4942beb98e
 ---
 
 # Effekte

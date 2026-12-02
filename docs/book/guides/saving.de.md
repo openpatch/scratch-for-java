@@ -1,5 +1,6 @@
 ---
 name: Speichern
+translationOf: 3b2a4e4b2e
 ---
 
 # Speichern

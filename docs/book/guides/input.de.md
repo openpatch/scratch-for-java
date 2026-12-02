@@ -1,5 +1,6 @@
 ---
 name: Tastatur, Maus und Controller
+translationOf: 091d2c07f4
 ---
 
 # Tastatur, Maus und Controller

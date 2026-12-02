@@ -1,5 +1,6 @@
 ---
 name: Berühren
+translationOf: ec1675cb16
 ---
 
 # Berühren

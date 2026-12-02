@@ -1,5 +1,6 @@
 ---
 name: Zeit und Ereignisse
+translationOf: c15b038efc
 ---
 
 # Zeit und Ereignisse

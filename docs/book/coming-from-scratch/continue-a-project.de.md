@@ -1,5 +1,6 @@
 ---
 name: Ein Scratch-Projekt fortsetzen
+translationOf: c4c2938088
 ---
 
 # Ein Scratch-Projekt in Java fortsetzen

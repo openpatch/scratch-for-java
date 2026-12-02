@@ -1,5 +1,6 @@
 ---
 name: Pixel-Art und Vollbild
+translationOf: 45ba67d681
 ---
 
 # Pixel-Art und Vollbild
