@@ -1,55 +1,19 @@
 ---
 name: Dein erstes Programm
-translationOf: 7579dac504
+translationOf: 4e810df02b
 ---
 
 # Dein erstes Programm
 
-Wenn du schon mit [Scratch](https://scratch.mit.edu) gearbeitet hast, kennst du
-das meiste auf dieser Seite schon. Eine Figur, eine Bühne, Kostüme, `move`,
-`say`, `when key pressed`: Scratch for Java behält all diese Namen. Neu ist,
-dass du sie schreibst, statt sie zu ziehen.
+In etwa zehn Minuten steuerst du einen Hasen mit den Pfeiltasten.
+Du brauchst nur diese Seite. Wenn du noch nie mit Scratch oder Java
+gearbeitet hast, kannst du direkt mit dem ersten Schritt anfangen.
 
-Auf dieser Seite bringst du eine Figur auf dem Bildschirm zum Laufen. Das dauert
-etwa zehn Minuten, und du musst kein einziges Bild herunterladen.
+## 1. Lass den Hasen erscheinen
 
-:::alert{info}
-Du kannst diese ganze Seite im Browser machen: Jeder Codekasten mit einem
-**▶** ist ein echter Editor. Arbeitest du lieber in Studio oder VS Code? Dann
-richte es zuerst mit [Installieren](/install) ein und komm dann zurück.
-:::
-
-## Schritt 1: Eine Figur auf der Bühne
-
-Leg eine Klasse namens `MyStage` an und schreib diese Zeilen hinein:
-
-```java
-import org.openpatch.scratch.*;
-
-public class MyStage extends Stage {
-  public MyStage() {
-    Sprite bunny = new Sprite();
-    bunny.addCostume("bunny1_stand");
-    this.add(bunny);
-  }
-
-  public static void main(String[] args) {
-    Window myWindow = new Window(480, 360);
-    myWindow.setStage(new MyStage());
-  }
-}
-```
-
-Bei `main` startet das Programm. Die erste Zeile darin öffnet ein Fenster, 480
-Pixel breit und 360 hoch. Die zweite setzt deine Bühne hinein. Übersetze das
-Programm, klicke dann mit der rechten Maustaste auf den Kasten `MyStage` und
-wähle `void main(String[] args)`. Ein Fenster mit einem Hasen öffnet sich.
-
-Hier läuft dasselbe Programm direkt auf dieser Seite. Drücke **▶**, um es zu
-starten, und ändere es ruhig, es ist ein echter Editor. Zwei kleine
-Unterschiede zum Code oben: Es gibt kein `import`, weil im Browser alle Klassen
-schon da sind, und `main` ist kurz geschrieben, als `void main()`. Das erlaubt
-Java seit Version 25.
+Drücke **▶** im Editor. Ein Hase erscheint in der Mitte der Bühne. Die Bühne ist
+die Fläche, auf der das Spiel läuft. Der Hase ist eine **Figur** und sein Bild
+heißt **Kostüm**.
 
 :::onlineide{height="440px" libraries="scratch"}
 
@@ -71,102 +35,21 @@ class MyStage extends Stage {
 
 :::
 
-Das ist ein ganzes Programm. Sieben Zeilen und nirgends eine Bilddatei.
+Java fängt bei `main()` an. Dort öffnet `new Window(480, 360)` ein Fenster und
+`setStage(new MyStage())` setzt die Bühne hinein. Beim Erzeugen der Bühne läuft
+der Code in `public MyStage() { … }` einmal. Er erstellt die Figur, gibt ihr ein
+Kostüm und fügt sie mit `this.add(bunny)` zur Bühne hinzu. `this` bezeichnet
+hier die Bühne, die gerade eingerichtet wird.
 
-Der Rest dieser Webseite funktioniert wie dieser Kasten. Jedes Tutorial endet
-mit seinem Projekt, das auf der Seite läuft, und die [Referenz](/reference) hat
-für jede Methode ein kleines Programm, etwa für `move`, `say` oder
-`whenKeyPressed`, das du dort starten und ändern kannst. So findest du am
-schnellsten heraus, was eine Methode tut. Schreib das `import` wieder an den
-Anfang einer Kopie, dann läuft sie auch in deinem eigenen Projekt: Beim
-`void main()` startet Java es.
+**Probier es aus.** Stoppe das Programm mit **■**. Ersetze `bunny1_stand` durch `alienGreen_stand` und drücke
+erneut **▶**. Jetzt sollte ein grünes Alien erscheinen. Beide Bilder sind
+eingebaut. In der [Figurensammlung](/sprites) kannst du weitere Kostüme finden.
 
-:::alert{info}
+## 2. Bewege den Hasen
 
-`"bunny1_stand"` ist eines von 838 Bildern, die bei Scratch for Java dabei
-sind. Du musst nie eines im Internet suchen oder in einen Ordner legen. Auf der
-Seite [Figuren](/sprites) siehst du alle. Ein Klick auf eines kopiert die Zeile,
-die es benutzt.
-
-:::
-
-Zeile für Zeile:
-
-- **Zeile 1** holt Scratch for Java herein. Ein `import` reicht für alles auf
-  dieser Seite.
-- **Zeile 3** sagt: `MyStage` *ist eine* `Stage`. In Scratch hat jedes Projekt
-  eine Bühne. Hier machst du deine eigene, und sie kann schon alles, was eine
-  Bühne kann.
-- **Zeile 5** erzeugt eine Figur, wie ein Klick auf „Figur hinzufügen“.
-- **Zeile 6** gibt ihr ein Kostüm, über seinen Namen.
-- **Zeile 7** stellt sie auf die Bühne. In Scratch erscheint eine neue Figur von
-  selbst. In Java musst du es sagen.
-
-## Schritt 2: Bring sie zum Laufen
-
-In Scratch hat jede Figur ihre eigenen Skripte. In Java bekommt jede Figur ihre
-eigene Klasse.
-
-Leg eine zweite Klasse namens `Bunny` an:
-
-```java
-import org.openpatch.scratch.*;
-
-public class Bunny extends Sprite {
-  public Bunny() {
-    this.addCostume("bunny1_stand");
-    this.setSize(50);
-    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
-  }
-
-  public void run() {
-    if (this.isKeyPressed(KeyCode.RIGHT)) {
-      this.setDirection(90);
-      this.move(4);
-    }
-    if (this.isKeyPressed(KeyCode.LEFT)) {
-      this.setDirection(-90);
-      this.move(4);
-    }
-    this.ifOnEdgeBounce();
-  }
-}
-```
-
-Das Wichtigste ist `run()`. Es wird etwa 60-mal pro Sekunde aufgerufen, solange
-die Figur auf einer Bühne ist. Es ist also die Java-Fassung hiervon:
-
-:::scratchblock
-Wenn @greenFlag angeklickt wird
-wiederhole fortlaufend
-falls <Taste (Pfeil nach rechts v) gedrückt?>, dann
-setze Richtung auf (90) Grad
-gehe (4) er Schritt
-:::
-
-In Java gibt es kein `wiederhole fortlaufend`, weil `run()` schon das Innere der
-Schleife ist.
-
-Ändere jetzt `MyStage` so, dass sie die neue Figur benutzt, und gib der Bühne
-ein Bühnenbild:
-
-```java
-import org.openpatch.scratch.*;
-
-public class MyStage extends Stage {
-  public MyStage() {
-    this.addBackdrop("background");
-    this.add(new Bunny());
-  }
-
-  public static void main(String[] args) {
-    Window myWindow = new Window(480, 360);
-    myWindow.setStage(new MyStage());
-  }
-}
-```
-
-Starte es noch einmal und halte die Pfeiltasten nach links und rechts gedrückt:
+Starte das nächste Beispiel. Klicke einmal auf die Bühne und halte die rechte
+Pfeiltaste gedrückt. Der Hase läuft nach rechts. Lass die Taste los. Der Hase
+bleibt stehen.
 
 :::onlineide{height="520px" libraries="scratch"}
 
@@ -207,54 +90,58 @@ class Bunny extends Sprite {
 
 :::
 
-Klicke einmal auf die Bühne, damit sie die Tastatur bekommt, und halte dann die
-Pfeiltasten. Ändere `4` in `12` oder `bunny1_stand` in `alienGreen_stand` und
-starte noch einmal.
+`Bunny` ist eine :t[Klasse]{#class}. Sie beschreibt, wie diese Art von Figur
+aussieht und sich verhält. `new Bunny()` erzeugt ein :t[Objekt]{#object} dieser
+Klasse. Der :t[Konstruktor]{#constructor} `Bunny()` legt Kostüm und Größe
+einmal für jeden neuen Hasen fest. Die :t[Methode]{#method} `run()` wird von
+Scratch for Java 60-mal pro Sekunde aufgerufen. Bei jedem Aufruf prüft `if`, ob
+eine Taste gerade gedrückt ist.
 
-## Was gerade passiert ist
+Wenn du Scratch kennst, sieht der Code für die rechte Pfeiltaste so aus:
 
-| In Scratch hast du… | In Java… |
-|---|---|
-| auf „Figur hinzufügen“ geklickt | schreibst du `new Bunny()` |
-| ein Kostüm hineingezogen | schreibst du `addCostume("bunny1_stand")` |
-| Blöcke unter „Wenn die grüne Flagge angeklickt wird“ gelegt | schreibst du sie in `run()` |
-| eine Schleife „wiederhole fortlaufend“ benutzt | lässt du `run()` für dich wiederholen |
-| einer Figur einen Namen gegeben, den du selten brauchtest | brauchst du den Namen, um überhaupt mit ihr zu reden |
+:::scratchblock
+Wenn @greenFlag angeklickt wird
+wiederhole fortlaufend
+falls <Taste (Pfeil nach rechts v) gedrückt?>, dann
+setze Richtung auf (90) Grad
+gehe (4) er Schritt
+:::
 
-Auf dieser Seite kamen vier neue Wörter vor. `MyStage` und `Bunny` sind
-:t[Klassen]{#class}, also Baupläne. `new Bunny()` macht aus dem Bauplan ein
-:t[Objekt]{#object}. `public Bunny() { ... }` ist der
-:t[Konstruktor]{#constructor}, der das Objekt einmal einrichtet. `run()` ist eine
-:t[Methode]{#method}, die die Bibliothek in jedem :t[Bild]{#frame} für dich
-aufruft. Klicke auf ein Wort, um zu lesen, was es bedeutet, oder sieh im
-[Glossar](/glossary) nach.
+**Erst vorhersagen, dann testen.** Stoppe das Programm und ändere nur das
+erste `move(4)` zu `move(12)`. In welche Richtung wird der Hase schneller laufen? Starte das
+Programm, klicke auf die Bühne und teste beide Pfeiltasten.
 
-## Das fertige Projekt
+:::collapsible{title="Ergebnis prüfen"}
 
-Wenn etwas nicht läuft, kannst du mit der fertigen Fassung vergleichen. Sie
-braucht keine Dateien, nur die Bibliothek.
-
-::archive[Projekt: Dein erstes Programm 100 %]{name="getting-started-100"}
-
-## Wie es weitergeht
-
-- **[Lauf los](/tutorials/make-it-walk)**: das nächste Kapitel, mit mehreren
-  Kostümen, Timern und Animation. Alle [sieben Tutorials](/tutorials) bauen auf
-  dieser Seite auf, und jedes endet mit seinem Projekt, das im Browser läuft.
-- **[Hüpfender Igel](/tutorials/bouncy-hedgehog)**: dein erstes richtiges Spiel,
-  Schritt für Schritt.
-- **[Referenz](/reference)**: jede Methode, der Scratch-Block, den sie ersetzt,
-  und ein Beispiel, das du direkt dort starten und ändern kannst.
-- **[Figuren](/sprites)** und **[Klänge](/sounds)**: alles, was eingebaut ist,
-  mit einem Suchfeld.
-- **[Unterschiede zu Scratch](/coming-from-scratch/differences)**: die wenigen
-  Stellen, an denen Java anderes Denken verlangt.
-
-:::alert{warn}
-
-Du kommst nicht weiter? Die zwei häufigsten ersten Fehler sind ein Tippfehler im
-Kostümnamen (Scratch for Java sagt es dir und schlägt den ähnlichsten Namen vor)
-und ein vergessenes `this.add(...)`. Dann gibt es die Figur zwar, aber nicht auf
-der Bühne, und es erscheint nichts.
+Der Hase läuft schneller nach rechts. Nur der Code im `if`-Block für
+`KeyCode.RIGHT` hat sich geändert. Links bewegt er sich weiterhin vier
+Schritte pro Aufruf von `run()`.
 
 :::
+
+## 3. Finde einen Fehler
+
+Stoppe das zweite Beispiel und entferne das Semikolon am Ende von
+`this.add(new Bunny());`. Drücke **▶** und sieh dir die erste Fehlermeldung
+unter dem Editor an. Springe zur markierten Zeile und setze das Semikolon
+wieder ein. Der Hase sollte sich wieder bewegen. Weitere Hilfe findest du
+unter [Es geht nicht!](/guides/troubleshooting).
+
+## 4. Speichere deine Änderung
+
+Deine Änderungen bleiben zunächst in diesem Browser. Speichere das zweite
+Beispiel über **Exportieren** als ZIP, wenn du im Browser weiterarbeiten willst.
+Wähle **Für Studio speichern**, wenn du es in Scratch for Java Studio öffnen
+willst. Unter [Vom Browser zu Studio](/install#vom-browser-zu-studio) siehst
+du, wie du die gespeicherte Datei wieder öffnest.
+
+## In Studio oder VS Code arbeiten
+
+Der Download enthält das fertige Projekt mit den Dateien `MyStage.java` und
+`Bunny.java`. Unter [Installieren](/install) steht, wie du die Bibliothek
+einrichtest und wie sich der Programmeinstieg in den Editoren unterscheidet.
+
+::archive[Projekt: Dein erstes Programm 100%]{name="getting-started-100"}
+
+Weiter geht es mit [Lauf los](/tutorials/make-it-walk). Dort bekommt deine Figur
+eine Laufanimation.

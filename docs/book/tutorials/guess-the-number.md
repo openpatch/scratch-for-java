@@ -43,6 +43,10 @@ public class GuessStage extends Stage {
 }
 ```
 
+**Check your progress.** When this program starts, a text box should appear
+at the bottom of the stage. Type something and press Enter. The box closes.
+You’ll handle the answer in step 3.
+
 ## Step 2: One important difference from Scratch
 
 In Scratch, `ask and wait` **stops** the script until you answer. In Java it does
@@ -213,6 +217,9 @@ It needs no assets, only the library itself.
 ::archive[Project: Guess the Number 100%]{name="guess-the-number-100"}
 
 ## Things to try
+
+After changing the game, try a number and an answer made of letters.
+Point to the line where the player’s text is converted to a number.
 
 ### Only five tries
 

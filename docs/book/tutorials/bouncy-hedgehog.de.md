@@ -1,6 +1,6 @@
 ---
 name: Hüpfender Igel
-translationOf: e21cd78b5c
+translationOf: 87579e6bf4
 ---
 
 # Hüpfender Igel
@@ -303,6 +303,9 @@ Das fertige Spiel mit diesen Bildern:
 ::archive[Projekt: Hüpfender Igel 100 %]{name="bouncy-hedgehog-100"}
 
 ## Zum Ausprobieren
+
+Wähle eine Änderung. Erkläre, ob der betreffende Code einmal beim
+Erzeugen der Figur oder wiederholt in `run()` ausgeführt wird.
 
 ### Spike schneller machen
 

@@ -1,6 +1,6 @@
 ---
 name: Willkommen
-translationOf: eb00a386f8
+translationOf: accf8c0ac7
 ---
 
 # Scratch for Java
@@ -8,6 +8,8 @@ translationOf: eb00a386f8
 Scratch for Java übernimmt, was du aus [Scratch](https://scratch.mit.edu)
 kennst: Figuren, Kostüme, die Bühne, `move`, `say`, `when key pressed`. Du
 schreibst es in Java, statt Blöcke zu ziehen.
+
+[Im Browser anfangen](/tutorials/getting-started) · [Studio herunterladen](/install#scratch-for-java-studio)
 
 Drücke **▶**. Ändere dann eine Zahl oder einen Kostümnamen und drücke noch
 einmal **▶**:
@@ -62,7 +64,9 @@ Klänge sind schon eingebaut**.
 
 ## Ich will ein Spiel machen
 
-- **[Installieren](/install)**: Studio, VS Code oder Maven.
+- Mit **[Scratch for Java Studio](/install#scratch-for-java-studio)** kannst du
+  Figuren auf der Bühne anordnen, daneben Java schreiben und offline
+  weiterarbeiten. Java und die Bibliothek sind dabei.
 - **[Anleitungen](/guides)**: Figuren, Klang, Menüs, Speichern, Karten und
   mehr, ein Thema pro Seite.
 - **[Beispiele](/examples)**: fertige Spiele zum Lesen und Ändern.

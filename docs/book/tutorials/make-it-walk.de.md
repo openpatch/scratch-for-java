@@ -1,6 +1,6 @@
 ---
 name: Lauf los
-translationOf: e5fe2fad4c
+translationOf: f9b9427e9c
 ---
 
 # Lauf los
@@ -70,6 +70,10 @@ also erledigt ein Timer dieselbe Aufgabe: `run()` wird ständig aufgerufen, und
 der Timer entscheidet, wann etwas passiert.
 
 :::
+
+**Zwischenstand prüfen.** Die Beine wechseln das Kostüm, während die Figur am
+selben Ort bleibt. Wenn du nur ein Bild siehst, prüfe, ob beide Kostüme im
+Konstruktor stehen.
 
 ## Schritt 3: Die Bibliothek machen lassen
 
@@ -221,6 +225,9 @@ braucht keine Dateien, nur die Bibliothek.
 ::archive[Projekt: Lauf los 100 %]{name="make-it-walk-100"}
 
 ## Zum Ausprobieren
+
+Ändere das Tempo und zeig, welche Zeile das Bewegungstempo und welche
+das Animationstempo bestimmt.
 
 ### Springen mit der Pfeiltaste nach oben
 

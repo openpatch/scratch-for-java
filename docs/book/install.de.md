@@ -1,6 +1,6 @@
 ---
 name: Installieren
-translationOf: e7d387d0ff
+translationOf: aa2a66caac
 ---
 
 # Installieren
@@ -11,37 +11,59 @@ gleich. Du kannst also an einem Ort anfangen und später wechseln.
 | | Du brauchst | Gut für |
 | --- | --- | --- |
 | **Browser** | nichts | Ausprobieren, die ersten Stunden, Hausaufgaben |
-| **Studio** | den Download unten, Java ist dabei | deinen eigenen Computer oder den der Schule, auch offline |
+| **[Studio](#scratch-for-java-studio)** | Java und die Bibliothek sind dabei | deinen eigenen Computer oder den der Schule, auch offline |
 | **VS Code** oder ein anderer Editor | Java 17 oder neuer und die Bibliothek | Kurse, die schon einen benutzen |
-
-## Im Browser
-
-Jeder Codekasten mit einem **▶** auf dieser Seite ist ein echter Editor. Fang
-mit [Dein erstes Programm](/tutorials/getting-started) an.
-
-Dein Code bleibt **nur in diesem Browser auf diesem Computer**. Lade dein
-Projekt herunter, bevor du den Computer wechselst, und lade es auf dem anderen
-wieder hoch. Studio öffnet diese Downloads auch.
 
 ## Scratch for Java Studio
 
-![Scratch for Java Studio mit dem Code-Editor und dem Bühnen-Designer nebeneinander](/assets/studio-screenshot.png)
-
-Studio ist ein Editor, der für Scratch for Java gemacht ist. Es hat einen
-Bühnen-Designer, Werkzeuge für Kostüme und Klänge, alle eingebauten Bilder und
-Klänge und einen Debugger.
+Studio ist der Desktop-Editor zum Lernen mit Scratch for Java. Du kannst
+offline arbeiten. Java und die Bibliothek sind dabei.
 
 - **Windows:** [Installationsprogramm (MSI)](https://github.com/openpatch/scratch-for-java-ide/releases/latest/download/scratch4j-studio-windows-x64.msi) oder [portables ZIP](https://github.com/openpatch/scratch-for-java-ide/releases/latest/download/scratch4j-studio-windows-x64-portable.zip)
 - **macOS mit Apple-Chip (M1 und neuer):** [DMG](https://github.com/openpatch/scratch-for-java-ide/releases/latest/download/scratch4j-studio-macos-arm64.dmg)
 - **macOS mit Intel-Chip:** [DMG](https://github.com/openpatch/scratch-for-java-ide/releases/latest/download/scratch4j-studio-macos-x64.dmg)
 - **Linux:** [AppImage](https://github.com/openpatch/scratch-for-java-ide/releases/latest/download/scratch4j-studio-linux-x64.AppImage) oder [DEB-Paket](https://github.com/openpatch/scratch-for-java-ide/releases/latest/download/scratch4j-studio-linux-x64.deb)
 
-Leg auf dem Startbildschirm ein Projekt an und drücke ▶. Speichere mit Strg+S
-(Cmd+S auf dem Mac). Ein Projekt ist ein normaler Ordner. Kopiere ihn immer
-ganz.
+### Eine Lektion in Studio starten
 
-Studio ist noch eine Alpha-Version: Speichere oft und sag uns, wenn etwas nicht
-klappt.
+Wähle auf dem Startbildschirm **Eine geführte Lektion starten** und öffne die
+erste Lektion. Mit **▶** startest du das Projekt und mit **Strg+S**
+(**Cmd+S** auf dem Mac) speicherst du. Du kannst auch ein
+[Projekt aus dem Browser übernehmen](#vom-browser-zu-studio).
+
+![Startbildschirm von Studio mit dem Link Eine geführte Lektion starten unter der Projektauswahl](/assets/studio-welcome-de.png)
+
+Im Editor kannst du bekannte Scratch-Blöcke nachschlagen und den passenden
+Java-Code sehen. Ordne im Bühnen-Designer Figuren an, während dein Java-Code
+daneben geöffnet ist. Studio zeigt dir Fehler schon beim Tippen an.
+
+![Studio mit Scratch-Blöcken, Java-Code und Bühnen-Designer nebeneinander](/assets/studio-screenshot.png)
+
+Studio ist in der Alpha-Phase. Funktionen und Feedback findest du im
+[Studio-Projekt auf GitHub](https://github.com/openpatch/scratch-for-java-ide).
+
+## Im Browser
+
+Jeder Codekasten mit einem **▶** auf dieser Seite ist ein echter Editor. Fang
+mit [Dein erstes Programm](/tutorials/getting-started) an.
+
+### Vom Browser zu Studio
+
+1. Starte dein Programm mit **▶**. Klicke ins Spielfeld, wenn du es mit der
+   Tastatur steuern willst. Fehlermeldungen stehen unter dem Editor.
+2. Wähle **Exportieren**, dann **Für Studio speichern**. Du erhältst eine
+   Datei mit der Endung `.scratch4j`.
+3. Öffne die Datei per Doppelklick. Starte das importierte Projekt in Studio
+   mit **▶** und speichere Änderungen mit **Strg+S** oder **Cmd+S**. Wenn der
+   Doppelklick auf einem Schulcomputer nicht klappt, speichere im Browser eine
+   ZIP-Datei und importiere diese über das Menü **Projekt** in Studio.
+
+Wenn du im Browser weitermachen willst, wähle unter **Exportieren** stattdessen
+**Als ZIP speichern**. Auf dem anderen Computer kannst du die ZIP-Datei mit
+**Öffnen** im Editor laden. Der Browser speichert deine Änderungen lokal.
+Die exportierte Datei kannst du mitnehmen oder abgeben.
+
+![Der Exportdialog mit dem Dateinamen und der Schaltfläche Für Studio speichern](/assets/browser-export-studio-de.png)
 
 ## VS Code
 
@@ -72,12 +94,18 @@ void main() {
 }
 ```
 
-Studio und Java 25 führen das so aus. In anderen Editoren oder mit älterem
-Java ändern sich zwei Dinge:
+| Umgebung | Was du brauchst |
+| --- | --- |
+| Browser | Den Editor auf der Seite. Er stellt die Scratch-for-Java-Klassen bereit. |
+| Studio | Java ist dabei. Studio öffnet den Export aus dem Browser. |
+| Anderer Editor mit Java 25 oder neuer | Die Bibliothek und die passenden `import`-Zeilen. Du kannst die kurze Form `void main()` in einer einfachen Quelldatei verwenden. |
+| Anderer Editor mit Java 17 bis 24 | Die Bibliothek und die passenden `import`-Zeilen. Verwende die lange Form unten. |
 
-- Jede Datei beginnt mit `import org.openpatch.scratch.*;`. Der Browser fügt
-  die Zeile für dich hinzu.
-- `main` wandert in deine Bühne und wird in der langen Form geschrieben:
+Desktop-Spiele brauchen außerdem OpenGL 3.3 oder neuer (auf macOS 4.1).
+Wenn du unter macOS außerhalb von Studio startest, beachte die
+[Startanleitung für macOS](/migrate-to-7#what-a-computer-needs).
+
+Hier ist die lange Form. Speichere sie als `MyStage.java`.
 
 ```java
 import org.openpatch.scratch.*;
@@ -98,8 +126,7 @@ public class MyStage extends Stage {
 
 ## Downloads
 
-Die Bibliothek in Version {{VERSION}}. Sie läuft auf jedem System mit Java 17
-oder neuer.
+Die Desktop-Bibliothek in Version {{VERSION}}.
 
 ::download[Bibliothek]{src="https://github.com/openpatch/scratch-for-java/releases/latest/download/scratch-{{VERSION}}-all.jar"}
 
@@ -120,10 +147,19 @@ Lehrkräfte bekommen jedes Tutorial als fertiges Projekt im
 
 ## Maven
 
+Für ein Desktop-Spiel füge unter `<dependencies>` beide Abhängigkeiten hinzu.
+`scratch` enthält die Java-API und `scratch-desktop` öffnet das Fenster und
+spielt Klänge ab.
+
 ```xml
 <dependency>
   <groupId>org.openpatch</groupId>
   <artifactId>scratch</artifactId>
+  <version>{{VERSION}}</version>
+</dependency>
+<dependency>
+  <groupId>org.openpatch</groupId>
+  <artifactId>scratch-desktop</artifactId>
   <version>{{VERSION}}</version>
 </dependency>
 ```
@@ -140,5 +176,3 @@ Download oben und Studio enthalten alle.
 | `scratch-tiled` | [Karten aus dem Tiled-Editor](/guides/tiled) |
 | `scratch-drawing` | [Figuren, die sich selbst zeichnen](/guides/drawing#figuren-die-sich-selbst-zeichnen) |
 | `scratch-recorder` | die Bühne als GIF aufnehmen |
-
-Es gibt auch ein [Maven-Startprojekt](https://github.com/openpatch/scratch-for-java-maven-starter).

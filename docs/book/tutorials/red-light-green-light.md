@@ -128,6 +128,10 @@ they are *the same piece of text in memory*, which is not what you mean.
 The racer never mentions the referee, and the referee never mentions the racer.
 Neither knows the other exists.
 
+**Predict the result.** Which message sets `running` to `true`? In the next
+example, watch the sign and one racer. The racer should move on “Go!” and
+stop on “Stop!”.
+
 ## Step 3: One class, three racers
 
 Look at the constructor: `Racer(String creature, double y, double speed)`. Until
@@ -258,6 +262,9 @@ It needs no assets, only the library itself.
 ::archive[Project: Red Light, Green Light 100%]{name="red-light-green-light-100"}
 
 ## Things to try
+
+For your change, explain which message is sent and which sprites respond
+to it.
 
 ### A fourth racer
 

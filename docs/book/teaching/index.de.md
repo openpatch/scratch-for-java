@@ -1,6 +1,6 @@
 ---
 name: Unterrichten
-translationOf: 78adbcaa1e
+translationOf: 7f9c3a148f
 ---
 
 # Für Lehrkräfte
@@ -19,11 +19,11 @@ Diese Seite hilft dir, eine Unterrichtsreihe damit zu planen.
 | | Gut für | Was du vorbereitest |
 | --- | --- | --- |
 | **Browser** | Die ersten Stunden, Hausaufgaben, Computer, auf denen du nichts installieren kannst | Nichts. Der Editor ist in jedes Tutorial eingebaut. |
-| **Studio** | Eine ganze Reihe auf Schulcomputern, offline | [Studio](/install#downloads) installieren. Java und die Bibliothek sind dabei. |
+| **Studio** | Eine ganze Reihe auf Schulcomputern, offline | [Studio](/install#scratch-for-java-studio) installieren. Java und die Bibliothek sind dabei. |
 | **VS Code** | Kurse, die es schon benutzen, oder ein anderer Java-Editor | Die Bibliothek einbinden, wie unter [Installieren](/install#vs-code) beschrieben. |
 
-Im Browser anzufangen und später zu Studio zu wechseln, klappt gut. Der Code
-bleibt gleich. Nur das `void main()` oben wird zu einer eigenen Klasse.
+Fang im Browser an und nutze den [Studio-Export](/install#vom-browser-zu-studio),
+wenn die Klasse zu Desktop-Projekten wechselt.
 
 :::alert{warn}
 Was im Browser entsteht, wird **nur in diesem Browser auf diesem Computer**
@@ -55,9 +55,10 @@ und eignet sich zum Austeilen.
 Stellen, an denen Java anderes Denken verlangt. Die wichtigste: Es gibt kein
 „wiederhole fortlaufend“ und kein „warte“ in einer Figur.
 
-Die Tutorials enden mit **Zum Ausprobieren**: kleine Erweiterungen mit einem Tipp
-und einer Lösung zum Aufklappen. Sie eignen sich gut für alle, die früher fertig
-sind.
+Lass in der ersten Stunde alle das Beispiel starten, ihre Änderung erklären
+und ihr Projekt speichern. In den späteren Stunden können die Lernenden unter
+**Zum Ausprobieren** selbstständig weiterarbeiten. Lass sie zeigen, welche
+Stelle im Java-Code ihre Änderung bewirkt.
 
 ## Einen Zugang wählen
 

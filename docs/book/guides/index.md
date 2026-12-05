@@ -13,10 +13,11 @@ a stage, a sprite and `run()`.
 
 | Guide | You learn |
 | --- | --- |
-| [Sprites and costumes](/guides/sprites) | costumes, animations, size, direction, layers |
+| [Sprites and costumes](/guides/sprites) | costumes, animations, size, direction, layers, finding other sprites |
 | [Stages and the window](/guides/stages) | backdrops, switching stages, the camera |
 | [Time and events](/guides/time-and-events) | `run()`, timers, messages, asking questions |
 | [Keys, mouse and controllers](/guides/input) | input, game controllers, controls players can change |
+| [Movement](/guides/movement) | speed, gravity and jumping, bouncing, smooth following |
 | [Sound and music](/guides/sound-and-music) | sounds, background music, volume |
 | [Text](/guides/text) | speech bubbles, text on the stage, showing variables |
 | [Touching](/guides/touching) | when sprites meet, colours, hitboxes |

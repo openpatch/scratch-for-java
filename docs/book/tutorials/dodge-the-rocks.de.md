@@ -1,6 +1,6 @@
 ---
 name: Weich den Felsen aus
-translationOf: 72d93e6e41
+translationOf: 808ab4c624
 ---
 
 # Weich den Felsen aus
@@ -365,6 +365,10 @@ die Punkte nicht zurück und stellt das Alien nicht wieder in die Mitte. Es baut
 eine `TitleStage` und gibt sie dem Fenster, und das alte Spiel mit Alien,
 Felsen, Punkten und allem ist einfach weg.
 
+**Zwischenstand prüfen.** Klicke ins Spielfeld. Drücke die Leertaste, weiche
+einem Felsen aus und lass dich dann treffen. Du solltest den Titelbildschirm,
+das Spiel und schließlich den Game-Over-Bildschirm sehen.
+
 ## Schritt 4: Neu anfangen kostet nichts
 
 Drückst du auf dem Game-Over-Bildschirm die Leertaste, führt `TitleStage`
@@ -394,6 +398,9 @@ braucht keine Dateien, nur die Bibliothek.
 ::archive[Projekt: Weich den Felsen aus 100 %]{name="dodge-the-rocks-100"}
 
 ## Zum Ausprobieren
+
+Teste deine Änderung auch nach einem Neustart. Zeig, wo der neue
+Spielzustand angelegt wird.
 
 ### Ein Felsen, zwei Felsen
 

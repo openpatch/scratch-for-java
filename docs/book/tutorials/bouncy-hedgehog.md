@@ -302,6 +302,9 @@ The finished game with these pictures:
 
 ## Things to try
 
+Try one change and explain whether that code runs once when a sprite is
+created or repeatedly in `run()`.
+
 ### Make Spike faster
 
 :::collapsible{title="Hint"}

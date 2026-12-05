@@ -1,6 +1,6 @@
 ---
 name: Ochs am Berg
-translationOf: f7c2a66c89
+translationOf: d6f91e5f1b
 ---
 
 # Ochs am Berg
@@ -129,6 +129,10 @@ es *dasselbe Stück Text im Speicher* ist. Das meinst du nicht.
 
 Der Läufer erwähnt den Schiedsrichter nie, und der Schiedsrichter erwähnt den
 Läufer nie. Keiner weiß, dass es den anderen gibt.
+
+**Sag vorher, was passiert.** Welche Nachricht setzt `running` auf `true`?
+Beobachte gleich das Schild und einen Läufer. Er sollte bei „Los!“ loslaufen
+und bei „Stopp!“ stehen bleiben.
 
 ## Schritt 3: Eine Klasse, drei Läufer
 
@@ -260,6 +264,9 @@ braucht keine Dateien, nur die Bibliothek.
 ::archive[Projekt: Ochs am Berg 100 %]{name="red-light-green-light-100"}
 
 ## Zum Ausprobieren
+
+Erkläre bei deiner Änderung, welche Nachricht gesendet wird und welche
+Figuren darauf reagieren.
 
 ### Ein vierter Läufer
 

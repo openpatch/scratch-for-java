@@ -22,8 +22,9 @@ end how to use pictures of your own.
 | 6 | **[Bouncing Hedgehog](/tutorials/bouncy-hedgehog)** | A whole game on your own, and your own pictures |
 | 7 | **[Dodge the Rocks](/tutorials/dodge-the-rocks)** | A window with a title, a game and a game over screen |
 
-Each chapter ends with **Things to try**: small extensions, each with a hint
-and a solution you can unfold. Stuck? [It doesn't work!](/guides/troubleshooting) has the
+Start with **Your first program** if Scratch and Java are both new to you.
+Later chapters give you small changes to try, with hints and solutions you can
+unfold. Stuck? [It doesn't work!](/guides/troubleshooting) has the
 most common mistakes, and the [cheat sheet](/coming-from-scratch) shows which Java
 line replaces which block.
 

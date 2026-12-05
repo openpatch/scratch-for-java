@@ -85,19 +85,65 @@ out and let `run()` do the repeating. To wait, use a timer:
 
 ## Something happens far too often
 
-Everything in `run()` happens **in every frame**. A coin that touches the basket
-for half a second counts 30 times:
+The coin and the catcher start in the middle of the stage. One coin should
+give one point. How many points do you expect to see in the output?
 
-```java
-public void run() {
-  if (this.isTouchingSprite(Basket.class)) {
-    this.score = this.score + 1;     // happens in every frame while touching
+:::onlineide{height="480px" libraries="scratch"}
+
+```java DebugScore.java
+
+void main() {
+  Window window = new Window(320, 220);
+  window.setStage(new DebugStage());
+}
+
+class DebugStage extends Stage {
+  public DebugStage() {
+    this.addBackdrop("background");
+    this.add(new Basket());
+    this.add(new Coin());
+  }
+}
+
+class Basket extends Sprite {
+  public Basket() {
+    this.addCostume("alienGreen_stand");
+  }
+}
+
+class Coin extends Sprite {
+  private int score = 0;
+
+  public Coin() {
+    this.addCostume("coinGold");
+    this.setSize(40);
+  }
+
+  public void run() {
+    if (this.isTouchingSprite(Basket.class)) {
+      this.score = this.score + 1;
+      if (this.score <= 3) {
+        System.out.println(this.score);
+      }
+    }
   }
 }
 ```
 
-Make sure the reason goes away: move the coin back to the top, hide it, or
-remember in a `boolean` that it has already been counted.
+:::
+
+1. **Observe.** Run it and look under the stage in the **Output** panel. You
+   should see `1`, `2`, `3`. The inner condition limits how many numbers are
+   printed.
+2. **Trace the code.** On the first call to `run()`, the sprites touch and the
+   score becomes 1. On the second call, the coin is still touching the
+   catcher, so the score becomes 2.
+3. **Change one thing.** Stop the program. Inside the outer `if` block, add
+   `this.setX(120);` immediately after the score increases. Run it again. The
+   coin should move beside the catcher and the output should show only `1`.
+
+In [Catch the Coins](/tutorials/catch-the-coins), `dropFromTop()` serves the
+same purpose by moving the caught coin back to the top.
 
 ## A text comparison is never true
 

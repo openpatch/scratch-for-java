@@ -42,8 +42,10 @@ website or GitHub Pages. Players start the game in their browser.
 A web page has to come from a web server. Opening the file directly does not
 work. **Open in browser** in Studio starts one on your computer to try it.
 
-The web page cannot use actions, menus or controllers yet. Games that use
-them need the app export.
+Exported games can use [actions](/guides/input#actions) and
+[menus](/guides/menus). Controllers work in browsers that expose them with a
+standard layout. Plug in the controller, click the game, and press a controller
+button so the browser can detect it.
 
 ## Sell it on Steam?
 

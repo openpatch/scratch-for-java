@@ -1,54 +1,19 @@
 ---
-name: Getting Started
+name: Your first program
 index: 1
 ---
 
 # Your first program
 
-If you have used [Scratch](https://scratch.mit.edu) before, you already know
-most of what is on this page. A sprite, a stage, costumes, `move`, `say`,
-`when key pressed` — Scratch for Java keeps all of those names. What changes is
-that you write them instead of dragging them.
+In about ten minutes, you’ll make a bunny move with the arrow keys. You only
+need this page. If you’re new to both Scratch and Java, start with the first
+step.
 
-This page gets a character moving on screen. It takes about ten minutes, and you
-do not have to download a single picture.
+## 1. Put a bunny on the stage
 
-:::alert{info}
-You can do this whole page in the browser: every code box with a **▶** is a
-real editor. Working in Studio or VS Code instead? Get it ready with
-[Install](/install) first, then come back.
-:::
-
-## Step 1: A sprite on the stage
-
-Create a class called `MyStage` and use these lines:
-
-```java
-import org.openpatch.scratch.*;
-
-public class MyStage extends Stage {
-  public MyStage() {
-    Sprite bunny = new Sprite();
-    bunny.addCostume("bunny1_stand");
-    this.add(bunny);
-  }
-
-  public static void main(String[] args) {
-    Window myWindow = new Window(480, 360);
-    myWindow.setStage(new MyStage());
-  }
-}
-```
-
-`main` is where the program starts. Its first line opens a window, 480 pixels
-wide and 360 high; the second puts your stage into it. Compile, then right-click
-the `MyStage` box and choose `void main(String[] args)`. A window opens with a
-rabbit in it.
-
-Here is that same program running in this page. Press **▶** to start it — and
-edit it, it is a real editor. Two small differences to the code above: there is
-no `import`, because in the browser every class is there already, and `main` is
-written the short way, as `void main()`, which Java allows since version 25.
+Press **▶** in the editor. A bunny appears in the middle of the stage, the
+area where the game runs. The bunny is a **sprite**, and its picture is called
+a **costume**.
 
 :::onlineide{height="440px" libraries="scratch"}
 
@@ -70,98 +35,20 @@ class MyStage extends Stage {
 
 :::
 
-That is a whole program. Seven lines, and no image files anywhere.
+Java starts at `main()`. The line with `new Window(480, 360)` opens a window,
+and `setStage(new MyStage())` puts your stage into it. When Java creates the
+stage, the code in `public MyStage() { … }` runs once. It creates the sprite,
+gives it a costume, and puts it on the stage with `this.add(bunny)`. Here,
+`this` refers to the stage being set up.
 
-The rest of this site works like that box. Every tutorial ends with its project
-running in the page, and the [documentation](/reference) has a small program for
-each method — `move`, `say`, `whenKeyPressed` — to start and change right there,
-which is the quickest way to find out what a method does. Put the `import` back
-on top of a copy and it runs in your own project too: the `void main()` is where
-Java starts it.
+**Try it.** Press **■** to stop the program. Change `bunny1_stand` to `alienGreen_stand` and press **▶** again.
+You should see a green alien. Both pictures are built in. You can find more
+costumes in the [sprite library](/sprites).
 
-:::alert{info}
+## 2. Move the bunny
 
-`"bunny1_stand"` is one of 838 pictures that come with Scratch for Java. You
-never have to find one on the internet or put it in a folder. Browse them all on
-the [Sprites](/sprites) page — click any one to copy the line that uses it.
-
-:::
-
-Line by line:
-
-- **Line 1** brings in Scratch for Java. One import is enough for everything on
-  this page.
-- **Line 3** says `MyStage` *is a* `Stage`. In Scratch every project has one
-  stage; here you make your own, and it can already do everything a stage does.
-- **Line 5** creates a sprite, the same idea as clicking "add sprite".
-- **Line 6** gives it a costume, by name.
-- **Line 7** puts it on the stage. In Scratch a new sprite appears by itself; in
-  Java you say so.
-
-## Step 2: Make it move
-
-In Scratch each sprite has its own scripts. In Java each sprite gets its own
-class.
-
-Create a second class called `Bunny`:
-
-```java
-import org.openpatch.scratch.*;
-
-public class Bunny extends Sprite {
-  public Bunny() {
-    this.addCostume("bunny1_stand");
-    this.setSize(50);
-    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
-  }
-
-  public void run() {
-    if (this.isKeyPressed(KeyCode.RIGHT)) {
-      this.setDirection(90);
-      this.move(4);
-    }
-    if (this.isKeyPressed(KeyCode.LEFT)) {
-      this.setDirection(-90);
-      this.move(4);
-    }
-    this.ifOnEdgeBounce();
-  }
-}
-```
-
-The important part is `run()`. It is called about 60 times a second for as long
-as the sprite is on a stage, so it is the Java version of this:
-
-:::scratchblock
-when green flag clicked
-forever
-if <key (right arrow v) pressed?> then
-point in direction (90)
-move (4) steps
-:::
-
-There is no `forever` in Java, because `run()` is already the inside of the
-forever loop.
-
-Now change `MyStage` to use the new sprite, and give the stage a backdrop:
-
-```java
-import org.openpatch.scratch.*;
-
-public class MyStage extends Stage {
-  public MyStage() {
-    this.addBackdrop("background");
-    this.add(new Bunny());
-  }
-
-  public static void main(String[] args) {
-    Window myWindow = new Window(480, 360);
-    myWindow.setStage(new MyStage());
-  }
-}
-```
-
-Run it again and hold the left and right arrow keys:
+Run the next example. Click the stage once and hold the right arrow key. The
+bunny moves right. Release the key and the bunny stops.
 
 :::onlineide{height="520px" libraries="scratch"}
 
@@ -202,53 +89,54 @@ class Bunny extends Sprite {
 
 :::
 
-Click the stage once so it takes the keyboard, then hold the arrow keys. Try
-changing `4` to `12`, or `bunny1_stand` to `alienGreen_stand`, and start it
-again.
+`Bunny` is a :t[class]{#class}. It describes how this kind of sprite looks and
+behaves. `new Bunny()` creates an :t[object]{#object} of that class. The
+:t[constructor]{#constructor} `Bunny()` sets the costume and size once for
+each new bunny. Scratch for Java calls the `run()` :t[method]{#method} 60
+times a second. On each call, `if` checks whether a key is being held down.
 
-## What just happened
+If you know Scratch, here’s what the right-arrow code looks like in blocks:
 
-| In Scratch you… | In Java you… |
-|---|---|
-| clicked "add sprite" | write `new Bunny()` |
-| dragged a costume in | write `addCostume("bunny1_stand")` |
-| dropped blocks under `when green flag clicked` | write them inside `run()` |
-| used a `forever` loop | let `run()` repeat for you |
-| gave a sprite a name you rarely used | need the name to talk to it at all |
+:::scratchblock
+when green flag clicked
+forever
+if <key (right arrow v) pressed?> then
+point in direction (90)
+move (4) steps
+:::
 
-Four new words came up on this page. `MyStage` and `Bunny` are
-:t[classes]{#class}, building plans. `new Bunny()` makes an :t[object]{#object}
-from the plan. `public Bunny() { ... }` is the :t[constructor]{#constructor},
-which sets the object up once. `run()` is a :t[method]{#method} that the library
-calls for you in every :t[frame]{#frame}. Click a word to read what it means, or see
-the [glossary](/glossary).
+**Predict, then test.** Stop the program and change only the first `move(4)`
+to `move(12)`. Which direction will be faster? Run the program, click the stage, and try both keys.
 
-## The finished project
+:::collapsible{title="Check your prediction"}
 
-If something will not run, you can compare against the finished version.
-It needs no assets, only the library itself.
+The bunny moves faster to the right. You changed the code inside the `if`
+for `KeyCode.RIGHT`. Moving left still takes four steps per call to `run()`.
+
+:::
+
+## 3. Find and fix an error
+
+Stop the second example and remove the semicolon at the end of
+`this.add(new Bunny());`. Press **▶** and read the first error below the
+editor. Go to the highlighted line and put the semicolon back. Run the program
+again and check that the bunny moves. [It doesn’t work!](/guides/troubleshooting)
+shows how to read more error messages.
+
+## 4. Save your change
+
+Your edits stay in this browser. Use **Export** in the second example to save
+a ZIP file if you’ll continue in the browser, or choose **Save for Studio**
+if you’ll continue in Scratch for Java Studio.
+[From the browser to Studio](/install#from-the-browser-to-studio) shows how
+to reopen your saved work.
+
+## Work in Studio or VS Code
+
+The download contains the finished project with `MyStage.java` and
+`Bunny.java`. [Install](/install) shows how to set up the library and how the
+program starts in different editors.
 
 ::archive[Project: Your first program 100%]{name="getting-started-100"}
 
-## Where to go next
-
-- **[Make it Walk](/tutorials/make-it-walk)** — the next chapter: several
-  costumes, timers, animation. All [seven tutorials](/tutorials) build on this
-  page, and each one ends with its project running in the browser.
-- **[Bouncing Hedgehog](/tutorials/bouncy-hedgehog)** — your first real game,
-  step by step.
-- **[Documentation](/reference)** — every method, the Scratch block it replaces,
-  and an example you can run and edit right there.
-- **[Sprites](/sprites)** and **[Sounds](/sounds)** — everything built in, with
-  a search box.
-- **[Differences to Scratch](/coming-from-scratch/differences)** — the few places where Java
-  makes you think differently.
-
-:::alert{warn}
-
-Stuck? The two most common first mistakes are a typo in a costume name — Scratch
-for Java will tell you and suggest the closest match — and forgetting
-`this.add(...)`, which leaves the sprite created but not on the stage, so
-nothing appears.
-
-:::
+Next, [Make it Walk](/tutorials/make-it-walk) adds a walk animation to your sprite.

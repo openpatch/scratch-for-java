@@ -70,6 +70,10 @@ job: `run()` is called constantly and the timer decides when something happens.
 
 :::
 
+**Check your progress.** The legs should move while the sprite stays in one
+place. If you only see one picture, check that the constructor adds both
+costumes.
+
 ## Step 3: Let the library do it
 
 Two costumes and one timer is fine. Six costumes, plus a jump, plus a standing
@@ -219,6 +223,9 @@ It needs no assets, only the library itself.
 ::archive[Project: Make it Walk 100%]{name="make-it-walk-100"}
 
 ## Things to try
+
+Change the speed, then point to the line that controls movement and the line
+that controls animation.
 
 ### Jump with the up arrow
 

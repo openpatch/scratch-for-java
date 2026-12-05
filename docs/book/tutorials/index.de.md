@@ -1,6 +1,6 @@
 ---
 name: Tutorials
-translationOf: 2d2cd7a574
+translationOf: f2574fcfb0
 ---
 
 # Tutorials
@@ -22,8 +22,9 @@ Ende, wie du eigene Bilder benutzt.
 | 6 | **[Hüpfender Igel](/tutorials/bouncy-hedgehog)** | Ein ganzes Spiel allein, und eigene Bilder |
 | 7 | **[Weich den Felsen aus](/tutorials/dodge-the-rocks)** | Ein Fenster mit Titel, Spiel und „Game Over“-Bildschirm |
 
-Jedes Kapitel endet mit **Zum Ausprobieren**: kleine Erweiterungen, jede mit
-einem Tipp und einer Lösung zum Aufklappen. Du kommst nicht weiter?
+Wenn Scratch und Java neu für dich sind, fang mit **Dein erstes Programm** an.
+In den späteren Kapiteln findest du kleine Änderungen zum Ausprobieren, mit Tipps
+und Lösungen zum Aufklappen. Du kommst nicht weiter?
 [Es geht nicht!](/guides/troubleshooting) sammelt die häufigsten Fehler, und der
 [Spickzettel](/coming-from-scratch) zeigt, welche Java-Zeile welchen Block
 ersetzt.

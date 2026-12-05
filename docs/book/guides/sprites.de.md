@@ -1,6 +1,6 @@
 ---
 name: Figuren und Kostüme
-translationOf: 1fa2b082f2
+translationOf: 7d5bbbd2f8
 ---
 
 # Figuren und Kostüme
@@ -223,6 +223,10 @@ Eine Bühne hat außerdem vier große Ebenen: `Layer.BACKGROUND`, `Layer.MAIN` (
 die Figuren sind), `Layer.FOREGROUND` und `Layer.UI`. `setLayer(Layer.UI)` hält
 eine Figur über allem, etwa für den Punktestand oder eine Herzanzeige.
 
+In einem Spiel, das von oben gezeigt wird, soll eine Figur weiter unten vor einer
+Figur weiter oben stehen. Rufe einmal `this.sortByY()` im Konstruktor der Bühne
+auf. Dann sortiert die Bühne ihre Figuren in jedem Bild nach ihrer y-Position.
+
 ## Verstecken
 
 `hide()` und `show()` funktionieren wie in Scratch. Eine versteckte Figur führt
@@ -243,6 +247,176 @@ for (int i = 0; i < 5; i++) {
 ```
 
 Klone gibt es auch, siehe [Klone](/coming-from-scratch/differences#klone).
+
+## Figuren auf der Bühne finden
+
+Die Bühne kennt jede Figur auf ihr. Frag sie mit einer Klasse:
+
+:::onlineide{height="440px" libraries="scratch"}
+
+```java Pond.java
+
+void main() {
+  Window window = new Window(480, 360);
+  window.setStage(new Pond());
+}
+
+class Pond extends Stage {
+  private int fish = 0;
+
+  public Pond() {
+    this.setColor(40, 90, 160);
+    for (int i = 0; i < 5; i++) {
+      this.add(new Fish());
+    }
+    this.showVariable("Fische", () -> fish);
+    this.display("Leertaste: umdrehen, F: noch ein Fisch, C: alle fangen");
+  }
+
+  public void run() {
+    fish = this.count(Fish.class);
+  }
+
+  public void whenKeyPressed(KeyCode key) {
+    if (key == KeyCode.SPACE) {
+      for (Fish f : this.find(Fish.class)) {
+        f.turnRight(180);
+      }
+    }
+    if (key == KeyCode.F) {
+      this.add(new Fish());
+    }
+    if (key == KeyCode.C) {
+      this.remove(Fish.class);
+    }
+  }
+}
+
+class Fish extends Sprite {
+  public Fish() {
+    this.addCostume("fishGreen");
+    this.setSize(60);
+    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
+    this.goToRandomPosition();
+    this.setDirection(90);
+  }
+
+  public void run() {
+    this.move(2);
+    this.ifOnEdgeBounce();
+  }
+}
+```
+
+:::
+
+| Methode | Gibt dir |
+| --- | --- |
+| `find(Fish.class)` | eine Liste aller Fische, die du mit einer `for`-Schleife durchgehst |
+| `count(Fish.class)` | wie viele Fische es gibt |
+| `getAll()` | eine Liste aller Figuren |
+| `remove(Fish.class)` | entfernt alle Fische |
+| `removeAll()` | entfernt alles von der Bühne |
+
+Eine Figur fragt ihre Bühne genauso: `this.getStage().count(Fish.class)`.
+
+## Figuren, die sich kennen
+
+Oft braucht eine Figur eine andere: Eine Biene jagt den Hasen, eine Karotte
+meldet der Bühne, dass sie gefressen wurde. Dafür gibt es drei Wege.
+
+**Im Konstruktor übergeben.** Die Biene bekommt den Hasen, wenn sie erzeugt wird,
+und merkt ihn sich in einem :t[Attribut]{#field}.
+
+**Die Bühne fragen.** `getStage()` gibt dir die Bühne, auf der die Figur steht.
+Um eine Methode deiner eigenen Bühnenklasse aufzurufen, sagst du Java, welche
+Klasse sie hat: `(Garden) this.getStage()`. Das heißt *Cast* (Typumwandlung).
+
+**Eine [Nachricht](/guides/time-and-events#nachrichten) senden.** Das passt am
+besten, wenn viele Figuren reagieren sollen und es dem Absender egal ist, wer.
+
+Die ersten beiden in einem Programm. Bewege den Hasen mit der Maus:
+
+:::onlineide{height="440px" libraries="scratch"}
+
+```java Garden.java
+
+void main() {
+  Window window = new Window(480, 360);
+  window.setStage(new Garden());
+}
+
+class Garden extends Stage {
+  private int points = 0;
+
+  public Garden() {
+    this.setColor(120, 200, 120);
+    Bunny bunny = new Bunny();
+    this.add(bunny);
+    this.add(new Bee(bunny));
+    for (int i = 0; i < 3; i++) {
+      this.add(new Carrot());
+    }
+    this.showVariable("Punkte", () -> points);
+  }
+
+  public void addPoint() {
+    points = points + 1;
+  }
+}
+
+class Bunny extends Sprite {
+  public Bunny() {
+    this.addCostume("bunny1_stand");
+    this.setSize(40);
+  }
+
+  public void run() {
+    this.goToMousePointer();
+  }
+}
+
+class Bee extends Sprite {
+  private Bunny bunny;
+
+  public Bee(Bunny bunny) {
+    this.bunny = bunny;
+    this.addCostume("bee");
+    this.setSize(50);
+    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
+    this.setPosition(200, 150);
+  }
+
+  public void run() {
+    this.pointTowards(bunny);
+    this.move(1.5);
+  }
+}
+
+class Carrot extends Sprite {
+  public Carrot() {
+    this.addCostume("carrot");
+    this.setSize(60);
+    this.goToRandomPosition();
+  }
+
+  public void run() {
+    if (this.isTouchingSprite(Bunny.class)) {
+      Garden garden = (Garden) this.getStage();
+      garden.addPoint();
+      this.goToRandomPosition();
+    }
+  }
+}
+```
+
+:::
+
+:::alert{warn}
+**`getStage()` ist im Konstruktor `null`.** Eine Figur steht erst auf einer
+Bühne, wenn `add` sie dorthin stellt. Benutze `getStage()` in `run()` und in den
+`when…`-Methoden.
+:::
 
 ## Weiter
 

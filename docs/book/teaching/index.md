@@ -18,11 +18,11 @@ This page helps you plan a unit with it.
 | | Good for | What you prepare |
 | --- | --- | --- |
 | **Browser** | The first lessons, homework, computers you cannot install anything on | Nothing. The editor is built into every tutorial. |
-| **Studio** | A whole unit on school computers, working offline | Install [Studio](/install#downloads). Java and the library are included. |
+| **Studio** | A whole unit on school computers, working offline | Install [Studio](/install#scratch-for-java-studio). Java and the library are included. |
 | **VS Code** | Courses that already use it, or another Java editor | Add the library as described in [Install](/install#vs-code). |
 
-Starting in the browser and moving to Studio later works well. The
-code stays the same. Only the `void main()` at the top becomes a class of its own.
+Start in the browser and use the [Studio export](/install#from-the-browser-to-studio)
+when the class is ready to move to desktop projects.
 
 :::alert{warn}
 Work done in the browser is saved **only in that browser on that computer**. Make
@@ -53,8 +53,9 @@ and it is worth handing out. [Differences to Scratch](/coming-from-scratch/diffe
 explains the few places where Java needs a different way of thinking. The most
 important one is that there is no `forever` and no `wait` inside a sprite.
 
-The tutorials end with **Things to try**: small extensions with a hint and a
-solution to unfold. They work well for students who finish early.
+In the first lesson, have everyone run the example, explain their change,
+and save it. In later lessons, use **Things to try** for independent work.
+Ask students to show which part of the Java code made their change work.
 
 ## Choosing an approach
 

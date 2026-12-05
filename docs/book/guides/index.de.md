@@ -1,6 +1,6 @@
 ---
 name: Anleitungen
-translationOf: a1e7f27378
+translationOf: d973468906
 ---
 
 # Anleitungen
@@ -14,10 +14,11 @@ du kennen: eine Bühne, eine Figur und `run()`.
 
 | Anleitung | Du lernst |
 | --- | --- |
-| [Figuren und Kostüme](/guides/sprites) | Kostüme, Animationen, Größe, Richtung, Ebenen |
+| [Figuren und Kostüme](/guides/sprites) | Kostüme, Animationen, Größe, Richtung, Ebenen, andere Figuren finden |
 | [Bühnen und das Fenster](/guides/stages) | Bühnenbilder, Bühnen wechseln, die Kamera |
 | [Zeit und Ereignisse](/guides/time-and-events) | `run()`, Timer, Nachrichten, Fragen stellen |
 | [Tastatur, Maus und Controller](/guides/input) | Eingaben, Controller, Steuerung, die Spieler ändern können |
+| [Bewegung](/guides/movement) | Geschwindigkeit, Schwerkraft und Springen, Abprallen, sanftes Folgen |
 | [Klang und Musik](/guides/sound-and-music) | Klänge, Hintergrundmusik, Lautstärke |
 | [Text](/guides/text) | Sprechblasen, Text auf der Bühne, Variablen anzeigen |
 | [Berühren](/guides/touching) | wenn sich Figuren treffen, Farben, Hitboxen |

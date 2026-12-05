@@ -221,6 +221,10 @@ A stage also has four big layers: `Layer.BACKGROUND`, `Layer.MAIN` (where
 sprites are), `Layer.FOREGROUND` and `Layer.UI`. `setLayer(Layer.UI)` keeps a
 sprite above everything, for a score or a heart display.
 
+In a game seen from above, a sprite further down should stand in front of one
+further up. Call `this.sortByY()` once in the stage's constructor, and the stage
+sorts its sprites by their y position in every frame.
+
 ## Hiding
 
 `hide()` and `show()` work as in Scratch. A hidden sprite still runs its
@@ -241,6 +245,175 @@ for (int i = 0; i < 5; i++) {
 ```
 
 Clones work too, see [Clones](/coming-from-scratch/differences#clones).
+
+## Finding sprites on the stage
+
+The stage knows every sprite on it. Ask it with a class:
+
+:::onlineide{height="440px" libraries="scratch"}
+
+```java Pond.java
+
+void main() {
+  Window window = new Window(480, 360);
+  window.setStage(new Pond());
+}
+
+class Pond extends Stage {
+  private int fish = 0;
+
+  public Pond() {
+    this.setColor(40, 90, 160);
+    for (int i = 0; i < 5; i++) {
+      this.add(new Fish());
+    }
+    this.showVariable("fish", () -> fish);
+    this.display("Space: turn around, F: one more fish, C: catch them all");
+  }
+
+  public void run() {
+    fish = this.count(Fish.class);
+  }
+
+  public void whenKeyPressed(KeyCode key) {
+    if (key == KeyCode.SPACE) {
+      for (Fish f : this.find(Fish.class)) {
+        f.turnRight(180);
+      }
+    }
+    if (key == KeyCode.F) {
+      this.add(new Fish());
+    }
+    if (key == KeyCode.C) {
+      this.remove(Fish.class);
+    }
+  }
+}
+
+class Fish extends Sprite {
+  public Fish() {
+    this.addCostume("fishGreen");
+    this.setSize(60);
+    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
+    this.goToRandomPosition();
+    this.setDirection(90);
+  }
+
+  public void run() {
+    this.move(2);
+    this.ifOnEdgeBounce();
+  }
+}
+```
+
+:::
+
+| Method | Gives you |
+| --- | --- |
+| `find(Fish.class)` | a list of all fish, to go through with a `for` loop |
+| `count(Fish.class)` | how many fish there are |
+| `getAll()` | a list of all sprites |
+| `remove(Fish.class)` | removes all fish |
+| `removeAll()` | removes everything from the stage |
+
+A sprite asks its stage the same way: `this.getStage().count(Fish.class)`.
+
+## Sprites that know each other
+
+Often one sprite needs another one: a bee chases the bunny, a carrot tells the
+stage that it was eaten. There are three ways.
+
+**Pass it in the constructor.** The bee gets the bunny when it is made and keeps
+it in a :t[field]{#field}.
+
+**Ask the stage.** `getStage()` gives you the stage the sprite is on. To call a
+method of your own stage class, tell Java which class it is:
+`(Garden) this.getStage()`. This is called a *cast*.
+
+**Send a [message](/guides/time-and-events#messages).** That is best when many
+sprites should react and the sender does not care who.
+
+The first two in one program. Move the bunny with the mouse:
+
+:::onlineide{height="440px" libraries="scratch"}
+
+```java Garden.java
+
+void main() {
+  Window window = new Window(480, 360);
+  window.setStage(new Garden());
+}
+
+class Garden extends Stage {
+  private int points = 0;
+
+  public Garden() {
+    this.setColor(120, 200, 120);
+    Bunny bunny = new Bunny();
+    this.add(bunny);
+    this.add(new Bee(bunny));
+    for (int i = 0; i < 3; i++) {
+      this.add(new Carrot());
+    }
+    this.showVariable("points", () -> points);
+  }
+
+  public void addPoint() {
+    points = points + 1;
+  }
+}
+
+class Bunny extends Sprite {
+  public Bunny() {
+    this.addCostume("bunny1_stand");
+    this.setSize(40);
+  }
+
+  public void run() {
+    this.goToMousePointer();
+  }
+}
+
+class Bee extends Sprite {
+  private Bunny bunny;
+
+  public Bee(Bunny bunny) {
+    this.bunny = bunny;
+    this.addCostume("bee");
+    this.setSize(50);
+    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
+    this.setPosition(200, 150);
+  }
+
+  public void run() {
+    this.pointTowards(bunny);
+    this.move(1.5);
+  }
+}
+
+class Carrot extends Sprite {
+  public Carrot() {
+    this.addCostume("carrot");
+    this.setSize(60);
+    this.goToRandomPosition();
+  }
+
+  public void run() {
+    if (this.isTouchingSprite(Bunny.class)) {
+      Garden garden = (Garden) this.getStage();
+      garden.addPoint();
+      this.goToRandomPosition();
+    }
+  }
+}
+```
+
+:::
+
+:::alert{warn}
+**`getStage()` is `null` in the constructor.** A sprite is on no stage until
+`add` puts it there. Use `getStage()` in `run()` and in the `when…` methods.
+:::
 
 ## Next
 

@@ -44,6 +44,50 @@ public class Basket extends Sprite {
 }
 ```
 
+**Check your progress.** Run the catcher and try both arrow keys. It should
+move left and right near the bottom of the stage. Coins come in the next step.
+If it stands still, click the stage first.
+
+:::onlineide{height="480px" libraries="scratch"}
+
+```java CatcherCheck.java
+
+void main() {
+  Window window = new Window(600, 400);
+  window.setStage(new CatcherStage());
+}
+
+class CatcherStage extends Stage {
+  public CatcherStage() {
+    this.addBackdrop("background");
+    this.add(new Basket());
+  }
+}
+
+class Basket extends Sprite {
+  public Basket() {
+    this.addCostume("alienGreen_stand");
+    this.setSize(35);
+    this.setY(-150);
+    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
+  }
+
+  public void run() {
+    if (this.isKeyPressed(KeyCode.RIGHT)) {
+      this.setDirection(90);
+      this.move(5);
+    }
+    if (this.isKeyPressed(KeyCode.LEFT)) {
+      this.setDirection(-90);
+      this.move(5);
+    }
+    this.ifOnEdgeBounce();
+  }
+}
+```
+
+:::
+
 ## Step 2: A falling coin
 
 Make a class called `Coin`. Two new ideas appear here.
@@ -254,6 +298,9 @@ It needs no assets, only the library itself.
 ::archive[Project: Catch the Coins 100%]{name="catch-the-coins-100"}
 
 ## Things to try
+
+Try changing the number of coins. Explain which line makes a new coin
+and why the game still has one score.
 
 ### Faster and faster
 

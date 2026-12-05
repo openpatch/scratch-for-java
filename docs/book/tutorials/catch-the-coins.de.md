@@ -1,6 +1,6 @@
 ---
 name: Münzen fangen
-translationOf: 3b3eb736e7
+translationOf: 4448463817
 ---
 
 # Münzen fangen
@@ -43,6 +43,50 @@ public class Basket extends Sprite {
   }
 }
 ```
+
+**Zwischenstand prüfen.** Starte den Fänger und teste beide Pfeiltasten.
+Er sollte sich am unteren Bühnenrand nach links und rechts bewegen. Münzen
+kommen im nächsten Schritt. Wenn er stehen bleibt, klicke zuerst auf die Bühne.
+
+:::onlineide{height="480px" libraries="scratch"}
+
+```java CatcherCheck.java
+
+void main() {
+  Window window = new Window(600, 400);
+  window.setStage(new CatcherStage());
+}
+
+class CatcherStage extends Stage {
+  public CatcherStage() {
+    this.addBackdrop("background");
+    this.add(new Basket());
+  }
+}
+
+class Basket extends Sprite {
+  public Basket() {
+    this.addCostume("alienGreen_stand");
+    this.setSize(35);
+    this.setY(-150);
+    this.setRotationStyle(RotationStyle.LEFT_RIGHT);
+  }
+
+  public void run() {
+    if (this.isKeyPressed(KeyCode.RIGHT)) {
+      this.setDirection(90);
+      this.move(5);
+    }
+    if (this.isKeyPressed(KeyCode.LEFT)) {
+      this.setDirection(-90);
+      this.move(5);
+    }
+    this.ifOnEdgeBounce();
+  }
+}
+```
+
+:::
 
 ## Schritt 2: Eine fallende Münze
 
@@ -254,6 +298,9 @@ braucht keine Dateien, nur die Bibliothek.
 ::archive[Projekt: Münzen fangen 100 %]{name="catch-the-coins-100"}
 
 ## Zum Ausprobieren
+
+Ändere zum Beispiel die Zahl der Münzen. Erkläre danach, welche Zeile
+eine neue Münze erzeugt und warum es trotzdem nur einen Punktestand gibt.
 
 ### Immer schneller
 

@@ -9,6 +9,8 @@ Scratch for Java keeps what you know from [Scratch](https://scratch.mit.edu):
 sprites, costumes, the stage, `move`, `say`, `when key pressed`. You write it in
 Java instead of dragging blocks.
 
+[Start in the browser](/tutorials/getting-started) · [Download Studio](/install#scratch-for-java-studio)
+
 Press **▶**. Then change a number or a costume name, and press **▶** again:
 
 :::onlineide{height="420px" libraries="scratch"}
@@ -60,7 +62,9 @@ sounds are built in**.
 
 ## I want to make a game
 
-- **[Install](/install)**: Studio, VS Code or Maven.
+- **[Scratch for Java Studio](/install#scratch-for-java-studio)** lets you
+  arrange sprites on a stage, write the Java beside it, and keep working
+  offline. Java and the library come with it.
 - **[Guides](/guides)**: sprites, sound, menus, saving, maps and more, one topic
   per page.
 - **[Examples](/examples)**: finished games to read and change.

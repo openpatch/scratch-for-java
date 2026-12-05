@@ -1,6 +1,6 @@
 ---
 name: Es geht nicht!
-translationOf: 2cb0828d2c
+translationOf: fecbdab616
 ---
 
 # Es geht nicht!
@@ -87,19 +87,66 @@ zeigt, wie.
 
 ## Etwas passiert viel zu oft
 
-Alles in `run()` passiert **in jedem Bild**. Eine Münze, die den Korb eine halbe
-Sekunde lang berührt, zählt 30-mal:
+Die Münze und der Fänger starten in der Mitte der Bühne. Eine Münze soll
+einen Punkt geben. Wie viele Punkte erwartest du in der Ausgabe?
 
-```java
-public void run() {
-  if (this.isTouchingSprite(Basket.class)) {
-    this.score = this.score + 1;     // passiert in jedem Bild, solange sie sich berühren
+:::onlineide{height="480px" libraries="scratch"}
+
+```java DebugScore.java
+
+void main() {
+  Window window = new Window(320, 220);
+  window.setStage(new DebugStage());
+}
+
+class DebugStage extends Stage {
+  public DebugStage() {
+    this.addBackdrop("background");
+    this.add(new Basket());
+    this.add(new Coin());
+  }
+}
+
+class Basket extends Sprite {
+  public Basket() {
+    this.addCostume("alienGreen_stand");
+  }
+}
+
+class Coin extends Sprite {
+  private int score = 0;
+
+  public Coin() {
+    this.addCostume("coinGold");
+    this.setSize(40);
+  }
+
+  public void run() {
+    if (this.isTouchingSprite(Basket.class)) {
+      this.score = this.score + 1;
+      if (this.score <= 3) {
+        System.out.println(this.score);
+      }
+    }
   }
 }
 ```
 
-Sorg dafür, dass der Grund verschwindet: Setz die Münze wieder nach oben,
-versteck sie oder merk dir in einem `boolean`, dass sie schon gezählt ist.
+:::
+
+1. **Beobachte.** Starte das Programm und schau unter der Bühne in die
+   **Ausgabe**. Dort sollte `1`, `2`, `3` stehen. Die innere Bedingung
+   begrenzt nur, wie viele Zahlen ausgegeben werden.
+2. **Verfolge den Code.** Beim ersten Aufruf von `run()` berühren sich die
+   Figuren. Der Punktestand steigt auf 1. Beim zweiten Aufruf liegt die Münze
+   immer noch auf dem Fänger. Der Punktestand steigt auf 2.
+3. **Ändere eine Sache.** Stoppe das Programm. Füge im äußeren `if`-Block
+   direkt nach dem Erhöhen des Punktestands `this.setX(120);` ein. Starte
+   erneut. Jetzt sollte die Münze neben dem Fänger liegen und in der Ausgabe
+   sollte nur `1` stehen.
+
+In [Münzen fangen](/tutorials/catch-the-coins) erfüllt `dropFromTop()` den
+gleichen Zweck. Es setzt die gefangene Münze zurück nach oben.
 
 ## Ein Textvergleich ist nie wahr
 

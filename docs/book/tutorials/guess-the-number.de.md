@@ -1,6 +1,6 @@
 ---
 name: Zahlenraten
-translationOf: f8d1887970
+translationOf: 85672f0bfd
 ---
 
 # Zahlenraten
@@ -42,6 +42,10 @@ public class GuessStage extends Stage {
   }
 }
 ```
+
+**Zwischenstand prüfen.** Beim Start erscheint unten auf der Bühne ein
+Eingabefeld. Tippe etwas ein und drücke Enter. Das Feld schließt sich.
+Die Auswertung kommt in Schritt 3.
 
 ## Schritt 2: Ein wichtiger Unterschied zu Scratch
 
@@ -214,6 +218,9 @@ braucht keine Dateien, nur die Bibliothek.
 ::archive[Projekt: Zahlenraten 100 %]{name="guess-the-number-100"}
 
 ## Zum Ausprobieren
+
+Wähle eine Änderung und teste eine Zahl und eine Antwort mit Buchstaben.
+Zeig die Stelle, an der Text in eine Zahl umgewandelt wird.
 
 ### Nur fünf Versuche
 

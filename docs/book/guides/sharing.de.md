@@ -1,6 +1,6 @@
 ---
 name: Dein Spiel weitergeben
-translationOf: 5347b9deaa
+translationOf: a16121e308
 ---
 
 # Dein Spiel weitergeben
@@ -46,8 +46,11 @@ Eine Webseite muss von einem Webserver kommen. Die Datei direkt zu öffnen,
 klappt nicht. **Im Browser öffnen** in Studio startet einen auf deinem Computer,
 zum Ausprobieren.
 
-Die Webseite kann noch keine Aktionen, Menüs oder Controller. Spiele, die sie
-benutzen, brauchen den App-Export.
+Exportierte Spiele können [Aktionen](/guides/input#aktionen) und
+[Menüs](/guides/menus) verwenden. Controller funktionieren in Browsern, die
+sie mit einem Standardlayout bereitstellen. Schließe den Controller an,
+klicke ins Spiel und drücke eine Taste am Controller, damit der Browser ihn
+erkennt.
 
 ## Auf Steam verkaufen?
 

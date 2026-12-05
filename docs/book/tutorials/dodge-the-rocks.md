@@ -359,6 +359,10 @@ score, or put the alien back in the middle. It builds a `TitleStage` and hands
 it to the window, and the old game — alien, rocks, score and all — is simply
 gone.
 
+**Check your progress.** Click the stage. Press Space, dodge a rock, then let
+one hit you. You should see the title screen, the game, and then the game-over
+screen.
+
 ## Step 4: Starting again is free
 
 Press SPACE on the game over screen and `TitleStage` runs
@@ -388,6 +392,9 @@ It needs no assets, only the library itself.
 ::archive[Project: Dodge the Rocks 100%]{name="dodge-the-rocks-100"}
 
 ## Things to try
+
+Test your change again after restarting. Point to where the new game
+state is created.
 
 ### One rock, two rocks
 
