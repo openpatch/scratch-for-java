@@ -1,11 +1,14 @@
 package org.openpatch.scratch.web;
 
+import java.util.function.Consumer;
+import org.openpatch.scratch.extension.GamepadInput;
 import org.openpatch.scratch.internal.platform.Display;
 import org.teavm.interop.Async;
 import org.teavm.interop.AsyncCallback;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.JSFunctor;
 import org.teavm.jso.JSObject;
+import org.teavm.jso.typedarrays.Float64Array;
 import org.teavm.jso.typedarrays.Int32Array;
 
 /**
@@ -69,6 +72,40 @@ final class CanvasDisplay implements Display {
       }
     }
   }
+
+  @Override
+  public void pollGamepads(int maxPlayers, Consumer<GamepadInput> read) {
+    Float64Array pads = gamepads(maxPlayers);
+    for (int i = 0, player = 1; i < pads.getLength(); i += 7, player++) {
+      read.accept(new GamepadInput(player, (int) pads.get(i), pads.get(i + 1), pads.get(i + 2),
+          pads.get(i + 3), pads.get(i + 4), pads.get(i + 5), pads.get(i + 6)));
+    }
+  }
+
+  @JSBody(params = "maxPlayers", script = """
+      const values = [];
+      let pads;
+      try {
+        pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      } catch (error) {
+        // A page or iframe may be denied access by the browser's Permissions Policy.
+        if (error.name !== "SecurityError") throw error;
+        pads = [];
+      }
+      for (const pad of pads) {
+        if (!pad || !pad.connected || pad.mapping !== "standard") continue;
+        let buttons = 0;
+        for (let i = 0; i < Math.min(pad.buttons.length, 17); i++) {
+          if (pad.buttons[i].pressed) buttons |= 1 << i;
+        }
+        values.push(buttons, pad.axes[0] ?? 0, pad.axes[1] ?? 0,
+          pad.axes[2] ?? 0, pad.axes[3] ?? 0,
+          pad.buttons[6]?.value ?? 0, pad.buttons[7]?.value ?? 0);
+        if (values.length === maxPlayers * 7) break;
+      }
+      return new Float64Array(values);
+      """)
+  private static native Float64Array gamepads(int maxPlayers);
 
   @Override
   public void swapBuffers() {

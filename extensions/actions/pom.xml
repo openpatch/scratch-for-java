@@ -12,7 +12,7 @@
 
     <!-- Input actions (Actions, ActionListener): named actions bound to keys, mouse buttons and
          controller buttons or sticks, rebindable by players and saved with SaveData. Reads the
-         controllers through scratch-gamepad, so desktop only like it. -->
+         controllers through scratch-gamepad. -->
     <artifactId>scratch-actions</artifactId>
     <packaging>jar</packaging>
     <name>Scratch for Java: Actions</name>

@@ -60,6 +60,21 @@
             <artifactId>scratch-recorder</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.openpatch</groupId>
+            <artifactId>scratch-gamepad</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openpatch</groupId>
+            <artifactId>scratch-actions</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openpatch</groupId>
+            <artifactId>scratch-ui</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         <!-- the browser platform's JavaScript interop, and TeaVM's class library the game is
              compiled against; the exporter hands these jars to TeaVM -->
         <dependency>

@@ -18,7 +18,6 @@ import org.teavm.jso.typedarrays.Int8Array;
 import org.teavm.runtime.fs.VirtualFile;
 import org.teavm.runtime.fs.VirtualFileAccessor;
 import org.teavm.runtime.fs.VirtualFileSystem;
-import org.teavm.runtime.fs.VirtualFileSystemProvider;
 
 /**
  * The game's files as java.io / java.nio.file see them. The files next to the page, listed in
@@ -40,12 +39,9 @@ final class WebFiles implements VirtualFileSystem {
 
   private boolean loaded;
 
-  private WebFiles() {}
-
   /**
-   * Reads files.txt and the stored files on first use, not when the platform is made: the
-   * platform is made where TeaVM cannot wait for a fetch (inside the ServiceLoader), file access
-   * is not.
+   * Reads files.txt and the stored files on first use. Creating the file system must stay
+   * synchronous because TeaVM can create it inside a static initializer.
    */
   private synchronized void load() {
     if (this.loaded) {
@@ -84,13 +80,6 @@ final class WebFiles implements VirtualFileSystem {
         this.addFolders(path);
       }
     }
-  }
-
-  /** Makes java.io and java.nio.file use the page's folder. */
-  static WebFiles install() {
-    WebFiles files = new WebFiles();
-    VirtualFileSystemProvider.setInstance(files);
-    return files;
   }
 
   /** The files under a folder, relative to it, sorted. */

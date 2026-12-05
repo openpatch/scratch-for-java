@@ -3,10 +3,11 @@ package org.openpatch.scratch.gamepad;
 import java.util.Objects;
 import org.openpatch.scratch.extension.Extension;
 import org.openpatch.scratch.extension.ExtensionContext;
+import org.openpatch.scratch.extension.GamepadInput;
 
 /**
  * Registers the gamepad extension; found through ServiceLoader, learners never see it. Polls the
- * controllers once per batch of ticks (GLFW polling only, never a callback) and turns the changes
+ * controllers once per batch of ticks and turns the changes
  * between ticks into the {@link GamepadListener} calls, at the same point of the tick as key
  * events.
  *
@@ -15,7 +16,17 @@ import org.openpatch.scratch.extension.ExtensionContext;
 public final class GamepadExtension implements Extension {
 
   /** Where the controllers' state comes from; swapped out in tests. */
-  private static volatile GamepadSource source = new GlfwGamepadSource();
+  private static volatile GamepadSource source = into -> {
+    into.clear();
+    GamepadInput.poll(GamepadState.PLAYERS, input -> copy(input, into));
+  };
+
+  /** Buttons at their standard indices. The two triggers and guide button are read separately or ignored. */
+  private static final GamepadButton[] STANDARD_BUTTONS = {
+      GamepadButton.A, GamepadButton.B, GamepadButton.X, GamepadButton.Y,
+      GamepadButton.LEFT_BUMPER, GamepadButton.RIGHT_BUMPER, null, null,
+      GamepadButton.BACK, GamepadButton.START, GamepadButton.LEFT_STICK, GamepadButton.RIGHT_STICK,
+      GamepadButton.DPAD_UP, GamepadButton.DPAD_DOWN, GamepadButton.DPAD_LEFT, GamepadButton.DPAD_RIGHT};
 
   /** The game thread's state of the controllers, read by {@link Gamepad}. */
   static final GamepadState now = new GamepadState();
@@ -90,5 +101,24 @@ public final class GamepadExtension implements Extension {
   /** The current source of the controllers' state. */
   public static GamepadSource getSource() {
     return source;
+  }
+
+  static void copy(GamepadInput input, GamepadState into) {
+    int player = input.player();
+    into.setConnected(player, true);
+    for (int i = 0; i < STANDARD_BUTTONS.length; i++) {
+      GamepadButton button = STANDARD_BUTTONS[i];
+      if (button != null) {
+        into.setPressed(player, button, (input.buttons() & (1 << i)) != 0);
+      }
+    }
+    into.setStick(player, GamepadStick.LEFT, deadZone(input.leftX()), -deadZone(input.leftY()));
+    into.setStick(player, GamepadStick.RIGHT, deadZone(input.rightX()), -deadZone(input.rightY()));
+    into.setTrigger(player, GamepadTrigger.LEFT, input.leftTrigger());
+    into.setTrigger(player, GamepadTrigger.RIGHT, input.rightTrigger());
+  }
+
+  private static double deadZone(double value) {
+    return Math.abs(value) < 0.15 ? 0 : value;
   }
 }

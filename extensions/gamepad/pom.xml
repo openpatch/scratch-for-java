@@ -10,10 +10,7 @@
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <!-- Controller support (Gamepad, GamepadListener): polls GLFW's gamepad API in onInputPoll,
-         never a GLFW callback. Uses the core's public API only; lwjgl-glfw is provided because
-         scratch-desktop ships it (checked by all/src/build/BuildChecks.java). Desktop only: in a
-         web page there is no GLFW. -->
+    <!-- Controller support (Gamepad, GamepadListener): polls the active platform in onInputPoll. -->
     <artifactId>scratch-gamepad</artifactId>
     <packaging>jar</packaging>
     <name>Scratch for Java: Gamepad</name>
@@ -28,11 +25,6 @@
             <groupId>org.openpatch</groupId>
             <artifactId>scratch-desktop</artifactId>
             <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.lwjgl</groupId>
-            <artifactId>lwjgl-glfw</artifactId>
-            <scope>provided</scope>
         </dependency>
     </dependencies>
 

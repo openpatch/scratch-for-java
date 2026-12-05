@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Stream;
+import org.openpatch.scratch.web.WebFileSystemTransformer;
 import org.teavm.diagnostics.Problem;
 import org.teavm.tooling.TeaVMProblemRenderer;
 import org.teavm.tooling.TeaVMTargetType;
@@ -104,14 +105,16 @@ public final class WebExport {
   }
 
   /**
-   * The core, scratch-web and the extensions that work in a page (all but gamepad), from this program's own
+   * The core, scratch-web and the extensions that work in a page, from this program's own
    * class path (in the web jar: the jar itself).
    */
   static List<Path> libraryClassPath() {
     Set<Path> entries = new LinkedHashSet<>();
     for (Class<?> type : new Class<?>[] {org.openpatch.scratch.Stage.class, org.openpatch.scratch.web.WebPlatform.class,
         org.openpatch.scratch.tiled.TiledMap.class, org.openpatch.scratch.save.SaveData.class,
-        org.openpatch.scratch.drawing.DrawingExtension.class, org.openpatch.scratch.recorder.GifRecorder.class}) {
+        org.openpatch.scratch.drawing.DrawingExtension.class, org.openpatch.scratch.recorder.GifRecorder.class,
+        org.openpatch.scratch.gamepad.Gamepad.class, org.openpatch.scratch.actions.Actions.class,
+        org.openpatch.scratch.ui.Widget.class}) {
       try {
         entries.add(Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()));
       } catch (java.net.URISyntaxException e) {
@@ -148,6 +151,7 @@ public final class WebExport {
 
   private static void compile(Request request, Path out) throws IOException {
     TeaVMTool tool = new TeaVMTool();
+    tool.getTransformers().add(WebFileSystemTransformer.class.getName());
     List<String> errors = new ArrayList<>();
     tool.setLog(new TeaVMToolLog() {
       @Override public void info(String text) {}

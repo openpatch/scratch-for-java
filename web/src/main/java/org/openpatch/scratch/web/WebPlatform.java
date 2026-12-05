@@ -15,6 +15,7 @@ import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 import org.teavm.jso.typedarrays.Int32Array;
 import org.teavm.jso.typedarrays.Int8Array;
+import org.teavm.runtime.fs.VirtualFileSystemProvider;
 
 /**
  * Scratch for Java in a web page, compiled with TeaVM: WebGL2, the page's canvas, Web Audio and
@@ -26,11 +27,6 @@ public final class WebPlatform implements Platform {
 
   private final Gl gl = new WebGl();
   private final Display display = new CanvasDisplay();
-  private final WebFiles files;
-
-  public WebPlatform() {
-    this.files = WebFiles.install();
-  }
 
   @Override
   public Gl gl() {
@@ -92,7 +88,7 @@ public final class WebPlatform implements Platform {
 
   @Override
   public List<String> listResources(String folder) {
-    return this.files.list(folder);
+    return ((WebFiles) VirtualFileSystemProvider.getInstance()).list(folder);
   }
 
   @Override

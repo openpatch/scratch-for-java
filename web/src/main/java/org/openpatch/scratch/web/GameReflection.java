@@ -1,13 +1,14 @@
 package org.openpatch.scratch.web;
 
+import org.openpatch.scratch.actions.SavedBindings;
 import org.teavm.extension.introspect.IntrospectClass;
 import org.teavm.extension.spi.reflection.SimpleReflectionPolicy;
 
 /**
  * Compile time only: lets the game's own classes be read by reflection in the page, as saving
  * (scratch-save's SaveData and File) and scratch-tiled's {@code spawn} do: their public fields,
- * public methods (bean getters and setters) and constructors. The JDK, TeaVM and the library itself
- * stay closed. Only classes the game's code names are in the page: none is found by its name alone.
+ * public methods (bean getters and setters) and constructors. The library's key binding save
+ * format can also be read by SaveData. The JDK and TeaVM stay closed.
  */
 public final class GameReflection extends SimpleReflectionPolicy {
 
@@ -19,6 +20,9 @@ public final class GameReflection extends SimpleReflectionPolicy {
     this.selectClasses(GameReflection::isGameClass)
         .reflectablePublicFields()
         .reflectablePublicMethods()
+        .reflectableMethods(method -> method.isConstructor());
+    this.selectClasses(type -> type.name().equals(SavedBindings.class.getName()))
+        .reflectablePublicFields()
         .reflectableMethods(method -> method.isConstructor());
   }
 

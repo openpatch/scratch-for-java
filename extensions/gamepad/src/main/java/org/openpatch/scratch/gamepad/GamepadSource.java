@@ -1,8 +1,8 @@
 package org.openpatch.scratch.gamepad;
 
 /**
- * Where the controllers' state comes from. The extension polls GLFW by default; tests and parity
- * scripts swap in made-up state with {@link GamepadExtension#useSource(GamepadSource)}.
+ * Where the controllers' state comes from. The extension polls the current platform by default.
+ * Tests and parity scripts swap in made-up state with {@link GamepadExtension#useSource(GamepadSource)}.
  *
  * @ignore-in-docs
  */

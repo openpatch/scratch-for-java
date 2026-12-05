@@ -12,7 +12,7 @@
 
     <!-- Menus (Button, Slider, Toggle, Choice): widgets that are sprites on the UI layer, with
          focus moved by the actions extension's ui_* actions, so menus work with keyboard, mouse
-         and controller. Built on scratch-actions and scratch-drawing, so desktop only like them. -->
+         and controller. Built on scratch-actions and scratch-drawing. -->
     <artifactId>scratch-ui</artifactId>
     <packaging>jar</packaging>
     <name>Scratch for Java: UI</name>

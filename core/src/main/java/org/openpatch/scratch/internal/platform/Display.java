@@ -1,5 +1,8 @@
 package org.openpatch.scratch.internal.platform;
 
+import java.util.function.Consumer;
+import org.openpatch.scratch.extension.GamepadInput;
+
 /**
  * The window: a desktop window (GLFW) or the page's canvas. Key codes, actions and modifier bits
  * are GLFW's ({@link InputCodes}) on every platform. Everything but {@link #start} and
@@ -48,6 +51,9 @@ public interface Display {
   void setSwapInterval(int interval);
 
   void pollEvents();
+
+  /** Reports connected controllers with a standard layout on the window thread. */
+  default void pollGamepads(int maxPlayers, Consumer<GamepadInput> read) {}
 
   /** Shows what was drawn; may wait for the screen. */
   void swapBuffers();

@@ -14,7 +14,7 @@ import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
 import org.openpatch.scratch.Vector2;
 import org.openpatch.scratch.internal.Game;
-import org.lwjgl.glfw.GLFWGamepadState;
+import org.openpatch.scratch.extension.GamepadInput;
 
 /** The gamepad extension on a headless game, with made-up controller state. */
 class GamepadTest {
@@ -200,40 +200,24 @@ class GamepadTest {
   }
 
   @Test
-  void mapsGlfwStateToStageCoordinates() {
-    GLFWGamepadState raw = GLFWGamepadState.create();
-    raw.buttons().put(new byte[15]).flip();
-    raw.buttons().put(0, (byte) 1); // A
-    raw.buttons().put(7, (byte) 1); // start
-    raw.buttons().put(8, (byte) 1); // the guide button, which this extension leaves out
-    raw.axes().put(new float[6]).flip();
-    raw.axes().put(GLFW_LEFT_X, 0.5f);
-    raw.axes().put(GLFW_LEFT_Y, -0.8f); // up in GLFW, so up on the stage
-    raw.axes().put(GLFW_RIGHT_Y, 0.1f); // inside the dead zone
-    raw.axes().put(GLFW_RIGHT_TRIGGER, 1.0f);
-
+  void mapsStandardInputToStageCoordinates() {
+    // A, Start and the guide button, which this extension leaves out.
+    GamepadInput raw = new GamepadInput(1, (1 << 0) | (1 << 9) | (1 << 16),
+        0.5, -0.8, 0, 0.1, 0.5, 1);
     GamepadState into = new GamepadState();
-    GlfwGamepadSource.copy(raw, into, 1);
+    GamepadExtension.copy(raw, into);
 
     assertTrue(into.pressed(1, GamepadButton.A));
     assertTrue(into.pressed(1, GamepadButton.START));
     assertEquals(0.5, into.stickX(1, GamepadStick.LEFT), 1e-6);
     assertEquals(0.8, into.stickY(1, GamepadStick.LEFT), 1e-6);
     assertEquals(0, into.stickY(1, GamepadStick.RIGHT), 1e-9);
-    assertEquals(0, into.stickX(1, GamepadStick.RIGHT), 1e-9);
-    assertEquals(0.5, into.trigger(1, GamepadTrigger.LEFT), 1e-6); // −1 → 0
+    assertEquals(0.5, into.trigger(1, GamepadTrigger.LEFT), 1e-6);
     assertEquals(1, into.trigger(1, GamepadTrigger.RIGHT), 1e-9);
-    // no button of the extension answers to GLFW's guide button
-    for (GamepadButton b : GamepadButton.values()) {
-      if (b == GamepadButton.A || b == GamepadButton.START) {
-        continue;
+    for (GamepadButton button : GamepadButton.values()) {
+      if (button != GamepadButton.A && button != GamepadButton.START) {
+        assertFalse(into.pressed(1, button), button.toString());
       }
-      assertFalse(into.pressed(1, b), b.toString());
     }
   }
-
-  private static final int GLFW_LEFT_X = 0;
-  private static final int GLFW_LEFT_Y = 1;
-  private static final int GLFW_RIGHT_Y = 3;
-  private static final int GLFW_RIGHT_TRIGGER = 5;
 }

@@ -3,6 +3,7 @@ package org.openpatch.scratch.desktop;
 import static org.lwjgl.glfw.GLFW.*;
 
 import java.util.Locale;
+import java.util.function.Consumer;
 import org.lwjgl.glfw.GLFWErrorCallback;
 import org.lwjgl.glfw.GLFWImage;
 import org.lwjgl.glfw.GLFWVidMode;
@@ -11,6 +12,7 @@ import org.lwjgl.system.Configuration;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.Platform;
 import org.openpatch.scratch.Launcher;
+import org.openpatch.scratch.extension.GamepadInput;
 import org.openpatch.scratch.internal.platform.Display;
 
 /**
@@ -23,6 +25,7 @@ final class GlfwDisplay implements Display {
   private volatile long handle;
   private boolean initialized;
   private int[] windowedBounds;
+  private GlfwGamepads gamepads;
 
   @Override
   public void start(Runnable windowLoop) {
@@ -184,6 +187,14 @@ final class GlfwDisplay implements Display {
   @Override
   public void pollEvents() {
     glfwPollEvents();
+  }
+
+  @Override
+  public void pollGamepads(int maxPlayers, Consumer<GamepadInput> read) {
+    if (this.gamepads == null) {
+      this.gamepads = new GlfwGamepads();
+    }
+    this.gamepads.poll(maxPlayers, read);
   }
 
   @Override

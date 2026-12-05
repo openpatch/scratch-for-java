@@ -7,12 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import javax.tools.ToolProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.openpatch.scratch.Stage;
-import org.openpatch.scratch.web.WebPlatform;
 
 class WebExportTest {
 
@@ -77,6 +76,24 @@ class WebExportTest {
   }
 
   @Test
+  void exportsThePauseMenuDemoWithItsControllerBindings(@TempDir Path dir) throws IOException {
+    Path demo = Path.of("..", "examples", "src", "main", "java", "demos", "pauseMenu");
+    Path classes = Files.createDirectory(dir.resolve("classes"));
+    var args = new ArrayList<>(List.of("-d", classes.toString(), "-cp",
+        String.join(java.io.File.pathSeparator, WebExport.libraryClassPath().stream()
+            .map(Path::toString).toList())));
+    for (String file : List.of("GemHunt.java", "GemMenu.java", "GemStage.java")) {
+      args.add(demo.resolve(file).toString());
+    }
+    assertEquals(0, ToolProvider.getSystemJavaCompiler().run(null, null, null, args.toArray(String[]::new)));
+
+    Path index = WebExport.export(new WebExport.Request(classPath(classes), "demos.pauseMenu.GemHunt",
+        demo, "Gem Hunt", dir.resolve("web")));
+
+    assertTrue(Files.size(index.resolveSibling("game.wasm")) > 100_000);
+  }
+
+  @Test
   void namesWhatABrowserCannotRun(@TempDir Path dir) throws IOException {
     Path classes = compile(dir.resolve("project"), "Shell", """
         public class Shell {
@@ -106,20 +123,15 @@ class WebExportTest {
     Path classes = project.resolve("target/classes");
     Files.createDirectories(classes);
     int status = ToolProvider.getSystemJavaCompiler().run(null, null, null, "-d", classes.toString(), "-cp",
-        location(Stage.class).toString(), file.toString());
+        WebExport.libraryClassPath().get(0).toString(), file.toString());
     assertEquals(0, status, "the test game compiles");
     return classes;
   }
 
   private static List<Path> classPath(Path classes) {
-    return List.of(classes, location(Stage.class), location(WebPlatform.class));
-  }
-
-  private static Path location(Class<?> type) {
-    try {
-      return Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI());
-    } catch (java.net.URISyntaxException e) {
-      throw new IllegalStateException(e);
-    }
+    var classPath = new ArrayList<Path>();
+    classPath.add(classes);
+    classPath.addAll(WebExport.libraryClassPath());
+    return classPath;
   }
 }
