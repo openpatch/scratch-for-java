@@ -12,7 +12,9 @@ void main(void) {
     for(int i = 0; i < lights.length(); i++) {
         if(lights[i].z == 1.0) {
             vec2 light = lights[i].xy;
-            light = (light + resolution * 0.5) / resolution;
+            // stage coordinates: (0, 0) in the centre, y upwards;
+            // uv: (0, 0) top left, y downwards
+            light = vec2(light.x + resolution.x * 0.5, resolution.y * 0.5 - light.y) / resolution;
 
             vec2 diff = light - uv;
             diff = diff * resolution;
