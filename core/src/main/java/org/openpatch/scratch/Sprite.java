@@ -222,13 +222,19 @@ public class Sprite implements Cloneable {
   /**
    * Adds a costume from an image file. The first costume added is the one the sprite wears.
    *
+   * <p>A file named with {@code @2x} (or {@code @3x}, {@code @4x}) before its extension, such as
+   * {@code hero@2x.png}, holds that many pixels per costume pixel: the sprite is as big as with
+   * {@code hero.png} at half the pixels, and the renderer uses the finer pixels, so it stays sharp
+   * on big and high-density screens. Sizes, rotation centres, hitboxes and nine-slice insets stay
+   * in costume pixels.
+   *
    * @param name the costume's name, for {@link #switchCostume(String)}
    * @param imagePath the image file (PNG, JPEG, GIF, BMP or TGA)
    *
    * @example.files SpriteAddCostume.java
    */
   public void addCostume(String name, String imagePath) {
-    this.costumes.add(new Costume(name, Images.load(imagePath)));
+    this.costumes.add(new Costume(name, Images.load(imagePath), Costume.densityOf(imagePath)));
   }
 
   /**
@@ -257,7 +263,9 @@ public class Sprite implements Cloneable {
    * @example.files SpriteAddCostume.java
    */
   public void addCostume(String name, String imagePath, int x, int y, int width, int height) {
-    this.costumes.add(new Costume(name, Images.load(imagePath).region(x, y, width, height)));
+    double d = Costume.densityOf(imagePath);
+    this.costumes.add(new Costume(name, Images.load(imagePath).region((int) Math.round(x * d),
+        (int) Math.round(y * d), (int) Math.round(width * d), (int) Math.round(height * d)), d));
   }
 
   /**
@@ -273,10 +281,12 @@ public class Sprite implements Cloneable {
    */
   public void addCostumes(String name, String imagePath, int width, int height) {
     var sheet = Images.load(imagePath);
+    double d = Costume.densityOf(imagePath);
+    int fw = (int) Math.round(width * d), fh = (int) Math.round(height * d);
     int i = 0;
-    for (int y = 0; y + height <= sheet.getHeight(); y += height) {
-      for (int x = 0; x + width <= sheet.getWidth(); x += width) {
-        this.costumes.add(new Costume(name + i++, sheet.region(x, y, width, height)));
+    for (int y = 0; y + fh <= sheet.getHeight(); y += fh) {
+      for (int x = 0; x + fw <= sheet.getWidth(); x += fw) {
+        this.costumes.add(new Costume(name + i++, sheet.region(x, y, fw, fh), d));
       }
     }
   }
@@ -407,7 +417,8 @@ public class Sprite implements Cloneable {
     int[] indices = new int[numbers.length];
     for (int i = 0; i < numbers.length; i++) {
       indices[i] = this.costumes.size();
-      this.costumes.add(new Costume(name + "#" + i, Images.load(String.format(pattern, numbers[i]))));
+      String path = String.format(pattern, numbers[i]);
+      this.costumes.add(new Costume(name + "#" + i, Images.load(path), Costume.densityOf(path)));
     }
     this.animations.put(name, indices);
   }
@@ -431,12 +442,14 @@ public class Sprite implements Cloneable {
    */
   public void addAnimation(String name, String sheetPath, int width, int height, int... frames) {
     var sheet = Images.load(sheetPath);
-    int columns = Math.max(1, sheet.getWidth() / width);
+    double d = Costume.densityOf(sheetPath);
+    int fw = (int) Math.round(width * d), fh = (int) Math.round(height * d);
+    int columns = Math.max(1, sheet.getWidth() / fw);
     int[] indices = new int[frames.length];
     for (int i = 0; i < frames.length; i++) {
       int column = frames[i] % columns, row = frames[i] / columns;
       indices[i] = this.costumes.size();
-      this.costumes.add(new Costume(name + "#" + i, sheet.region(column * width, row * height, width, height)));
+      this.costumes.add(new Costume(name + "#" + i, sheet.region(column * fw, row * fh, fw, fh), d));
     }
     this.animations.put(name, indices);
   }
@@ -739,7 +752,7 @@ public class Sprite implements Cloneable {
    */
   public double getWidth() {
     Costume c = this.costume();
-    return this.width > 0 ? this.width : c == null ? 0 : c.image().getWidth() * this.size / 100;
+    return this.width > 0 ? this.width : c == null ? 0 : c.width() * this.size / 100;
   }
 
   /**
@@ -749,7 +762,7 @@ public class Sprite implements Cloneable {
    */
   public double getHeight() {
     Costume c = this.costume();
-    return this.height > 0 ? this.height : c == null ? 0 : c.image().getHeight() * this.size / 100;
+    return this.height > 0 ? this.height : c == null ? 0 : c.height() * this.size / 100;
   }
 
   /**
@@ -1355,13 +1368,17 @@ public class Sprite implements Cloneable {
 
   /** The costume's rotation centre in its pixels. */
   double[] origin(Costume c) {
-    return this.rotationCenter != null ? this.rotationCenter
-        : new double[] {c.image().getWidth() / 2.0, c.image().getHeight() / 2.0};
+    if (this.rotationCenter == null) {
+      return new double[] {c.image().getWidth() / 2.0, c.image().getHeight() / 2.0};
+    }
+    // the rotation centre is set in costume pixels: in image pixels for a dense picture
+    double d = c.density();
+    return d == 1 ? this.rotationCenter : new double[] {this.rotationCenter[0] * d, this.rotationCenter[1] * d};
   }
 
   /** Stretch of the costume: its own width and height if set, else the size in percent. */
   double[] scale(Costume c) {
-    double s = this.size / 100;
+    double s = this.size / 100 / c.density();
     double sx = this.width > 0 ? this.width / c.image().getWidth() : s;
     double sy = this.height > 0 ? this.height / c.image().getHeight() : s;
     return new double[] {sx, sy};
@@ -1411,8 +1428,19 @@ public class Sprite implements Cloneable {
     double[] scale = this.scale(c);
     boolean ownSize = this.width > 0 || this.height > 0;
     return new SpriteDraw(c.image(), this.x, this.y, o[0], o[1], this.isMirrored() ? -scale[0] : scale[0],
-        scale[1], this.drawnRotation(), this.effects(), ownSize && this.nineSlice != null ? this.nineSlice.clone() : null,
-        this.size / 100, this.getWidth(), this.getHeight(), this.shaders.toDraw());
+        scale[1], this.drawnRotation(), this.effects(), ownSize && this.nineSlice != null ? this.slices(c) : null,
+        this.size / 100 / c.density(), this.getWidth(), this.getHeight(), this.shaders.toDraw());
+  }
+
+  /** The nine-slice insets in the costume's image pixels (they are set in costume pixels). */
+  private int[] slices(Costume c) {
+    int[] s = this.nineSlice.clone();
+    if (c.density() != 1) {
+      for (int i = 0; i < s.length; i++) {
+        s[i] = (int) Math.round(s[i] * c.density());
+      }
+    }
+    return s;
   }
 
   // ---- hitbox and sensing ---------------------------------------------------------
@@ -1493,7 +1521,9 @@ public class Sprite implements Cloneable {
     }
     double[] m = c != null ? this.costumeToWorld(c) : this.framelessToWorld();
     double[] local = this.hitbox != null ? this.hitbox.getPoints() : c.outline();
-    this.worldHitbox = Shape.of(Geometry.transform(local, m[0], m[1], m[2], m[3], m[4], m[5]));
+    // a hitbox set by hand is in costume pixels; the map takes image pixels of a dense picture
+    double dk = this.hitbox != null && c != null ? c.density() : 1;
+    this.worldHitbox = Shape.of(Geometry.transform(local, m[0] * dk, m[1] * dk, m[2] * dk, m[3] * dk, m[4], m[5]));
     this.worldHitboxCostume = c;
     this.worldHitboxLocal = this.hitbox;
     this.worldHitboxCentre = this.rotationCenter;

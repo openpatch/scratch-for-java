@@ -552,4 +552,64 @@ class SceneTest {
     Pixels p = Pixels.of(this.stage);
     assertEquals(new Color(244, 255, 232), p.getColor(240, 180));
   }
+
+  @Test
+  void sharperPensLookTheSameToColourSensing() {
+    Window.usePenResolution(2);
+    try {
+      Stage fine = new Stage();
+      this.game.setStage(fine);
+      Pen pen = new Pen();
+      fine.add(pen);
+      pen.setColor(new Color(255, 0, 0));
+      pen.setSize(20);
+      pen.setPosition(-100, 0);
+      pen.down();
+      pen.setPosition(100, 0);
+      Pixels p = Pixels.of(fine);
+      assertEquals(new Color(255, 0, 0), p.getColor(240, 180));
+      assertEquals(new Color(255, 255, 255), p.getColor(240, 180 - 20));
+      // the draw list carries the canvas at its own size, for the renderer
+      var layer = this.game.drawList().layers().get(Layer.BACKGROUND.ordinal());
+      assertEquals(960, layer.canvasWidth());
+      assertEquals(720, layer.canvasHeight());
+    } finally {
+      Window.usePenResolution(1);
+    }
+  }
+
+  @Test
+  void aDensePictureIsAsBigAsItsPlainTwin(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+    // a 20 x 10 picture and the same at double density (40 x 20 pixels)
+    int[] plain = new int[20 * 10], dense = new int[40 * 20];
+    java.util.Arrays.fill(plain, 0xff0000ff);
+    java.util.Arrays.fill(dense, 0xff0000ff);
+    String a = dir.resolve("bar.png").toString(), b = dir.resolve("bar@2x.png").toString();
+    new org.openpatch.scratch.internal.image.Image(20, 10, plain).writePng(java.nio.file.Path.of(a));
+    new org.openpatch.scratch.internal.image.Image(40, 20, dense).writePng(java.nio.file.Path.of(b));
+    Sprite one = new Sprite("bar", a), two = new Sprite("bar", b);
+    this.stage.add(one);
+    this.stage.add(two);
+    for (Sprite s : new Sprite[] {one, two}) {
+      s.setSize(200);
+    }
+    assertEquals(one.getWidth(), two.getWidth(), 1e-9);
+    assertEquals(40, two.getWidth(), 1e-9);
+    assertEquals(one.getHitbox().getBounds(), two.getHitbox().getBounds());
+    // a rotation centre and a hitbox are given in costume pixels, whatever the density
+    one.setRotationCenter(0, 0);
+    two.setRotationCenter(0, 0);
+    assertEquals(one.getHitbox().getBounds(), two.getHitbox().getBounds());
+    Shape box = new Rectangle(0, 0, 10, 5);
+    one.setHitbox(box);
+    two.setHitbox(box);
+    assertEquals(one.getHitbox().getBounds(), two.getHitbox().getBounds());
+    // the renderer gets the fine pixels, drawn at half the scale
+    SpriteDraw d = two.toDraw();
+    assertEquals(40, d.costume().getWidth());
+    assertEquals(1.0, d.scaleX(), 1e-9);
+    assertEquals(1.0, org.openpatch.scratch.internal.Costume.densityOf("hero@1x.png"), 1e-9);
+    assertEquals(4.0, org.openpatch.scratch.internal.Costume.densityOf("assets/hero@4x.png"), 1e-9);
+    assertEquals(1.0, org.openpatch.scratch.internal.Costume.densityOf("a@2x/hero.png"), 1e-9);
+  }
 }

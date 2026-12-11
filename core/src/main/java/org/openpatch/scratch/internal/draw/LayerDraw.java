@@ -12,6 +12,8 @@ import java.util.List;
  *     renderer uploads them in this order
  * @param items sprites and shapes, back to front
  * @param world whether the camera applies (every layer but UI)
+ * @param canvasWidth the canvas's width in its own pixels (the stage's, times the pen resolution)
+ * @param canvasHeight its height
  */
 public record LayerDraw(int index, boolean canvas, List<CanvasRegion> canvasChanges, List<Item> items,
-    boolean world) {}
+    boolean world, int canvasWidth, int canvasHeight) {}

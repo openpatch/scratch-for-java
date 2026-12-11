@@ -8,7 +8,8 @@ import org.openpatch.scratch.internal.draw.Effects;
 import org.openpatch.scratch.internal.image.Image;
 
 /**
- * A layer's canvas: stage-sized ARGB pixels on the CPU, top row first, straight alpha. Pen
+ * A layer's canvas: ARGB pixels on the CPU covering the stage, top row first, straight alpha,
+ * {@code scale} canvas pixels per stage pixel (1 unless the window asks for sharper pens). Pen
  * strokes, stamps and erasing change it at once, in program order, so colour sensing sees exactly
  * what the statements before it drew. What changed since the last
  * {@link #takeChanges()} is copied into the draw list for upload.
@@ -18,17 +19,34 @@ import org.openpatch.scratch.internal.image.Image;
  */
 public final class Canvas {
 
+  /** The canvas's size in its own pixels. */
   private final int width, height;
+  /** The stage's size, and canvas pixels per stage pixel. */
+  private final double stageWidth, stageHeight, scale;
   private final int[] argb;
   private final List<CanvasRegion> changes = new ArrayList<>();
   private int changedX0 = Integer.MAX_VALUE, changedY0 = Integer.MAX_VALUE, changedX1 = -1, changedY1 = -1;
 
   public Canvas(int width, int height) {
-    this.width = width;
-    this.height = height;
-    this.argb = new int[width * height];
+    this(width, height, 1);
   }
 
+  /** A canvas covering a stage of {@code width} by {@code height} with {@code scale} pixels per stage pixel. */
+  public Canvas(int width, int height, double scale) {
+    this.stageWidth = width;
+    this.stageHeight = height;
+    this.scale = scale > 0 ? scale : 1;
+    this.width = Math.max(1, (int) Math.round(width * this.scale));
+    this.height = Math.max(1, (int) Math.round(height * this.scale));
+    this.argb = new int[this.width * this.height];
+  }
+
+  /** Canvas pixels per stage pixel. */
+  public double getScale() {
+    return this.scale;
+  }
+
+  /** The width in canvas pixels. */
   public int getWidth() {
     return this.width;
   }
@@ -47,7 +65,19 @@ public final class Canvas {
 
   /** The pixel under the screen point {@code (x, y)}, or transparent outside. */
   public int at(double x, double y) {
-    return this.get((int) Math.floor(x + this.width / 2.0), (int) Math.floor(this.height / 2.0 - y));
+    return this.get((int) Math.floor((x + this.stageWidth / 2) * this.scale),
+        (int) Math.floor((this.stageHeight / 2 - y) * this.scale));
+  }
+
+  /**
+   * The pixel under the centre of stage pixel {@code (px, py)} (y down), as colour sensing sees
+   * the stage: one sample per stage pixel, whatever the canvas's resolution.
+   */
+  public int atStagePixel(int px, int py) {
+    if (this.scale == 1) {
+      return this.get(px, py);
+    }
+    return this.get((int) Math.floor((px + 0.5) * this.scale), (int) Math.floor((py + 0.5) * this.scale));
   }
 
   /** A copy of all pixels, top row first. */
@@ -70,9 +100,10 @@ public final class Canvas {
   }
 
   private void stroke(double x0, double y0, double x1, double y1, double size, int color, boolean erase) {
-    double ax = x0 + this.width / 2.0, ay = this.height / 2.0 - y0;
-    double bx = x1 + this.width / 2.0, by = this.height / 2.0 - y1;
-    double r = Math.max(size, 0.5) / 2;
+    double k = this.scale;
+    double ax = (x0 + this.stageWidth / 2) * k, ay = (this.stageHeight / 2 - y0) * k;
+    double bx = (x1 + this.stageWidth / 2) * k, by = (this.stageHeight / 2 - y1) * k;
+    double r = Math.max(size * k, 0.5) / 2;
     int left = Math.max(0, (int) Math.floor(Math.min(ax, bx) - r - 1));
     int right = Math.min(this.width - 1, (int) Math.ceil(Math.max(ax, bx) + r + 1));
     int top = Math.max(0, (int) Math.floor(Math.min(ay, by) - r - 1));
@@ -122,8 +153,8 @@ public final class Canvas {
     double maxX = Double.NEGATIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY;
     for (int corner = 0; corner < 4; corner++) {
       double u = (corner & 1) * cw, v = (corner >> 1) * ch;
-      double px = a * u + c * v + e + this.width / 2.0;
-      double py = this.height / 2.0 - (b * u + d * v + f);
+      double px = (a * u + c * v + e + this.stageWidth / 2) * this.scale;
+      double py = (this.stageHeight / 2 - (b * u + d * v + f)) * this.scale;
       minX = Math.min(minX, px);
       maxX = Math.max(maxX, px);
       minY = Math.min(minY, py);
@@ -136,9 +167,9 @@ public final class Canvas {
     }
     int[] pixels = costume.getArgb();
     for (int py = top; py <= bottom; py++) {
-      double sy = this.height / 2.0 - (py + 0.5);
+      double sy = this.stageHeight / 2 - (py + 0.5) / this.scale;
       for (int px = left; px <= right; px++) {
-        double sx = px + 0.5 - this.width / 2.0;
+        double sx = (px + 0.5) / this.scale - this.stageWidth / 2;
         // inverse of the affine map: screen → costume
         double rx = sx - e, ry = sy - f;
         double u = (d * rx - c * ry) / det, v = (-b * rx + a * ry) / det;

@@ -505,7 +505,8 @@ public class Stage {
   }
 
   /**
-   * Adds a backdrop, optionally stretched to the stage's size.
+   * Adds a backdrop, optionally stretched to the stage's size. Like a costume, a file named with
+   * {@code @2x} before its extension holds two pixels per stage pixel.
    *
    * @param name the backdrop's name
    * @param imagePath the image file, or a built-in sprite's name
@@ -519,15 +520,16 @@ public class Stage {
         return;
       }
     }
-    this.backdrops.add(new Costume(name, Images.load(imagePath)));
+    this.backdrops.add(new Costume(name, Images.load(imagePath), Costume.densityOf(imagePath)));
     this.stretched.add(stretch);
   }
 
   /** The backdrop's costume → world map: centred on the origin, stretched if asked for. */
   private double[] backdropToWorld(int index) {
     Image image = this.backdrops.get(index).image();
-    double sx = this.stretched.get(index) ? (double) this.width / image.getWidth() : 1;
-    double sy = this.stretched.get(index) ? (double) this.height / image.getHeight() : 1;
+    double d = this.backdrops.get(index).density();
+    double sx = this.stretched.get(index) ? (double) this.width / image.getWidth() : 1 / d;
+    double sy = this.stretched.get(index) ? (double) this.height / image.getHeight() : 1 / d;
     return new double[] {sx, 0, 0, -sy, -image.getWidth() * sx / 2, image.getHeight() * sy / 2};
   }
 
@@ -868,7 +870,7 @@ public class Stage {
   Canvas canvas(Layer layer) {
     Canvas c = this.canvases[layer.ordinal()];
     if (c == null) {
-      c = new Canvas(this.width, this.height);
+      c = new Canvas(this.width, this.height, Window.getPenResolution());
       this.canvases[layer.ordinal()] = c;
     }
     return c;
@@ -1410,7 +1412,7 @@ public class Stage {
       }
       Canvas canvas = this.canvases[layer.ordinal()];
       layers.add(new LayerDraw(layer.ordinal(), canvas != null, canvas == null ? List.of() : canvas.takeChanges(),
-          items, layer != Layer.UI));
+          items, layer != Layer.UI, canvas == null ? 0 : canvas.getWidth(), canvas == null ? 0 : canvas.getHeight()));
     }
     SpriteDraw backdrop = null;
     if (!this.backdrops.isEmpty()) {

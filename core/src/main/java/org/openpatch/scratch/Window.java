@@ -29,6 +29,7 @@ public class Window {
   private static boolean pixelArt;
   private static boolean smoothPixelArt;
   private static double frameSmoothing;
+  private static double penResolution = 1;
   private static String splashLogo;
   private static final List<Extension> registered = new ArrayList<>();
 
@@ -162,6 +163,33 @@ public class Window {
   /** @return the frame smoothing in percent, 0 when off */
   public static double getFrameSmoothing() {
     return frameSmoothing;
+  }
+
+  /**
+   * How sharp pen drawings and stamps are: they are kept with this many pixels per stage pixel.
+   * The world is drawn at the screen's resolution, so on a big or high-density screen a pen line
+   * of a stage at 480 by 360 is shown two or three times its stage pixels; with 2 it keeps up
+   * with a screen twice the stage's size. Each step costs memory and drawing time by its square
+   * (2 is four times the pixels), so use it for games that paint a lot of their picture with
+   * pens. Colour sensing still looks at one point per stage pixel. Pixel art keeps 1: its pens
+   * draw whole stage pixels. Call it before {@code new Window}; 1 (the default) keeps stage
+   * pixels.
+   *
+   * @param pixelsPerStagePixel 1 to 4
+   *
+   * @example.files WindowUsePenResolution.java
+   */
+  public static void usePenResolution(double pixelsPerStagePixel) {
+    penResolution = Math.max(1, Math.min(4, pixelsPerStagePixel));
+  }
+
+  /**
+   * @return pen pixels per stage pixel (see {@link #usePenResolution(double)}); 1 in pixel art
+   *
+   * @example.files WindowUsePenResolution.java
+   */
+  public static double getPenResolution() {
+    return pixelArt ? 1 : penResolution;
   }
 
   /**

@@ -37,10 +37,13 @@ import org.openpatch.scratch.internal.text.TextLayout;
  * Turns a draw list into pixels. It reads nothing but the draw list, creates
  * every GPU object lazily on the window thread, and never touches learner objects.
  *
- * <p>World layers (backdrop, BACKGROUND, MAIN, FOREGROUND) are drawn at stage resolution, 4×
- * multisampled in normal mode; the stage's shaders work on that picture; it is scaled into the
- * letterbox. Speech bubbles and world texts, the UI layer, UI texts and monitors follow at the
- * window's resolution, so they stay sharp.
+ * <p>World layers (backdrop, BACKGROUND, MAIN, FOREGROUND) are drawn into a world picture,
+ * multisampled in normal mode, which is then copied into the letterbox. In normal mode that
+ * picture has the letterbox's size in device pixels, so costumes, shapes and pen canvases are
+ * scaled once, from their own pixels, and stay sharp on big and high-density screens. In pixel-art
+ * mode, and for a stage with shaders (written for stage pixels), it has the stage's size and is
+ * scaled up. Speech bubbles and world texts, the UI layer, UI texts and monitors follow at the
+ * window's resolution.
  */
 public final class Renderer {
 
@@ -235,6 +238,23 @@ public final class Renderer {
    * grid on half-pixel offsets whenever it follows something that moves fractionally. In smooth
    * pixel art nothing is snapped on purpose: continuous positions are the point.
    */
+  /**
+   * Device pixels per stage pixel of the world picture: the letterbox's scale in normal mode, so
+   * the world is drawn at the resolution it is shown at; 1 in pixel-art mode (crisp stage pixels,
+   * scaled up) and for a stage with shaders, whose maths is written for stage pixels. Captures
+   * pass a scale of 1 and stay at the stage's size.
+   */
+  double worldScale(DrawList list, double[] frame) {
+    return worldScale(this.pixelArt, !list.stageShaders().isEmpty(), frame[4]);
+  }
+
+  static double worldScale(boolean pixelArt, boolean stageShaders, double letterboxScale) {
+    if (pixelArt || stageShaders) {
+      return 1;
+    }
+    return Math.max(0.25, letterboxScale);
+  }
+
   private CameraDraw snap(CameraDraw camera) {
     if (!this.pixelArt || this.smoothWorld || camera == null) {
       return camera;
@@ -260,29 +280,31 @@ public final class Renderer {
     boolean deviceWorld = !intoTarget && this.smoothWorld && list.stageShaders().isEmpty() && !over;
     Texture worldPicture = null;
     if (!deviceWorld) {
-      // 1. the world layers at stage resolution
-      this.world = this.sized(this.world, w, h, this.pixelArt ? 1 : 4);
+      // 1. the world layers into the world picture: at the letterbox's resolution, or the stage's
+      double k = this.worldScale(list, frame);
+      int ww = Math.max(1, (int) Math.round(w * k)), wh = Math.max(1, (int) Math.round(h * k));
+      this.world = this.sized(this.world, ww, wh, this.pixelArt ? 1 : k > 2 ? 2 : 4);
       this.world.bind();
       clear(list.stageColor());
-      View worldView = new View(0, 0, 1, this.snap(list.camera()), w, h);
-      View fixed = new View(0, 0, 1, null, w, h);
+      View worldView = new View(0, 0, k, this.snap(list.camera()), w, h);
+      View fixed = new View(0, 0, k, null, w, h);
       if (list.backdrop() != null) {
-        this.drawSprite(list.backdrop(), worldView, w, h, true, list.tick());
+        this.drawSprite(list.backdrop(), worldView, ww, wh, true, list.tick());
         this.endSpriteRun();
       }
       for (LayerDraw layer : list.layers()) {
         if (!layer.world()) {
           continue;
         }
-        this.drawCanvas(list.stageId(), layer.index(), fixed, w, h, true);
-        this.drawItems(layer.items(), worldView, w, h, true, list.tick());
+        this.drawCanvas(list.stageId(), layer.index(), fixed, ww, wh, true);
+        this.drawItems(layer.items(), worldView, ww, wh, true, list.tick());
       }
       this.world.resolve();
       worldPicture = this.applyStageShaders(list, this.world);
       if (this.smoothing > 0 && !intoTarget && !over) {
         // the window's own stage only: transitions draw two stages a frame, and captures stay
         // reproducible and leave the previous picture alone
-        worldPicture = this.smooth(worldPicture, w, h);
+        worldPicture = this.smooth(worldPicture, ww, wh);
       }
     }
 
@@ -608,8 +630,14 @@ public final class Renderer {
         continue;
       }
       Texture t = textures[layer.index()];
-      if (t == null) {
-        t = new Texture(list.width(), list.height(), null, !this.pixelArt && !layer.world(), false);
+      int cw = layer.canvasWidth() > 0 ? layer.canvasWidth() : list.width();
+      int ch = layer.canvasHeight() > 0 ? layer.canvasHeight() : list.height();
+      if (t == null || t.width != cw || t.height != ch) {
+        if (t != null) {
+          t.delete();
+        }
+        // smooth: the world picture has the screen's resolution, not the canvas's
+        t = new Texture(cw, ch, null, !this.pixelArt, false);
         textures[layer.index()] = t;
       }
       for (CanvasRegion region : layer.canvasChanges()) {
@@ -1077,12 +1105,15 @@ public final class Renderer {
    * previous are equal, so it is fully sharp at once. The raw previous frame is kept (not the
    * blended one), so there are no ghost trails: exactly two frames take part.
    *
-   * @param picture the world as it is this frame, at stage size
-   * @param w the stage width
-   * @param h the stage height
+   * @param picture the world as it is this frame, at the world picture's size
+   * @param w the world picture's width
+   * @param h its height
    * @return the blended picture; the overlay and UI are drawn on top of it as usual
    */
   private Texture smooth(Texture picture, int w, int h) {
+    if (this.smoothPrevious != null && (this.smoothPrevious.width != w || this.smoothPrevious.height != h)) {
+      this.smoothHasPrevious = false; // the window changed size: the old frame does not fit
+    }
     this.smoothPicture = this.sized(this.smoothPicture, w, h, 1);
     this.smoothPrevious = this.sized(this.smoothPrevious, w, h, 1);
     this.smoothPicture.bind();

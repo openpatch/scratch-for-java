@@ -214,7 +214,7 @@ public final class Compositor {
     double r = 0, g = 0, b = 0, covered = 0;
     for (int i = parts.size() - 1; i >= 0 && covered < 0.999; i--) {
       Part part = parts.get(i);
-      int c = part instanceof Picture pic ? pic.sample(x, y) : ((CanvasPart) part).canvas().get(px, py);
+      int c = part instanceof Picture pic ? pic.sample(x, y) : ((CanvasPart) part).canvas().atStagePixel(px, py);
       int alpha = c >>> 24;
       if (alpha == 0) {
         continue;
