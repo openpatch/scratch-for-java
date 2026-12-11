@@ -2926,6 +2926,28 @@
       "translations": {}
     },
     {
+      "id": "Pen/isErasing()",
+      "memberId": "Pen/isErasing",
+      "owner": "org.openpatch.scratch.Pen",
+      "className": "Pen",
+      "methodName": "isErasing",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether the pen erases instead of drawing",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Pen/isErasing",
+      "availability": "awaiting-browser-support",
+      "availabilityReason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "translations": {}
+    },
+    {
       "id": "Pen/setColor(Color)",
       "memberId": "Pen/setColor",
       "owner": "org.openpatch.scratch.Pen",
@@ -3034,6 +3056,36 @@
           "description": "Setzt die Stiftfarbe aus Rot-, Grün- und Blauanteil (jeweils 0 bis 255)"
         }
       }
+    },
+    {
+      "id": "Pen/setErasing(boolean)",
+      "memberId": "Pen/setErasing",
+      "owner": "org.openpatch.scratch.Pen",
+      "className": "Pen",
+      "methodName": "setErasing",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "boolean"
+      ],
+      "parameterNames": [
+        "erasing"
+      ],
+      "params": [
+        "boolean erasing"
+      ],
+      "summary": "Enables or disables eraser mode. The eraser removes pen marks and stamps from the pen's\nlayer, revealing the backdrop and anything drawn on lower layers. Putting the pen down\nerases a dot, and moving it while down erases a line. The pen's size sets the width, and\nits transparency sets how much opacity remains per pass. At 0 it clears the stroke's\ninterior, at 50 it leaves about half of the original opacity, and at 100 the eraser has no effect.",
+      "description": "Enables or disables eraser mode. The eraser removes pen marks and stamps from the pen's\nlayer, revealing the backdrop and anything drawn on lower layers. Putting the pen down\nerases a dot, and moving it while down erases a line. The pen's size sets the width, and\nits transparency sets how much opacity remains per pass. At 0 it clears the stroke's\ninterior, at 50 it leaves about half of the original opacity, and at 100 the eraser has no effect.\n\n```java\nthis.getPen().setErasing(true);\nthis.getPen().setSize(20);\nthis.getPen().down();\nthis.move(100); // wipes a 20 pixel wide path\n```",
+      "scratchblock": null,
+      "paramDocs": [
+        "erasing: true to erase, false to draw in the pen's colour"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Pen/setErasing",
+      "availability": "awaiting-browser-support",
+      "availabilityReason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "translations": {}
     },
     {
       "id": "Pen/setLayer(Layer)",

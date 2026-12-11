@@ -25,6 +25,7 @@ public class Pen {
   private double size = 1;
   private double transparency;
   private boolean down;
+  private boolean erasing;
   private double x, y;
 
   /** A pen of your own, at (0, 0); add it to a stage with {@code stage.add(pen)}. */
@@ -43,6 +44,7 @@ public class Pen {
     this.size = pen.size;
     this.transparency = pen.transparency;
     this.down = pen.down;
+    this.erasing = pen.erasing;
     this.x = pen.x;
     this.y = pen.y;
   }
@@ -156,6 +158,37 @@ public class Pen {
    */
   public void changeTransparency(double by) {
     this.setTransparency(this.transparency + by);
+  }
+
+  /**
+   * Enables or disables eraser mode. The eraser removes pen marks and stamps from the pen's
+   * layer, revealing the backdrop and anything drawn on lower layers. Putting the pen down
+   * erases a dot, and moving it while down erases a line. The pen's size sets the width, and
+   * its transparency sets how much opacity remains per pass. At 0 it clears the stroke's
+   * interior, at 50 it leaves about half of the original opacity, and at 100 the eraser has no effect.
+   *
+   * <pre>{@code
+   * this.getPen().setErasing(true);
+   * this.getPen().setSize(20);
+   * this.getPen().down();
+   * this.move(100); // wipes a 20 pixel wide path
+   * }</pre>
+   *
+   * @param erasing true to erase, false to draw in the pen's colour
+   *
+   * @example.files PenSetErasing.java
+   */
+  public void setErasing(boolean erasing) {
+    this.erasing = erasing;
+  }
+
+  /**
+   * @return whether the pen erases instead of drawing
+   *
+   * @example.files PenSetErasing.java
+   */
+  public boolean isErasing() {
+    return this.erasing;
   }
 
   /** @return the layer whose canvas the pen draws on */
@@ -284,7 +317,10 @@ public class Pen {
     if (stage == null) {
       return;
     }
-    int argb = this.color.withAlpha(this.color.getAlpha() * (1 - this.transparency / 100)).toARGB();
-    stage.penLine(this.layer, fromX, fromY, toX, toY, this.size, argb);
+    double opacity = 1 - this.transparency / 100;
+    int argb = this.erasing
+        ? (int) Math.round(255 * opacity) << 24
+        : this.color.withAlpha(this.color.getAlpha() * opacity).toARGB();
+    stage.penLine(this.layer, fromX, fromY, toX, toY, this.size, argb, this.erasing);
   }
 }

@@ -57,6 +57,19 @@ public final class Canvas {
 
   /** An anti-aliased line with round caps; {@code size} is its width in stage pixels. */
   public void line(double x0, double y0, double x1, double y1, double size, int color) {
+    this.stroke(x0, y0, x1, y1, size, color, false);
+  }
+
+  /**
+   * Erases along an anti-aliased line with round caps, as {@link #line} would draw it: what is
+   * under the line loses its opacity, fully where the line is opaque. {@code strength} (0 to 255)
+   * is how much of it goes, like a line's alpha.
+   */
+  public void eraseLine(double x0, double y0, double x1, double y1, double size, int strength) {
+    this.stroke(x0, y0, x1, y1, size, Math.max(0, Math.min(255, strength)) << 24, true);
+  }
+
+  private void stroke(double x0, double y0, double x1, double y1, double size, int color, boolean erase) {
     double ax = x0 + this.width / 2.0, ay = this.height / 2.0 - y0;
     double bx = x1 + this.width / 2.0, by = this.height / 2.0 - y1;
     double r = Math.max(size, 0.5) / 2;
@@ -77,7 +90,8 @@ public final class Canvas {
         double coverage = Math.max(0, Math.min(1, r + 0.5 - distance));
         if (coverage > 0) {
           int i = py * this.width + px;
-          this.argb[i] = over(this.argb[i], color, (int) Math.round(alpha * coverage));
+          int a = (int) Math.round(alpha * coverage);
+          this.argb[i] = erase ? out(this.argb[i], a) : over(this.argb[i], color, a);
         }
       }
     }
@@ -149,6 +163,15 @@ public final class Canvas {
     this.changedX0 = this.changedY0 = Integer.MAX_VALUE;
     this.changedX1 = this.changedY1 = -1;
     this.changed(0, 0, this.width - 1, this.height - 1);
+  }
+
+  /** {@code dst} with {@code a} (0 to 255) of its opacity taken away; fully erased it is transparent black. */
+  static int out(int dst, int a) {
+    if (a <= 0) {
+      return dst;
+    }
+    int da = (dst >>> 24) * (255 - Math.min(a, 255)) / 255;
+    return da == 0 ? 0 : da << 24 | (dst & 0xffffff);
   }
 
   /** {@code color} with alpha {@code a} over {@code dst}, straight alpha. */

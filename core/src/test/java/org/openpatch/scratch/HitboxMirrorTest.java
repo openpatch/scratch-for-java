@@ -153,4 +153,65 @@ class HitboxMirrorTest {
     assertEquals(4, bounds.width(), DELTA);
     assertEquals(2, bounds.height(), DELTA);
   }
+
+  /** A 10 x 4 costume painted only in its top left 2 x 2 corner: the back top of a thing pointing right. */
+  private static Sprite spritePaintedTopLeft(RotationStyle style) throws Exception {
+    int[] pixels = new int[40];
+    for (int y = 0; y < 2; y++) {
+      pixels[y * 10] = 0xff000000;
+      pixels[y * 10 + 1] = 0xff000000;
+    }
+    Sprite sprite = new Sprite();
+    Field costumes = Sprite.class.getDeclaredField("costumes");
+    costumes.setAccessible(true);
+    @SuppressWarnings("unchecked")
+    List<Costume> list = (List<Costume>) costumes.get(sprite);
+    list.add(new Costume("corner", new Image(10, 4, pixels)));
+    sprite.setRotationStyle(style);
+    return sprite;
+  }
+
+  @Test
+  void theUprightStyleKeepsTheTopUpWhenPointingLeft() throws Exception {
+    Sprite upright = spritePaintedTopLeft(RotationStyle.ALL_AROUND_UPRIGHT);
+    upright.setDirection(-90);
+    Bounds b = upright.getHitbox().getBounds();
+    assertEquals(3, b.x(), DELTA, "the back is on the right now");
+    assertEquals(0, b.y(), DELTA, "and still on top");
+
+    Sprite turned = spritePaintedTopLeft(RotationStyle.ALL_AROUND);
+    turned.setDirection(-90);
+    assertEquals(-2, turned.getHitbox().getBounds().y(), DELTA, "all around: upside down");
+  }
+
+  @Test
+  void theUprightStyleTurnsLikeAllAroundWhenPointingRight() throws Exception {
+    for (double direction : new double[] {0, 45, 90, 135, 180}) {
+      Sprite upright = spritePaintedTopLeft(RotationStyle.ALL_AROUND_UPRIGHT);
+      Sprite around = spritePaintedTopLeft(RotationStyle.ALL_AROUND);
+      upright.setDirection(direction);
+      around.setDirection(direction);
+      assertEquals(around.getHitbox().getBounds(), upright.getHitbox().getBounds());
+    }
+  }
+
+  @Test
+  void theUprightStylePointsWhereItIsTurned() throws Exception {
+    // pointing up-left, the costume's right end (its tip) is up and left of the centre
+    int[] pixels = new int[40];
+    for (int y = 0; y < 4; y++) {
+      pixels[y * 10 + 9] = 0xff000000;
+    }
+    Sprite sprite = new Sprite();
+    Field costumes = Sprite.class.getDeclaredField("costumes");
+    costumes.setAccessible(true);
+    @SuppressWarnings("unchecked")
+    List<Costume> list = (List<Costume>) costumes.get(sprite);
+    list.add(new Costume("tip", new Image(10, 4, pixels)));
+    sprite.setRotationStyle(RotationStyle.ALL_AROUND_UPRIGHT);
+    sprite.setDirection(-45);
+    Bounds b = sprite.getHitbox().getBounds();
+    assertEquals(true, b.x() + b.width() / 2 < -2, "left");
+    assertEquals(true, b.y() + b.height() / 2 > 2, "up");
+  }
 }

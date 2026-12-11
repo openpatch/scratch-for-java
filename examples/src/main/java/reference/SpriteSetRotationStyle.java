@@ -26,6 +26,10 @@ public class SpriteSetRotationStyle {
     mySprite.setDirection(200);
     mySprite.say("LEFT-RIGHT: " + mySprite.getDirection());
     myStage.waitSeconds(1);
+    mySprite.setRotationStyle(RotationStyle.ALL_AROUND_UPRIGHT);
+    mySprite.setDirection(240);
+    mySprite.say("All-Around Upright: " + mySprite.getDirection());
+    myStage.waitSeconds(1);
   }
 
   public static void main(String[] args) {

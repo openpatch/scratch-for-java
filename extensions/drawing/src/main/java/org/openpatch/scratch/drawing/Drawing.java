@@ -22,6 +22,10 @@ public final class Drawing {
     double sx = s, sy = s, r = 0;
     if (sprite.getRotationStyle() == RotationStyle.ALL_AROUND) {
       r = Math.toRadians(sprite.getDirection() - 90);
+    } else if (sprite.getRotationStyle() == RotationStyle.ALL_AROUND_UPRIGHT) {
+      boolean left = sprite.getDirection() > 180;
+      sx = left ? -s : s;
+      r = Math.toRadians(sprite.getDirection() - (left ? 270 : 90));
     } else if (sprite.getRotationStyle() == RotationStyle.LEFT_RIGHT && sprite.getDirection() > 180) {
       sx = -s;
     }

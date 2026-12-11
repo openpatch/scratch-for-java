@@ -1344,9 +1344,13 @@ public class Sprite implements Cloneable {
 
   // ---- where the costume is: one transform for drawing, hitboxes, stamps and sensing ----
 
-  /** Whether the left-right rotation style shows the costume mirrored. */
+  /**
+   * Whether the costume is shown mirrored: by the left-right rotation style facing left, and by the
+   * upright style pointing left (a mirror and a half turn: upside down mirrored back).
+   */
   boolean isMirrored() {
-    return this.rotationStyle == RotationStyle.LEFT_RIGHT && this.direction > 180;
+    return (this.rotationStyle == RotationStyle.LEFT_RIGHT || this.rotationStyle == RotationStyle.ALL_AROUND_UPRIGHT)
+        && this.direction > 180;
   }
 
   /** The costume's rotation centre in its pixels. */
@@ -1365,7 +1369,12 @@ public class Sprite implements Cloneable {
 
   /** Clockwise turn of the costume in degrees: the direction minus 90 when it turns all around. */
   double drawnRotation() {
-    return this.rotationStyle == RotationStyle.ALL_AROUND ? this.direction - 90 : 0;
+    return switch (this.rotationStyle) {
+      case ALL_AROUND -> this.direction - 90;
+      // mirrored left to right and turned half a turn more: the costume's top stays up
+      case ALL_AROUND_UPRIGHT -> this.direction > 180 ? this.direction - 270 : this.direction - 90;
+      default -> 0;
+    };
   }
 
   /**

@@ -875,13 +875,19 @@ public class Stage {
   }
 
   /** A pen line between two world points; the canvas is fixed on screen, so the camera applies now. */
-  void penLine(Layer layer, double x0, double y0, double x1, double y1, double size, int argb) {
-    double zoom = layer == Layer.UI ? 1 : this.camera.getZoom() / 100;
-    if (layer == Layer.UI) {
-      this.canvas(layer).line(x0, y0, x1, y1, size, argb);
+  void penLine(Layer layer, double x0, double y0, double x1, double y1, double size, int argb, boolean erasing) {
+    if (layer != Layer.UI) {
+      x0 = this.camera.toScreenX(x0);
+      y0 = this.camera.toScreenY(y0);
+      x1 = this.camera.toScreenX(x1);
+      y1 = this.camera.toScreenY(y1);
+      size *= this.camera.getZoom() / 100;
+    }
+    Canvas canvas = this.canvas(layer);
+    if (erasing) {
+      canvas.eraseLine(x0, y0, x1, y1, size, argb >>> 24);
     } else {
-      this.canvas(layer).line(this.camera.toScreenX(x0), this.camera.toScreenY(y0), this.camera.toScreenX(x1),
-          this.camera.toScreenY(y1), size * zoom, argb);
+      canvas.line(x0, y0, x1, y1, size, argb);
     }
   }
 

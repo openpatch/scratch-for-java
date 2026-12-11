@@ -446,6 +446,64 @@ class SceneTest {
   }
 
   @Test
+  void anErasingPenWipesOnlyWhereItMoves() {
+    Pen pen = new Pen();
+    this.stage.add(pen);
+    pen.setColor(new Color(255, 0, 0));
+    pen.setSize(40);
+    pen.setPosition(-100, 0);
+    pen.down();
+    pen.setPosition(100, 0);
+    pen.up();
+    pen.setErasing(true);
+    assertTrue(pen.isErasing());
+    pen.setSize(20);
+    pen.setPosition(0, -50);
+    pen.down();
+    pen.setPosition(0, 50);
+    pen.up();
+    Pixels p = Pixels.of(this.stage);
+    assertEquals(new Color(255, 255, 255), p.getColor(240, 180), "erased down to the stage colour");
+    assertEquals(new Color(255, 0, 0), p.getColor(240 + 50, 180), "beside the eraser the line stays");
+
+    pen.setTransparency(50);
+    pen.setPosition(-50, -50);
+    pen.down();
+    pen.setPosition(-50, 50);
+    Color half = Pixels.of(this.stage).getColor(240 - 50, 180);
+    assertEquals(255, half.getRed(), 1);
+    assertEquals(128, half.getGreen(), 2, "half the opacity is gone: red over white turns pink");
+  }
+
+  @Test
+  void anErasingDotRevealsTheBackdropTexture() {
+    this.stage.addBackdrop("floor", "costumes/sheet.png", true);
+    Pixels floor = Pixels.of(this.stage);
+    Pen paint = new Pen();
+    this.stage.add(paint);
+    paint.setSize(100);
+    paint.down();
+    paint.up();
+    Color blue = new Color(0, 0, 255);
+    Pixels painted = Pixels.of(this.stage);
+    assertEquals(blue, painted.getColor(230, 180));
+    assertEquals(blue, painted.getColor(250, 180));
+    assertEquals(blue, painted.getColor(275, 180));
+
+    Pen mop = new Pen();
+    this.stage.add(mop);
+    mop.setErasing(true);
+    mop.setSize(40);
+    mop.down();
+    mop.up();
+
+    Pixels cleaned = Pixels.of(this.stage);
+    assertEquals(floor.getColor(230, 180), cleaned.getColor(230, 180));
+    assertEquals(floor.getColor(250, 180), cleaned.getColor(250, 180));
+    assertEquals(blue, cleaned.getColor(275, 180));
+  }
+
+  @Test
   void theGhostEffectHidesOthersButNotTheSensingSprite() {
     Sprite me = new Sprite("red", RED), other = new Sprite("red", RED);
     this.stage.add(me);
@@ -468,6 +526,21 @@ class SceneTest {
     assertEquals(480, p.getWidth());
     assertEquals(new Color(255, 255, 255), p.getColor(0, 0));
     assertEquals(new Color(0, 255, 0), p.getColor(240, 180));
+  }
+
+  @Test
+  void pixelsCanBeSavedAndReadBack(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+    Pen pen = new Pen();
+    this.stage.add(pen);
+    pen.setColor(new Color(0, 0, 255));
+    pen.setSize(30);
+    pen.down();
+    String file = dir.resolve("drawings/dot.png").toString();
+    Pixels.of(this.stage).save(file);
+    Pixels back = Pixels.of(file);
+    assertEquals(480, back.getWidth());
+    assertEquals(new Color(0, 0, 255), back.getColor(240, 180));
+    assertEquals(new Color(255, 255, 255), back.getColor(10, 10));
   }
 
   @Test

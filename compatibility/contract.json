@@ -2552,6 +2552,42 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Pen/isErasing",
+      "owner": "org.openpatch.scratch.Pen",
+      "signatures": [
+        {
+          "name": "isErasing",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the pen erases instead of drawing",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "isErasing",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the pen erases instead of drawing",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
+    },
+    {
       "id": "Pen/setColor",
       "owner": "org.openpatch.scratch.Pen",
       "signatures": [
@@ -2622,6 +2658,54 @@
       "status": "implemented",
       "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
+    },
+    {
+      "id": "Pen/setErasing",
+      "owner": "org.openpatch.scratch.Pen",
+      "signatures": [
+        {
+          "name": "setErasing",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "boolean"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "erasing"
+          ],
+          "parameterDescriptions": [
+            "true to erase, false to draw in the pen's colour"
+          ],
+          "description": "Enables or disables eraser mode. The eraser removes pen marks and stamps from the pen's\nlayer, revealing the backdrop and anything drawn on lower layers. Putting the pen down\nerases a dot, and moving it while down erases a line. The pen's size sets the width, and\nits transparency sets how much opacity remains per pass. At 0 it clears the stroke's\ninterior, at 50 it leaves about half of the original opacity, and at 100 the eraser has no effect.\n\n```java\nthis.getPen().setErasing(true);\nthis.getPen().setSize(20);\nthis.getPen().down();\nthis.move(100); // wipes a 20 pixel wide path\n```",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "setErasing",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "boolean"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "erasing"
+          ],
+          "parameterDescriptions": [
+            "true to erase, false to draw in the pen's colour"
+          ],
+          "description": "Enables or disables eraser mode. The eraser removes pen marks and stamps from the pen's\nlayer, revealing the backdrop and anything drawn on lower layers. Putting the pen down\nerases a dot, and moving it while down erases a line. The pen's size sets the width, and\nits transparency sets how much opacity remains per pass. At 0 it clears the stroke's\ninterior, at 50 it leaves about half of the original opacity, and at 100 the eraser has no effect.\n\n```java\nthis.getPen().setErasing(true);\nthis.getPen().setSize(20);\nthis.getPen().down();\nthis.move(100); // wipes a 20 pixel wide path\n```",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Pen/setLayer",

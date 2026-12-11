@@ -1,5 +1,7 @@
 package org.openpatch.scratch;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import org.openpatch.scratch.internal.image.Image;
 import org.openpatch.scratch.internal.image.Images;
 
@@ -58,6 +60,23 @@ public final class Pixels {
   /** @return the height in pixels */
   public int getHeight() {
     return this.height;
+  }
+
+  /**
+   * Saves the pixels as a PNG file, e.g. to keep a drawing the player made. Missing folders are
+   * created. A path that is not absolute is relative to the working directory.
+   *
+   * <pre>{@code
+   * Pixels.of(this.getStage()).save("drawings/my-drawing.png");
+   * }</pre>
+   *
+   * @param imagePath where to write the file; it should end in .png
+   * @throws IOException when the file cannot be written
+   * @example.files PixelsSave.java
+   * @desktop-only
+   */
+  public void save(String imagePath) throws IOException {
+    new Image(this.width, this.height, this.argb).writePng(Path.of(imagePath));
   }
 
   /**
