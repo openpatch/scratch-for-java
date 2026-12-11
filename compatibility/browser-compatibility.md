@@ -118,9 +118,9 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Pen/goToMousePointer](/reference/Pen/goToMousePointer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/goToRandomPosition](/reference/Pen/goToRandomPosition) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/isDown](/reference/Pen/isDown) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
-| [Pen/isErasing](/reference/Pen/isErasing) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
+| [Pen/isErasing](/reference/Pen/isErasing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/setColor](/reference/Pen/setColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
-| [Pen/setErasing](/reference/Pen/setErasing) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
+| [Pen/setErasing](/reference/Pen/setErasing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/setLayer](/reference/Pen/setLayer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/setPosition](/reference/Pen/setPosition) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/setSize](/reference/Pen/setSize) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -133,6 +133,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Pixels/getHeight](/reference/Pixels/getHeight) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pixels/getWidth](/reference/Pixels/getWidth) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pixels/of](/reference/Pixels/of) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Pixels/save](/reference/Pixels/save) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Polygon/addPoint](/reference/Polygon/addPoint) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Polygon/constructor](/reference/Polygon/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Random/constructor](/reference/Random/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -461,6 +462,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Window/getLibraryTitle](/reference/Window/getLibraryTitle) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/getLibraryVersion](/reference/Window/getLibraryVersion) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/getMusicVolume](/reference/Window/getMusicVolume) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Window/getPenResolution](/reference/Window/getPenResolution) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/getSoundVolume](/reference/Window/getSoundVolume) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/getStage](/reference/Window/getStage) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/getWidth](/reference/Window/getWidth) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -486,6 +488,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Window/use](/reference/Window/use) | desktop-only | Extensions load through the desktop's ServiceLoader and run against its window and render threads. The browser ships its extensions natively; it does not load external or custom extensions. |
 | [Window/useFrameSmoothing](/reference/Window/useFrameSmoothing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/useFullScreen](/reference/Window/useFullScreen) | desktop-only | The embedded browser output uses its enclosing page; this desktop window option only reports a limitation. |
+| [Window/usePenResolution](/reference/Window/usePenResolution) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/usePixelArt](/reference/Window/usePixelArt) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/useSmoothPixelArt](/reference/Window/useSmoothPixelArt) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/useSplashLogo](/reference/Window/useSplashLogo) | desktop-only | The browser has no desktop splash window. This option only reports a limitation. |

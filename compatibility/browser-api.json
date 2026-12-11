@@ -1098,6 +1098,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isErasing",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "setColor",
         "constructor": false,
         "static": false,
@@ -1123,6 +1130,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.Color"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setErasing",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -1239,6 +1255,15 @@
           "org.openpatch.scratch.Stage"
         ],
         "returns": "org.openpatch.scratch.Pixels"
+      },
+      {
+        "name": "save",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
       }
     ],
     "org.openpatch.scratch.Polygon": [
@@ -16182,6 +16207,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isErasing",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "setColor",
         "constructor": false,
         "static": false,
@@ -16207,6 +16239,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.Color"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setErasing",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -16323,6 +16364,15 @@
           "org.openpatch.scratch.Stage"
         ],
         "returns": "org.openpatch.scratch.Pixels"
+      },
+      {
+        "name": "save",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
       }
     ],
     "org.openpatch.scratch.Polygon": [

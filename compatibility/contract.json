@@ -29,7 +29,7 @@
   ],
   "referenceValidation": {
     "flavor": "standard",
-    "examples": 380,
+    "examples": 381,
     "knownUnsupportedExamples": 0
   },
   "members": [
@@ -2569,23 +2569,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "isErasing",
-          "constructor": false,
-          "static": false,
-          "parameters": [],
-          "returns": "boolean",
-          "parameterNames": [],
-          "parameterDescriptions": [],
-          "description": "",
-          "returnDescription": "whether the pen erases instead of drawing",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Pen/setColor",
@@ -2683,29 +2669,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "setErasing",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "boolean"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "erasing"
-          ],
-          "parameterDescriptions": [
-            "true to erase, false to draw in the pen's colour"
-          ],
-          "description": "Enables or disables eraser mode. The eraser removes pen marks and stamps from the pen's\nlayer, revealing the backdrop and anything drawn on lower layers. Putting the pen down\nerases a dot, and moving it while down erases a line. The pen's size sets the width, and\nits transparency sets how much opacity remains per pass. At 0 it clears the stroke's\ninterior, at 50 it leaves about half of the original opacity, and at 100 the eraser has no effect.\n\n```java\nthis.getPen().setErasing(true);\nthis.getPen().setSize(20);\nthis.getPen().down();\nthis.move(100); // wipes a 20 pixel wide path\n```",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Pen/setLayer",
@@ -3038,6 +3004,34 @@
           ],
           "description": "The pixels of an image file.",
           "returnDescription": "its pixels",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Pixels/save",
+      "owner": "org.openpatch.scratch.Pixels",
+      "signatures": [
+        {
+          "name": "save",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "imagePath"
+          ],
+          "parameterDescriptions": [
+            "where to write the file; it should end in .png"
+          ],
+          "description": "Saves the pixels as a PNG file, e.g. to keep a drawing the player made. Missing folders are\ncreated. A path that is not absolute is relative to the working directory. In the browser the\nPNG is downloaded under the path's file name, and until the program ends the path reads back\nthe saved picture, for [of(String)](of) and costumes.\n\n```java\nPixels.of(this.getStage()).save(\"drawings/my-drawing.png\");\n```",
+          "returnDescription": "",
           "scratchblock": "",
           "since": ""
         }
@@ -4456,7 +4450,7 @@
             "the costume's name, for [switchCostume(String)](switchCostume)",
             "the image file (PNG, JPEG, GIF, BMP or TGA)"
           ],
-          "description": "Adds a costume from an image file. The first costume added is the one the sprite wears.",
+          "description": "Adds a costume from an image file. The first costume added is the one the sprite wears.\n\nA file named with `@2x` (or `@3x`, `@4x`) before its extension, such as\n`hero@2x.png`, holds that many pixels per costume pixel: the sprite is as big as with\n`hero.png` at half the pixels, and the renderer uses the finer pixels, so it stays sharp\non big and high-density screens. Sizes, rotation centres, hitboxes and nine-slice insets stay\nin costume pixels.",
           "returnDescription": "",
           "scratchblock": "",
           "since": ""
@@ -8182,7 +8176,7 @@
             "the image file, or a built-in sprite's name",
             "whether to stretch it to the stage's size"
           ],
-          "description": "Adds a backdrop, optionally stretched to the stage's size.",
+          "description": "Adds a backdrop, optionally stretched to the stage's size. Like a costume, a file named with\n`@2x` before its extension holds two pixels per stage pixel.",
           "returnDescription": "",
           "scratchblock": "",
           "since": ""
@@ -12557,6 +12551,28 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Window/getPenResolution",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "getPenResolution",
+          "constructor": false,
+          "static": true,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "pen pixels per stage pixel (see [usePenResolution(double)](usePenResolution)); 1 in pixel art",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Window/getSoundVolume",
       "owner": "org.openpatch.scratch.Window",
       "signatures": [
@@ -13256,6 +13272,34 @@
       ],
       "status": "desktop-only",
       "reason": "The embedded browser output uses its enclosing page; this desktop window option only reports a limitation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Window/usePenResolution",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "usePenResolution",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "pixelsPerStagePixel"
+          ],
+          "parameterDescriptions": [
+            "1 to 4"
+          ],
+          "description": "How sharp pen drawings and stamps are: they are kept with this many pixels per stage pixel.\nThe world is drawn at the screen's resolution, so on a big or high-density screen a pen line\nof a stage at 480 by 360 is shown two or three times its stage pixels; with 2 it keeps up\nwith a screen twice the stage's size. Each step costs memory and drawing time by its square\n(2 is four times the pixels), so use it for games that paint a lot of their picture with\npens. Colour sensing still looks at one point per stage pixel. Pixel art keeps 1: its pens\ndraw whole stage pixels. Call it before `new Window`; 1 (the default) keeps stage\npixels.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
     },
     {

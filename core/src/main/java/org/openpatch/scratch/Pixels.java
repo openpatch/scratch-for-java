@@ -64,7 +64,9 @@ public final class Pixels {
 
   /**
    * Saves the pixels as a PNG file, e.g. to keep a drawing the player made. Missing folders are
-   * created. A path that is not absolute is relative to the working directory.
+   * created. A path that is not absolute is relative to the working directory. In the browser the
+   * PNG is downloaded under the path's file name, and until the program ends the path reads back
+   * the saved picture, for {@link #of(String)} and costumes.
    *
    * <pre>{@code
    * Pixels.of(this.getStage()).save("drawings/my-drawing.png");
@@ -73,7 +75,6 @@ public final class Pixels {
    * @param imagePath where to write the file; it should end in .png
    * @throws IOException when the file cannot be written
    * @example.files PixelsSave.java
-   * @desktop-only
    */
   public void save(String imagePath) throws IOException {
     new Image(this.width, this.height, this.argb).writePng(Path.of(imagePath));
