@@ -3,7 +3,7 @@
 ![](./docs/public/assets/logo.png)
 
 To ease the transition from the block-based programming environment
-[Scratch](scratch.mit.edu) to text-based programming in Java this
+[Scratch](https://scratch.mit.edu) to text-based programming in Java this
 library was created. Therefore, the core elements of Scratch are remodeled.
 
 - **Documentation**: https://scratch4j.openpatch.org

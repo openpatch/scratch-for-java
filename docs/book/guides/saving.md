@@ -8,23 +8,16 @@ index: 110
 When a game ends, its variables are gone. To keep a high score, a level or the
 player's settings for next time, save them.
 
-## What to save: a data class
+## Keep a high score
 
-Put everything you want to keep into a class of its own, with `public` fields:
+Collect three coins with the arrow keys. Stop the game and press **▶** again.
+The score starts at 0. The best score stays at 3 or higher.
 
-```java
-public class Progress {
-  public int level = 1;
-  public int highScore = 0;
-}
-```
-
-The values after `=` are what a new player starts with.
-
-## Saving and loading
-
-`SaveData` saves one such object for your game. Collect coins with the arrow
-keys, then press ▶ again: the high score is still there.
+Open **Progress.java** in the example. It holds just the value the game should
+remember. Java starts `highScore` at 0. Both the class and its field are
+`public` so `SaveData` can read and write the value. Keep the class in its
+own file. With no constructor of your own, Java supplies one that takes no
+arguments.
 
 :::onlineide{height="440px" libraries="scratch"}
 
@@ -35,25 +28,26 @@ void main() {
   window.setStage(new Game());
 }
 
-class Progress {
-  public int highScore = 0;
-}
-
 class Game extends Stage {
   private SaveData<Progress> saves = new SaveData<>("org.example.coins", "main", Progress.class);
   private Progress progress;
   private int score = 0;
+  private boolean canSave = true;
 
   public Game() {
     this.setColor(30, 50, 30);
     try {
       this.progress = this.saves.loadOrDefault(() -> new Progress());
     } catch (IOException e) {
-      this.progress = new Progress(); // could not read it: start fresh
+      System.out.println("Could not load: " + e.getMessage());
+      this.progress = new Progress();
+      this.canSave = false;
     }
     this.showVariable("score", () -> score);
     this.showVariable("best", () -> progress.highScore);
-    this.add(new Coin());
+    Coin coin = new Coin();
+    this.add(coin);
+    coin.goToRandomPosition();
     this.add(new Collector());
   }
 
@@ -61,6 +55,7 @@ class Game extends Stage {
     score = score + 1;
     if (score > progress.highScore) {
       progress.highScore = score;
+      if (!canSave) return;
       try {
         this.saves.save(progress);
       } catch (IOException e) {
@@ -74,7 +69,6 @@ class Coin extends Sprite {
   public Coin() {
     this.addCostume("coinGold");
     this.setSize(50);
-    this.goToRandomPosition();
   }
 }
 
@@ -98,11 +92,17 @@ class Collector extends Sprite {
 }
 ```
 
+```java Progress.java
+public class Progress {
+  public int highScore = 0;
+}
+```
+
 :::
 
 - `new SaveData<>("org.example.coins", "main", Progress.class)`:
-  - `"org.example.coins"` is an ID for your game. Choose it once and never
-    change it, or the old saves are lost. Use your own name or school in it.
+  - `"org.example.coins"` is an ID for your game. Keep the same ID so the game
+    can find your scores. A different ID opens a separate set of saves.
   - `"main"` is the slot. Use `"slot1"`, `"slot2"`, … for several save games.
   - `Progress.class` is the class of what is saved.
 - `loadOrDefault(() -> new Progress())` loads the save, or makes a new
@@ -110,25 +110,51 @@ class Collector extends Sprite {
 - `save(progress)` writes it. Save at moments that matter, like a new high
   score or the end of a level, not in every frame.
 
-### When saving fails
+### If loading fails
 
-A disk can be full, or a file broken. That is why Java wants `try` and `catch`
-around `loadOrDefault` and `save`: the code in `catch` runs only when it went
-wrong. On your own computer, add `import java.io.IOException;` at the top of the
-file.
+A missing save starts a new game. If the file is damaged, the `catch` block
+reports the error. You can still play. Setting `canSave` to `false` keeps the
+next point from overwriting the old save.
+
+### In VS Code
+
+With Java 25, copy both files into the same folder. Add these three lines at
+the top of `HighScore.java`. The [online editor](/install) already knows
+these classes.
+
+```java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.save.SaveData;
+import java.io.IOException;
+```
 
 ## Where the saves are
 
-- **In the browser:** in the browser's storage, on this computer only.
-  Clearing the browser data deletes them.
-- **On a computer:** in the user's data folder, not in the project. The save
-  stays when the game is updated or moved.
+Add this line inside the `public Game()` constructor and read the output.
+
+```java
+System.out.println(this.saves.getLocation());
+```
+
+- **Studio and VS Code** show the path to `main.json` in your user data
+  folder. Collect a coin, close the game and open the file in a text editor.
+  Can you find your best score? To reset it, rename your file to
+  `main-backup.json`. The slot will be empty next time you play.
+- **The online editor** shows an identifier in browser storage. To start with
+  a fresh high score, change the slot from `"main"` to `"group2"`. Switch
+  back to see the old record.
+
+**In class**, give each group using the same computer and user profile a
+different slot. When you hand in the project folder, the saves stay behind.
 
 Settings like volume or full screen are saved the same way, in a class of their
 own and a slot like `"settings"`. Chosen keys have their own method, see
 [Players choose their keys](/guides/input#players-choose-their-keys).
 
 ## Reading your own data files
+
+Use Studio or VS Code with `import org.openpatch.scratch.save.File;`.
+This example requires desktop file access.
 
 `File.load` reads a JSON file of your project into an object, for example a
 list of levels or questions:

@@ -1,10 +1,14 @@
 package docs;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,6 +29,7 @@ import javax.tools.StandardJavaFileManager;
 import javax.tools.ToolProvider;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Compiles every Java example in the hand-written documentation.
@@ -261,6 +266,58 @@ class DocumentationSnippetsTest {
       Pattern.compile("```java +(\\S+)\\n(.*?)```", Pattern.DOTALL);
   private static final Pattern ONLINE_DIRECTIVE =
       Pattern.compile(":::onlineide\\b.*?\\n(.*?)\\n:::", Pattern.DOTALL);
+
+  /** Compilation alone misses data classes that the desktop save reader cannot construct. */
+  @Test
+  void desktopSavingLessonRoundTripsHighScore(@TempDir Path temp) throws Exception {
+    assumeTrue(Runtime.version().feature() >= 25);
+    Path guides = Path.of("..", "docs", "book", "guides");
+    assumeTrue(Files.isDirectory(guides));
+    for (String page : List.of("saving.md", "saving.de.md")) {
+      Path dir = Files.createDirectory(temp.resolve(page));
+      String text = Files.readString(guides.resolve(page));
+      Matcher imports = JAVA_BLOCK.matcher(text);
+      String desktopImports = imports.results().map(block -> block.group(1))
+          .filter(block -> block.startsWith("import ")).findFirst().orElseThrow();
+      Matcher blocks = ONLINE_BLOCK.matcher(text);
+      var files = new ArrayList<File>();
+      while (blocks.find()) {
+        String name = blocks.group(1);
+        if (!name.equals("HighScore.java") && !name.equals("Progress.java")) continue;
+        String source = blocks.group(2);
+        if (name.equals("HighScore.java")) {
+          // Add a second entry point alongside main so the game runs without a window.
+          source = desktopImports + source + """
+              int replay() {
+                var engine = org.openpatch.scratch.internal.Game.headless(480, 360);
+                Game round = new Game();
+                engine.setStage(round);
+                round.addPoint();
+                round.addPoint();
+                round.addPoint();
+                return new Game().progress.highScore;
+              }
+              """;
+        }
+        files.add(Files.writeString(dir.resolve(name), source).toFile());
+      }
+      assertEquals(2, files.size(), page);
+      assertNull(compile(dir, files), page);
+      String key = "scratch4j.saveDataRoot";
+      String previous = System.setProperty(key, dir.toString());
+      try (var loader = new URLClassLoader(new URL[] { dir.toUri().toURL() }, getClass().getClassLoader())) {
+        Class<?> lesson = loader.loadClass("HighScore");
+        var constructor = lesson.getDeclaredConstructor();
+        var replay = lesson.getDeclaredMethod("replay");
+        constructor.setAccessible(true);
+        replay.setAccessible(true);
+        assertEquals(3, replay.invoke(constructor.newInstance()), page);
+      } finally {
+        if (previous == null) System.clearProperty(key);
+        else System.setProperty(key, previous);
+      }
+    }
+  }
 
   /**
    * Compiles the interactive examples — the ones in {@code :::onlineide} blocks,

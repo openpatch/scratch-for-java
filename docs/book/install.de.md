@@ -1,18 +1,31 @@
 ---
 name: Installieren
-translationOf: aa2a66caac
+translationOf: b10256fe57
 ---
 
 # Installieren
 
-Du kannst Scratch for Java an drei Orten schreiben. Der Code ist überall
-gleich. Du kannst also an einem Ort anfangen und später wechseln.
+Du kannst im Browser anfangen und später auf deinem Computer weiterarbeiten.
+Die Tabelle hilft dir bei der Wahl für die erste Stunde.
 
 | | Du brauchst | Gut für |
 | --- | --- | --- |
 | **Browser** | nichts | Ausprobieren, die ersten Stunden, Hausaufgaben |
 | **[Studio](#scratch-for-java-studio)** | Java und die Bibliothek sind dabei | deinen eigenen Computer oder den der Schule, auch offline |
 | **VS Code** oder ein anderer Editor | Java 17 oder neuer und die Bibliothek | Kurse, die schon einen benutzen |
+
+## Was funktioniert wo?
+
+| Aufgabe | Online-Editor | Studio | VS Code mit Java | Exportierte Webseite |
+| --- | --- | --- | --- | --- |
+| Code ändern | Direkt auf der Seite | Im Projekt | Im Projekt | Projekt ändern und neu exportieren |
+| [Rekord speichern](/guides/saving) | Im Browserprofil | Im Datenordner | Im Datenordner | Im Browser für diese Seite |
+| [Bühne als PNG speichern](/guides/recording) | Download | Datei | Datei | Nicht verfügbar |
+| [GIF aufnehmen](/guides/recording) | Nein | Ja | Ja | Nein |
+
+**Für den Unterricht** lohnt sich ein Probelauf am Schulrechner. Wer am
+nächsten Tag den Rechner wechselt, nimmt das Projekt als ZIP mit. Ein
+gespeicherter Rekord bleibt beim bisherigen Benutzerprofil.
 
 ## Scratch for Java Studio
 
@@ -67,11 +80,19 @@ Die exportierte Datei kannst du mitnehmen oder abgeben.
 
 ## VS Code
 
-1. Installiere das **Extension Pack for Java** (suche in der Ansicht
-   „Erweiterungen“ nach `vscjava.vscode-java-pack`).
-2. Lade das [VS-Code-Startprojekt](#downloads) herunter und entpacke es.
-3. Lade die [Bibliothek](#downloads) herunter und lege sie in den Ordner
-   `+libs` des Projekts.
+1. Prüfe im Terminal mit `javac -version`, ob ein Java Development Kit (JDK)
+   installiert ist. Für das Startprojekt reicht Version 17, für die kurzen
+   Browserbeispiele empfehlen wir JDK 25.
+2. Installiere in VS Code unter **Erweiterungen** das **Extension Pack for Java**
+   (`vscjava.vscode-java-pack`).
+3. Entpacke das [Startprojekt](#downloads). Lege die [Bibliothek](#downloads)
+   als `scratch-{{VERSION}}-all.jar` unverändert in den Ordner `+libs`.
+4. Wähle **Datei → Ordner öffnen** und öffne den Ordner, in dem `MyStage.java`,
+   `Cat.java`, `assets` und `+libs` nebeneinander liegen.
+5. Öffne `MyStage.java` und klicke über `main` auf **Run**. Eine Katze läuft
+   über die Bühne. Schließe das Spielfenster.
+6. Ersetze in `Cat.java` den Aufruf `move(1)` durch `move(4)`. Speichere und
+   starte wieder über `MyStage.java`. Was hat sich geändert?
 
 Im Startprojekt steht diese Zeile schon in `.vscode/settings.json`. Sie sagt VS
 Code, wo die Bibliothek liegt:
@@ -124,6 +145,24 @@ public class MyStage extends Stage {
 }
 ```
 
+## Imports
+
+Der Online-Editor kennt die Klassen schon. Wenn du Code in VS Code kopierst,
+schreib in jede Java-Datei, die `Stage`, `Window` oder `Sprite` benutzt,
+oben `import org.openpatch.scratch.*;`. Das Sternchen gilt nur für dieses
+Paket. Ergänze für jede verwendete Erweiterung die passende Zeile vor der
+ersten Klasse oder vor `void main()`.
+
+| Aufgabe | Import |
+| --- | --- |
+| Steuerung | `import org.openpatch.scratch.actions.*;` |
+| Menüs | `import org.openpatch.scratch.ui.*;` |
+| Controller | `import org.openpatch.scratch.gamepad.*;` |
+| Spielstände | `import org.openpatch.scratch.save.*;` |
+| Karten | `import org.openpatch.scratch.tiled.*;` |
+| Zeichnen | `import org.openpatch.scratch.drawing.*;` |
+| GIF | `import org.openpatch.scratch.recorder.*;` |
+
 ## Downloads
 
 Die Desktop-Bibliothek in Version {{VERSION}}.
@@ -175,4 +214,4 @@ Download oben und Studio enthalten alle.
 | `scratch-save` | [Spielstände speichern](/guides/saving) |
 | `scratch-tiled` | [Karten aus dem Tiled-Editor](/guides/tiled) |
 | `scratch-drawing` | [Figuren, die sich selbst zeichnen](/guides/drawing#figuren-die-sich-selbst-zeichnen) |
-| `scratch-recorder` | die Bühne als GIF aufnehmen |
+| `scratch-recorder` | [die Bühne als GIF aufnehmen](/guides/recording) |

@@ -19,12 +19,10 @@ public class SaveDataExample {
   public static void main(String[] args) {
     new SaveDataExample();
   }
-}
 
-class Progress {
-  public int version = 1;
-  public int level = 1;
-  public int coins = 0;
-
-  public Progress() { }
+  public static class Progress {
+    public int version = 1;
+    public int level = 1;
+    public int coins = 0;
+  }
 }

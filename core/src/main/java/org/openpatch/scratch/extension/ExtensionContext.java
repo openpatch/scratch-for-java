@@ -105,7 +105,7 @@ public interface ExtensionContext {
     }
   }
 
-  /** The window thread's side of the input snapshot, filled by {@link #onInputPoll}. */
+  /** The window thread's side of the input snapshot, filled by {@link ExtensionContext#onInputPoll}. */
   interface InputSnapshot {
     <T> T get(InputKey<T> key);
   }

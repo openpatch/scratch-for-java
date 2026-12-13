@@ -38,7 +38,7 @@ public class MapObject {
   public String type;
 
   /**
-   * Tiled 1.9 renamed an object's type to class; both end up in {@link #type}
+   * Tiled 1.9 renamed an object's type to class; both end up in {@code type}
    * (an explicit type wins).
    */
   public void setClassName(String className) {

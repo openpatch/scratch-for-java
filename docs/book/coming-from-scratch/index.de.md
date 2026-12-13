@@ -1,6 +1,6 @@
 ---
 name: Von Scratch kommend
-translationOf: 8a6bb705fd
+translationOf: 546c929081
 ---
 
 # Von Scratch kommend

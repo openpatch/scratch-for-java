@@ -181,9 +181,9 @@ public final class Actions {
   }
 
   /**
-   * Saves the player's choices of keys and buttons, in the same place as {@link SaveData} saves.
+   * Saves the player's choices of keys and buttons, in the same place as {@link org.openpatch.scratch.save.SaveData} saves.
    *
-   * @param gameId the game's ID, as for {@link SaveData}, e.g. "org.example.mygame"
+   * @param gameId the game's ID, as for {@link org.openpatch.scratch.save.SaveData}, e.g. "org.example.mygame"
    * @return whether it was saved; if not, the reason is printed
    */
   public static boolean saveBindings(String gameId) {
@@ -202,7 +202,7 @@ public final class Actions {
    * Loads the player's choices of keys and buttons saved with {@link #saveBindings(String)}. Call
    * it once when the game starts, before or after binding the actions.
    *
-   * @param gameId the game's ID, as for {@link SaveData}
+   * @param gameId the game's ID, as for {@link org.openpatch.scratch.save.SaveData}
    * @return whether choices were there to load; if they could not be read, the reason is printed
    */
   public static boolean loadBindings(String gameId) {

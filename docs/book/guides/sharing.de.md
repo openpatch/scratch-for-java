@@ -1,12 +1,15 @@
 ---
 name: Dein Spiel weitergeben
-translationOf: a16121e308
+translationOf: 26d73a1d53
 ---
 
 # Dein Spiel weitergeben
 
 Dein Spiel ist fertig, und andere sollen es spielen. Dafür brauchen sie weder
 Studio noch Java.
+
+Für eine kurze Präsentation im Unterricht reicht oft ein
+[Bild oder ein GIF der Bühne](/guides/recording).
 
 ## Eine App für deinen Computer
 
@@ -75,8 +78,11 @@ Veröffentlichen ist nicht nur eine Frage des Codes:
 - Steam braucht einen Vertrag mit einem Erwachsenen: einem Elternteil, der
   Lehrkraft oder der Schule.
 - Jedes Spiel kostet eine Gebühr, und Valve prüft die Shopseite und das Spiel.
-- Jedes Bild, jeder Klang und jede Schriftart muss kommerzielle Nutzung
-  erlauben. Die eingebauten sind CC0, das erlaubt es.
+- Prüfe bei eigenen Bildern, Klängen und Schriften, ob du sie im Spiel
+  verkaufen darfst. Die eingebauten Bilder und Klänge stehen unter CC0.
+  Für die Schriften gelten eigene Lizenzen. Ubuntu Mono nutzt die Ubuntu
+  Font Licence 1.0, Jersey 10 die SIL Open Font Licence 1.1. Die Texte
+  findest du in den [Lizenzhinweisen der Bibliothek](https://github.com/openpatch/scratch-for-java/blob/main/all/src/main/resources/THIRD-PARTY-NOTICES.txt).
 
 Lies vor dem Start die aktuelle
 [Steamworks-Dokumentation](https://partner.steamgames.com/doc/gettingstarted)

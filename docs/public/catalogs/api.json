@@ -5458,8 +5458,8 @@
       "params": [
         "String question"
       ],
-      "summary": "Asks a question: the sprite says it in a bubble, and a box to type the answer in appears at\nthe bottom of the stage. Enter finishes it; see [Stage.ask(String)](../Stage/ask).",
-      "description": "Asks a question: the sprite says it in a bubble, and a box to type the answer in appears at\nthe bottom of the stage. Enter finishes it; see [Stage.ask(String)](../Stage/ask).",
+      "summary": "Asks a question: the sprite says it in a bubble, and a box to type the answer in appears at\nthe bottom of the stage. Enter finishes it; see [Stage.ask(String)](/reference/Stage/ask).",
+      "description": "Asks a question: the sprite says it in a bubble, and a box to type the answer in appears at\nthe bottom of the stage. Enter finishes it; see [Stage.ask(String)](/reference/Stage/ask).",
       "scratchblock": "ask [question] and wait",
       "paramDocs": [
         "question: the question"
@@ -7468,7 +7468,7 @@
       "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
       "scratchblock": null,
       "paramDocs": [
-        "button: the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
+        "button: the button: `MouseCode.LEFT`, `MouseCode.RIGHT` or `MouseCode.CENTER`"
       ],
       "returns": "whether that button is held down",
       "since": "",
@@ -8452,8 +8452,8 @@
       "params": [
         "Layer layer"
       ],
-      "summary": "Moves the sprite to another layer, in front of the sprites already there. A sprite in\n[Layer.UI](../Layer/UI) ignores the camera; its pen moves to the UI layer too.",
-      "description": "Moves the sprite to another layer, in front of the sprites already there. A sprite in\n[Layer.UI](../Layer/UI) ignores the camera; its pen moves to the UI layer too.",
+      "summary": "Moves the sprite to another layer, in front of the sprites already there. A sprite in\n`Layer.UI` ignores the camera; its pen moves to the UI layer too.",
+      "description": "Moves the sprite to another layer, in front of the sprites already there. A sprite in\n`Layer.UI` ignores the camera; its pen moves to the UI layer too.",
       "scratchblock": null,
       "paramDocs": [
         "layer: the layer"
@@ -11062,7 +11062,7 @@
       "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
       "scratchblock": null,
       "paramDocs": [
-        "button: the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
+        "button: the button: `MouseCode.LEFT`, `MouseCode.RIGHT` or `MouseCode.CENTER`"
       ],
       "returns": "whether that button is held down",
       "since": "",
@@ -11524,8 +11524,8 @@
       "params": [
         "String path"
       ],
-      "summary": "Saves the next frame drawn of this stage as a PNG file: everything the window shows of it,\ntexts, shaders and the UI layer included (unlike [Pixels.of(Stage)](../Pixels/of)), at the stage's\nsize whatever the size of the window. It works while the window is covered or minimised, and\nit never shows other windows. If this stage is not on screen, the picture is taken once it is.\nMissing folders are created. In a browser the PNG is downloaded under the path's file name.",
-      "description": "Saves the next frame drawn of this stage as a PNG file: everything the window shows of it,\ntexts, shaders and the UI layer included (unlike [Pixels.of(Stage)](../Pixels/of)), at the stage's\nsize whatever the size of the window. It works while the window is covered or minimised, and\nit never shows other windows. If this stage is not on screen, the picture is taken once it is.\nMissing folders are created. In a browser the PNG is downloaded under the path's file name.",
+      "summary": "Saves the next frame drawn of this stage as a PNG file: everything the window shows of it,\ntexts, shaders and the UI layer included (unlike [Pixels.of(Stage)](/reference/Pixels/of)), at the stage's\nsize whatever the size of the window. It works while the window is covered or minimised, and\nit never shows other windows. If this stage is not on screen, the picture is taken once it is.\nMissing folders are created. The online editor downloads the PNG under the path's file name. Exported web pages do not support PNG capture.",
+      "description": "Saves the next frame drawn of this stage as a PNG file: everything the window shows of it,\ntexts, shaders and the UI layer included (unlike [Pixels.of(Stage)](/reference/Pixels/of)), at the stage's\nsize whatever the size of the window. It works while the window is covered or minimised, and\nit never shows other windows. If this stage is not on screen, the picture is taken once it is.\nMissing folders are created. The online editor downloads the PNG under the path's file name. Exported web pages do not support PNG capture.",
       "scratchblock": null,
       "paramDocs": [
         "path: where to write the file; it should end in .png"
@@ -12107,8 +12107,8 @@
         "int width",
         "int height"
       ],
-      "summary": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](../Pixels/index) see the drawing where the camera shows it. The pen of the\n[Layer.UI](../Layer/UI) layer stays on the screen.",
-      "description": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](../Pixels/index) see the drawing where the camera shows it. The pen of the\n[Layer.UI](../Layer/UI) layer stays on the screen.\n\nBy default pens draw on the screen, as in Scratch: the camera applies to each line when it\nis drawn, and the drawing stays put on the screen afterwards. Call this before anything is\ndrawn: what the world layers' pens drew so far is erased.\n\n```java\nthis.usePensInWorld(1600, 1200);\n```",
+      "summary": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](/reference/Pixels) see the drawing where the camera shows it. The pen of the\n`Layer.UI` layer stays on the screen.",
+      "description": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](/reference/Pixels) see the drawing where the camera shows it. The pen of the\n`Layer.UI` layer stays on the screen.\n\nBy default pens draw on the screen, as in Scratch: the camera applies to each line when it\nis drawn, and the drawing stays put on the screen afterwards. Call this before anything is\ndrawn: what the world layers' pens drew so far is erased.\n\n```java\nthis.usePensInWorld(1600, 1200);\n```",
       "scratchblock": null,
       "paramDocs": [
         "width: the width of the area in world pixels",
@@ -13356,8 +13356,8 @@
       "params": [
         "Layer layer"
       ],
-      "summary": "Moves the text to another layer: [Layer.UI](../Layer/UI) keeps it in place when the camera moves;\nany other layer puts it into the world, in front of the foreground.",
-      "description": "Moves the text to another layer: [Layer.UI](../Layer/UI) keeps it in place when the camera moves;\nany other layer puts it into the world, in front of the foreground.",
+      "summary": "Moves the text to another layer: `Layer.UI` keeps it in place when the camera moves;\nany other layer puts it into the world, in front of the foreground.",
+      "description": "Moves the text to another layer: `Layer.UI` keeps it in place when the camera moves;\nany other layer puts it into the world, in front of the foreground.",
       "scratchblock": null,
       "paramDocs": [
         "layer: the layer"
@@ -16460,7 +16460,7 @@
       "description": "An action started.",
       "scratchblock": null,
       "paramDocs": [
-        "action: the action's name, as bound with [Actions.bind(String, org.openpatch.scratch.KeyCode...)](../Actions/bind)"
+        "action: the action's name, as bound with [Actions.bind(String, org.openpatch.scratch.KeyCode...)](/reference/actions/Actions/bind)"
       ],
       "returns": null,
       "since": "",
@@ -16846,7 +16846,7 @@
       "description": "Loads the player's choices of keys and buttons saved with [saveBindings(String)](saveBindings). Call\nit once when the game starts, before or after binding the actions.",
       "scratchblock": null,
       "paramDocs": [
-        "gameId: the game's ID, as for [SaveData](../SaveData/index)"
+        "gameId: the game's ID, as for [SaveData](/reference/save/SaveData)"
       ],
       "returns": "whether choices were there to load; if they could not be read, the reason is printed",
       "since": "",
@@ -16924,11 +16924,11 @@
       "params": [
         "String gameId"
       ],
-      "summary": "Saves the player's choices of keys and buttons, in the same place as [SaveData](../SaveData/index) saves.",
-      "description": "Saves the player's choices of keys and buttons, in the same place as [SaveData](../SaveData/index) saves.",
+      "summary": "Saves the player's choices of keys and buttons, in the same place as [SaveData](/reference/save/SaveData) saves.",
+      "description": "Saves the player's choices of keys and buttons, in the same place as [SaveData](/reference/save/SaveData) saves.",
       "scratchblock": null,
       "paramDocs": [
-        "gameId: the game's ID, as for [SaveData](../SaveData/index), e.g. \"org.example.mygame\""
+        "gameId: the game's ID, as for [SaveData](/reference/save/SaveData), e.g. \"org.example.mygame\""
       ],
       "returns": "whether it was saved; if not, the reason is printed",
       "since": "",
@@ -20135,7 +20135,7 @@
       "parameterNames": [],
       "params": [],
       "summary": "Saves objects as JSON files and loads them again: their public fields and bean properties\n(getters and setters), with lists, maps, arrays, enums and nested objects.",
-      "description": "Saves objects as JSON files and loads them again: their public fields and bean properties\n(getters and setters), with lists, maps, arrays, enums and nested objects.\n\nUsage examples:\n\n```java\n// Save an object as JSON\nFile.save(\"/path/to/file.json\", myObject);\n\n// Load an object from JSON\nMyClass obj = File.load(\"/path/to/file.json\", MyClass.class);\n```\n\nNote: The file paths can be absolute or relative. A relative path is relative to the working\ndirectory; a file that is only on the classpath (inside a jar) is read from there.\n\nFor save games, [SaveData](../SaveData/index) is safer: it keeps the last save when writing fails and\nstores in the player's own folder.",
+      "description": "Saves objects as JSON files and loads them again: their public fields and bean properties\n(getters and setters), with lists, maps, arrays, enums and nested objects.\n\nUsage examples:\n\n```java\n// Save an object as JSON\nFile.save(\"/path/to/file.json\", myObject);\n\n// Load an object from JSON\nMyClass obj = File.load(\"/path/to/file.json\", MyClass.class);\n```\n\nNote: The file paths can be absolute or relative. A relative path is relative to the working\ndirectory; a file that is only on the classpath (inside a jar) is read from there.\n\nFor save games, [SaveData](/reference/save/SaveData) is safer: it keeps the last save when writing fails and\nstores in the player's own folder.",
       "scratchblock": null,
       "paramDocs": [],
       "returns": null,
@@ -20680,8 +20680,8 @@
       "params": [
         "String className"
       ],
-      "summary": "Tiled 1.9 renamed an object's type to class; both end up in [type](type)\n(an explicit type wins).",
-      "description": "Tiled 1.9 renamed an object's type to class; both end up in [type](type)\n(an explicit type wins).",
+      "summary": "Tiled 1.9 renamed an object's type to class; both end up in `type`\n(an explicit type wins).",
+      "description": "Tiled 1.9 renamed an object's type to class; both end up in `type`\n(an explicit type wins).",
       "scratchblock": null,
       "paramDocs": [
         "className: "
@@ -21412,7 +21412,7 @@
         "Class<? extends Sprite>[] types"
       ],
       "summary": "Creates a sprite for each object of a layer whose type is one of the given\nsprite classes, and adds it to the stage. In Tiled, give an object the type\n(called \"class\" in newer versions of Tiled) `Player`, and\n`map.spawn(\"Objects\", Player.class)` makes a `new Player()`\nwhere the object is.",
-      "description": "Creates a sprite for each object of a layer whose type is one of the given\nsprite classes, and adds it to the stage. In Tiled, give an object the type\n(called \"class\" in newer versions of Tiled) `Player`, and\n`map.spawn(\"Objects\", Player.class)` makes a `new Player()`\nwhere the object is.\n\nThe sprite's class needs one of these constructors, tried in this order:\none that takes the [MapObject](../MapObject/index) (to read its name and properties), one\nthat takes `(double x, double y)`, or one without parameters. Either\nway the sprite is put where the object is. An object drawn as an area\n(a rectangle, an ellipse or a polygon) also gives the sprite that area as\nits hitbox, which is how walls and water work without a costume.\n\nObjects whose type is none of the classes, or that have no type, are left\nalone, so a layer can hold markers the program reads itself. The classes\nare named in the program, not looked up by the names in the map: a game\nexported as a web page only contains the classes its code names.\n\n```java\nTiledMap map = new TiledMap(\"level.tmx\", this);\nmap.spawn(\"Objects\", Player.class, Wall.class);\n```",
+      "description": "Creates a sprite for each object of a layer whose type is one of the given\nsprite classes, and adds it to the stage. In Tiled, give an object the type\n(called \"class\" in newer versions of Tiled) `Player`, and\n`map.spawn(\"Objects\", Player.class)` makes a `new Player()`\nwhere the object is.\n\nThe sprite's class needs one of these constructors, tried in this order:\none that takes the [MapObject](/reference/tiled/MapObject) (to read its name and properties), one\nthat takes `(double x, double y)`, or one without parameters. Either\nway the sprite is put where the object is. An object drawn as an area\n(a rectangle, an ellipse or a polygon) also gives the sprite that area as\nits hitbox, which is how walls and water work without a costume.\n\nObjects whose type is none of the classes, or that have no type, are left\nalone, so a layer can hold markers the program reads itself. The classes\nare named in the program, not looked up by the names in the map: a game\nexported as a web page only contains the classes its code names.\n\n```java\nTiledMap map = new TiledMap(\"level.tmx\", this);\nmap.spawn(\"Objects\", Player.class, Wall.class);\n```",
       "scratchblock": null,
       "paramDocs": [
         "layerName: the object layer",

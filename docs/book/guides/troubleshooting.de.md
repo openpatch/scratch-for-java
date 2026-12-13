@@ -1,6 +1,6 @@
 ---
 name: Es geht nicht!
-translationOf: fecbdab616
+translationOf: 2bf7ca77b2
 ---
 
 # Es geht nicht!
@@ -180,6 +180,22 @@ der Fehler steht meistens dort oder in der Zeile davor.
 | `method does not override or implement a method from a supertype` | Dein `@Override` hat einen Tippfehler im Namen oder Parameter der Methode gefunden, siehe [Tasten](#tastendrcke-tun-nichts). |
 | `class Coin is public, should be declared in a file named Coin.java` | Der Dateiname muss genau so heißen wie die Klasse. |
 | `non-static method … cannot be referenced from a static context` | Du hast eine Methode an der Klasse statt an einem Objekt aufgerufen: `Coin.move(5)` statt `coin.move(5)`. |
+
+## Im Browser läuft es, in VS Code nicht
+
+Lies zuerst die **erste** Fehlermeldung. Ein fehlender Import kann viele
+weitere Meldungen auslösen.
+
+- **`cannot find symbol` bei `SaveData`**, aber `Stage` funktioniert?
+  Ergänze `import org.openpatch.scratch.save.SaveData;` in dieser Datei.
+  Weitere Beispiele stehen unter [Imports](/install#imports).
+- **`package org.openpatch.scratch does not exist`**? Öffne den ganzen
+  [Projektordner](/install#vs-code) und prüfe, ob die Datei mit der Endung
+  `-all.jar` in `+libs` liegt.
+- **Fehler bei `void main()`**? Prüfe mit `javac -version` die Version im
+  Terminal und mit **Java: Configure Java Runtime** die des Projekts in
+  VS Code. Für die kurze Form nimm JDK 25. Mit Java 17 bis 24 hilft die
+  [lange Form](/install#vom-browser-auf-deinen-computer).
 
 ## Immer noch nicht?
 

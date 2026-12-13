@@ -343,7 +343,7 @@ final class OnlineExample {
     }
 
     private static String stripModifiers(String line) {
-        return line.replaceFirst("^(\\s*)(?:public|private|protected|static|final)\\s+", "$1");
+        return line.replaceFirst("^(\\s*)(?:(?:public|private|protected|static|final)\\s+)+", "$1");
     }
 
     private static String dedent(String line, int levels) {

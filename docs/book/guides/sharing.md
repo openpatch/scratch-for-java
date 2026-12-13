@@ -8,6 +8,9 @@ index: 140
 Your game is done, and others should play it. They do not need Studio or Java
 for that.
 
+For a short classroom presentation you can also share a
+[picture or GIF of the stage](/guides/recording).
+
 ## An app for your computer
 
 In Studio, choose **File → Export… → App folder (this computer)**. You get a
@@ -68,8 +71,10 @@ Publishing is not only about code:
 
 - Steam needs a contract with an adult: a parent, the teacher or the school.
 - Each game costs a fee, and Valve checks the store page and the game.
-- Every picture, sound and font must allow commercial use. The built-in ones
-  are CC0, which allows it.
+- Check that the pictures, sounds and fonts you add allow commercial use.
+  The built-in pictures and sounds are CC0. The fonts have separate
+  licences. Ubuntu Mono uses the Ubuntu Font Licence 1.0 and Jersey 10
+  uses the SIL Open Font Licence 1.1. See the [library notices](https://github.com/openpatch/scratch-for-java/blob/main/all/src/main/resources/THIRD-PARTY-NOTICES.txt).
 
 Read Valve's current [Steamworks documentation](https://partner.steamgames.com/doc/gettingstarted)
 before you start.

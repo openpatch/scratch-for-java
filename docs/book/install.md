@@ -5,14 +5,26 @@ index: 10
 
 # Install
 
-You can write Scratch for Java in three places. The code is the same in all of
-them, so you can start in one and move to another later.
+You can start in a browser and continue on your computer later. Use the
+table to choose where to work for your first lesson.
 
 | | You need | Good for |
 | --- | --- | --- |
 | **Browser** | Nothing | Trying it out, the first lessons, homework |
 | **[Studio](#scratch-for-java-studio)** | Java and the library are included. | Your own computer or the school's, also offline |
 | **VS Code** or another editor | Java 17 or newer and the library | Courses that already use one |
+
+## What works where?
+
+| Task | Online editor | Studio | VS Code with Java | Exported web page |
+| --- | --- | --- | --- | --- |
+| Edit code | On this page | In the project | In the project | Edit the project and export again |
+| [Save a score](/guides/saving) | In the browser profile | In the user data folder | In the user data folder | In the browser for that page |
+| [Capture the stage as a PNG](/guides/recording) | Download | File | File | Unavailable |
+| [Record a GIF](/guides/recording) | No | Yes | Yes | No |
+
+**For teachers**, try the project on a school computer before the lesson. Students can take a ZIP of their code to the
+next lesson. Saved scores stay with the original user profile.
 
 ## Scratch for Java Studio
 
@@ -65,11 +77,19 @@ your edits locally. You can take the exported file with you or hand it in.
 
 ## VS Code
 
-1. Install the **Extension Pack for Java** (search for `vscjava.vscode-java-pack`
-   in the Extensions view).
-2. Download the [VS Code starter project](#downloads) and unpack it.
-3. Download the [library](#downloads) and put it into the project's `+libs`
-   folder.
+1. Run `javac -version` in a terminal to check for a Java Development Kit
+   (JDK). The starter needs JDK 17 or newer. Choose JDK 25 if you plan to
+   copy the short browser examples.
+2. In VS Code, open **Extensions** and install the **Extension Pack for Java**
+   (`vscjava.vscode-java-pack`).
+3. Unzip the [starter project](#downloads). Put the [library](#downloads)
+   into `+libs` as a single file named `scratch-{{VERSION}}-all.jar`.
+4. Choose **File → Open Folder**. Open the folder containing `MyStage.java`,
+   `Cat.java`, `assets` and `+libs` together.
+5. Open `MyStage.java` and click **Run** above `main`. A cat should walk
+   across the stage. Close the game window.
+6. In `Cat.java`, change `move(1)` to `move(4)`. Save and run `MyStage.java`
+   again. What changed?
 
 The starter project already has this line in `.vscode/settings.json`. It tells
 VS Code where the library is:
@@ -119,6 +139,23 @@ public class MyStage extends Stage {
   }
 }
 ```
+
+## Imports
+
+The online editor knows these classes already. When copying code into VS Code,
+put `import org.openpatch.scratch.*;` at the top of each Java file that uses
+`Stage`, `Window` or `Sprite`. The star covers just that package. Add a line
+for each extension you use before the first class or `void main()`.
+
+| Task | Import |
+| --- | --- |
+| Controls | `import org.openpatch.scratch.actions.*;` |
+| Menus | `import org.openpatch.scratch.ui.*;` |
+| Controllers | `import org.openpatch.scratch.gamepad.*;` |
+| Saves | `import org.openpatch.scratch.save.*;` |
+| Maps | `import org.openpatch.scratch.tiled.*;` |
+| Drawing | `import org.openpatch.scratch.drawing.*;` |
+| GIF | `import org.openpatch.scratch.recorder.*;` |
 
 ## Downloads
 
@@ -170,4 +207,4 @@ library download above and Studio contain all of them.
 | `scratch-save` | [saving progress](/guides/saving) |
 | `scratch-tiled` | [maps from the Tiled editor](/guides/tiled) |
 | `scratch-drawing` | [sprites that draw themselves](/guides/drawing#sprites-that-draw-themselves) |
-| `scratch-recorder` | recording the stage as a GIF |
+| `scratch-recorder` | [recording the stage as a GIF](/guides/recording) |

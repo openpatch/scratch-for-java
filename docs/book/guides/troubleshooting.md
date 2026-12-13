@@ -178,6 +178,21 @@ the mistake is usually there or on the line just before it.
 | `class Coin is public, should be declared in a file named Coin.java` | The file name must match the class name exactly. |
 | `non-static method … cannot be referenced from a static context` | You called a method on the class instead of on an object: `Coin.move(5)` instead of `coin.move(5)`. |
 
+## It runs in the browser but fails in VS Code
+
+Start with the **first** error. One missing import can cause many more messages.
+
+- **`cannot find symbol` for `SaveData`**, but `Stage` works? Add
+  `import org.openpatch.scratch.save.SaveData;` to that file.
+  See [Imports](/install#imports) for the other extensions.
+- **`package org.openpatch.scratch does not exist`**? Open the whole
+  [project folder](/install#vs-code) and check that the file ending in
+  `-all.jar` is in `+libs`.
+- **Error at `void main()`**? Check the terminal with `javac -version` and
+  the project in VS Code with **Java: Configure Java Runtime**. Use JDK 25
+  for the short form. With Java 17 to 24 use the
+  [full form](/install#from-the-browser-to-your-own-computer).
+
 ## Still stuck?
 
 - Compare with the finished project at the end of the tutorial. The download link

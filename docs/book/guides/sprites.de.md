@@ -1,6 +1,6 @@
 ---
 name: Figuren und Kostüme
-translationOf: 7d5bbbd2f8
+translationOf: b62bd6e48e
 ---
 
 # Figuren und Kostüme
@@ -118,6 +118,8 @@ Dateiendung wie `.png` ist eine Datei:
 ```java
 this.addCostume("hero", "assets/hero.png");
 ```
+
+Probiere es mit der Anleitung für [eigene Bilder, Klänge und Schriften](/guides/assets) aus.
 
 Lege die Datei in Studio in den Ordner `assets` des Projekts. Zeichne eigene
 Kostüme **nach rechts schauend**: Eine Figur mit Richtung 90 schaut nach rechts,
@@ -297,8 +299,11 @@ class Fish extends Sprite {
     this.addCostume("fishGreen");
     this.setSize(60);
     this.setRotationStyle(RotationStyle.LEFT_RIGHT);
-    this.goToRandomPosition();
     this.setDirection(90);
+  }
+
+  public void whenAddedToStage() {
+    this.goToRandomPosition();
   }
 
   public void run() {
@@ -309,6 +314,9 @@ class Fish extends Sprite {
 ```
 
 :::
+
+Warum steht `goToRandomPosition()` in `whenAddedToStage()`? Erst wenn die
+Figur auf der Bühne ist, kennt sie die Grenzen für die Zufallsposition.
 
 | Methode | Gibt dir |
 | --- | --- |
@@ -397,6 +405,9 @@ class Carrot extends Sprite {
   public Carrot() {
     this.addCostume("carrot");
     this.setSize(60);
+  }
+
+  public void whenAddedToStage() {
     this.goToRandomPosition();
   }
 

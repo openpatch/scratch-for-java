@@ -770,19 +770,19 @@ public class Scratch4JDoclet implements Doclet {
         // Clean up multiple consecutive newlines (more than 2)
         result = result.replaceAll("\n{3,}", "\n\n");
 
-        // Handle {@link} tags - convert to relative markdown links
+        // Handle {@link} tags - convert to markdown links
         result = convertLinks(result, currentPackage);
 
         return result.trim();
     }
 
     /**
-     * Converts {@link} tags to relative markdown links.
+     * Converts {@link} tags to markdown links.
      * Examples:
-     * {@link org.openpatch.scratch.Window} -> [Window](../Window/index.md)
-     * {@link Window} -> [Window](../Window/index.md)
-     * {@link Window#show()} -> [Window.show()](../Window/show.md)
-     * {@link #move(int)} -> [move()](move.md)
+     * {@link org.openpatch.scratch.Window} -> [Window](/reference/Window)
+     * {@link Window} -> [Window](/reference/Window)
+     * {@link Window#show()} -> [Window.show()](/reference/Window/show)
+     * {@link #move(int)} -> [move(int)](move)
      * 
      * @param text           The text containing {@link} tags
      * @param currentPackage The package of the current element
@@ -839,64 +839,26 @@ public class Scratch4JDoclet implements Doclet {
             simpleClassName = classRef;
         }
 
-        // Calculate relative path between packages
-        String relativePath = calculateRelativePath(currentPackage, targetPackage, simpleClassName);
-
-        // Format link text and URL
-        String linkText;
-        String linkUrl;
-
+        // A package overview and a method page sit at different depths. Resolve
+        // both from the book root, using only types that have reference pages.
+        String label = memberRef == null ? simpleClassName : simpleClassName + "." + memberRef;
+        if (!hasPage(targetPackage, simpleClassName) && !classRef.contains(".")) {
+            targetPackage = BASE_PACKAGE;
+        }
+        if (!hasPage(targetPackage, simpleClassName)) {
+            return "`" + label + "`";
+        }
+        String path = getRelativePackagePath(targetPackage).resolve(simpleClassName)
+                .toString().replace('\\', '/');
         if (memberRef != null) {
-            // Link to method: [ClassName.method()](../ClassName/method)
-            String methodName = memberRef.replaceAll("\\(.*\\)", "");
-            linkText = simpleClassName + "." + memberRef;
-            linkUrl = relativePath + "/" + methodName;
-        } else {
-            // Link to class: [ClassName](../ClassName/index)
-            linkText = simpleClassName;
-            linkUrl = relativePath + "/index";
+            path += "/" + memberRef.split("\\(", 2)[0];
         }
-
-        return "[" + linkText + "](" + linkUrl + ")";
+        return "[" + label + "](/reference/" + path + ")";
     }
 
-    /**
-     * Calculates the relative path from current package to target class.
-     * 
-     * @param currentPackage  The package we're linking from
-     * @param targetPackage   The package of the target class
-     * @param targetClassName The simple name of the target class
-     * @return Relative path like "../Window" or
-     *         "../extensions/animation/AnimatedSprite"
-     */
-    private String calculateRelativePath(String currentPackage, String targetPackage, String targetClassName) {
-        // Remove base package from both
-        String currentRelative = removeBasePackage(currentPackage);
-        String targetRelative = removeBasePackage(targetPackage);
-
-        // Same package - just reference the class in parent directory
-        if (currentRelative.equals(targetRelative)) {
-            return "../" + targetClassName;
-        }
-
-        // Different packages - build full relative path
-        if (targetRelative.isEmpty()) {
-            // Target is in base package
-            return "../" + targetClassName;
-        } else {
-            // Target is in a sub-package
-            String targetPath = targetRelative.replace('.', '/');
-            return "../" + targetPath + "/" + targetClassName;
-        }
-    }
-
-    private String removeBasePackage(String packageName) {
-        if (packageName.equals(BASE_PACKAGE)) {
-            return "";
-        } else if (packageName.startsWith(BASE_PACKAGE + ".")) {
-            return packageName.substring(BASE_PACKAGE.length() + 1);
-        }
-        return packageName;
+    private boolean hasPage(String packageName, String name) {
+        return packageClasses.getOrDefault(packageName, Collections.emptyList()).stream()
+                .anyMatch(type -> type.getSimpleName().contentEquals(name));
     }
 
     private Map<String, String> extractCustomTags(DocCommentTree docComment) {

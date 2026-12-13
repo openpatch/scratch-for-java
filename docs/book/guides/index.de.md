@@ -1,13 +1,12 @@
 ---
 name: Anleitungen
-translationOf: d973468906
+translationOf: 21873a17dc
 ---
 
 # Anleitungen
 
-Jede Anleitung erklärt ein Thema, mit kleinen Programmen, die du direkt auf der
-Seite starten und ändern kannst. Lies sie in beliebiger Reihenfolge, wenn du sie
-brauchst.
+Jede Anleitung erklärt ein Thema. Die meisten Beispiele laufen direkt auf der
+Seite. Für eigene Dateien oder GIFs brauchst du [Studio oder VS Code](/install).
 
 Die Grundlagen aus [Dein erstes Programm](/tutorials/getting-started) solltest
 du kennen: eine Bühne, eine Figur und `run()`.
@@ -15,6 +14,7 @@ du kennen: eine Bühne, eine Figur und `run()`.
 | Anleitung | Du lernst |
 | --- | --- |
 | [Figuren und Kostüme](/guides/sprites) | Kostüme, Animationen, Größe, Richtung, Ebenen, andere Figuren finden |
+| [Eigene Bilder, Klänge und Schriften](/guides/assets) | eine Titelseite mit Dateien aus dem Projektordner |
 | [Bühnen und das Fenster](/guides/stages) | Bühnenbilder, Bühnen wechseln, die Kamera |
 | [Zeit und Ereignisse](/guides/time-and-events) | `run()`, Timer, Nachrichten, Fragen stellen |
 | [Tastatur, Maus und Controller](/guides/input) | Eingaben, Controller, Steuerung, die Spieler ändern können |
@@ -28,6 +28,7 @@ du kennen: eine Bühne, eine Figur und `run()`.
 | [Speichern](/guides/saving) | Spielstand und Einstellungen aufheben |
 | [Karten mit Tiled](/guides/tiled) | Level aus einem Karteneditor |
 | [Pixel-Art und Vollbild](/guides/pixel-art) | scharfe Pixel, jede Fenstergröße |
+| [Bildschirmfotos und GIFs](/guides/recording) | die Bühne als PNG speichern, Bewegungen aufnehmen |
 | [Dein Spiel weitergeben](/guides/sharing) | eine App, eine Webseite, Steam |
 | [Es geht nicht!](/guides/troubleshooting) | die häufigsten Fehler |
 

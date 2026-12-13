@@ -1,6 +1,6 @@
 ---
 name: Speichern
-translationOf: 3b2a4e4b2e
+translationOf: fc3a5dbe5f
 ---
 
 # Speichern
@@ -9,24 +9,16 @@ Wenn ein Spiel endet, sind seine Variablen weg. Um einen Highscore, ein Level
 oder die Einstellungen des Spielers für das nächste Mal zu behalten, speicherst
 du sie.
 
-## Was du speicherst: eine Datenklasse
+## Einen Rekord speichern
 
-Pack alles, was du behalten willst, in eine eigene Klasse mit
-`public`-Attributen:
+Sammle mit den Pfeiltasten drei Münzen. Stoppe das Spiel und drücke wieder
+**▶**. Die Punkte starten bei 0. Der Rekord bleibt bei mindestens 3.
 
-```java
-public class Progress {
-  public int level = 1;
-  public int highScore = 0;
-}
-```
-
-Die Werte nach `=` sind das, womit ein neuer Spieler anfängt.
-
-## Speichern und laden
-
-`SaveData` speichert ein solches Objekt für dein Spiel. Sammle Münzen mit den
-Pfeiltasten und drücke dann noch einmal ▶: Der Highscore ist noch da.
+Öffne im Beispiel die Datei **Progress.java**. Dort steht nur das, was das
+Spiel behalten soll. Java setzt `highScore` anfangs auf 0. Damit `SaveData`
+die Daten lesen und schreiben kann, sind die Klasse und das Attribut `public`.
+Lass die Klasse in ihrer eigenen Datei. Ohne eigenen Konstruktor kann Java
+automatisch ein leeres `Progress`-Objekt anlegen.
 
 :::onlineide{height="440px" libraries="scratch"}
 
@@ -37,25 +29,26 @@ void main() {
   window.setStage(new Game());
 }
 
-class Progress {
-  public int highScore = 0;
-}
-
 class Game extends Stage {
   private SaveData<Progress> saves = new SaveData<>("org.example.coins", "main", Progress.class);
   private Progress progress;
   private int score = 0;
+  private boolean canSave = true;
 
   public Game() {
     this.setColor(30, 50, 30);
     try {
       this.progress = this.saves.loadOrDefault(() -> new Progress());
     } catch (IOException e) {
-      this.progress = new Progress(); // konnte nicht gelesen werden: neu anfangen
+      System.out.println("Laden fehlgeschlagen: " + e.getMessage());
+      this.progress = new Progress();
+      this.canSave = false;
     }
     this.showVariable("Punkte", () -> score);
     this.showVariable("Rekord", () -> progress.highScore);
-    this.add(new Coin());
+    Coin coin = new Coin();
+    this.add(coin);
+    coin.goToRandomPosition();
     this.add(new Collector());
   }
 
@@ -63,6 +56,7 @@ class Game extends Stage {
     score = score + 1;
     if (score > progress.highScore) {
       progress.highScore = score;
+      if (!canSave) return;
       try {
         this.saves.save(progress);
       } catch (IOException e) {
@@ -76,7 +70,6 @@ class Coin extends Sprite {
   public Coin() {
     this.addCostume("coinGold");
     this.setSize(50);
-    this.goToRandomPosition();
   }
 }
 
@@ -100,12 +93,17 @@ class Collector extends Sprite {
 }
 ```
 
+```java Progress.java
+public class Progress {
+  public int highScore = 0;
+}
+```
+
 :::
 
 - `new SaveData<>("org.example.coins", "main", Progress.class)`:
-  - `"org.example.coins"` ist eine ID für dein Spiel. Wähle sie einmal und
-    ändere sie nie, sonst gehen die alten Spielstände verloren. Nimm deinen
-    Namen oder deine Schule mit hinein.
+  - `"org.example.coins"` ist eine ID für dein Spiel. Behalte sie bei, damit das
+    Spiel die Rekorde wiederfindet. Jede ID hat eigene Spielstände.
   - `"main"` ist der Speicherplatz. Nimm `"slot1"`, `"slot2"`, … für mehrere
     Spielstände.
   - `Progress.class` ist die Klasse dessen, was gespeichert wird.
@@ -114,19 +112,43 @@ class Collector extends Sprite {
 - `save(progress)` schreibt ihn. Speichere in wichtigen Momenten, etwa bei einem
   neuen Highscore oder am Ende eines Levels, nicht in jedem Bild.
 
-### Wenn Speichern schiefgeht
+### Wenn das Laden fehlschlägt
 
-Eine Festplatte kann voll sein oder eine Datei kaputt. Deshalb verlangt Java
-`try` und `catch` um `loadOrDefault` und `save`: Der Code in `catch` läuft nur,
-wenn etwas schiefging. Schreib auf deinem eigenen Computer
-`import java.io.IOException;` an den Anfang der Datei.
+Fehlt der Spielstand, beginnt das Spiel bei 0. Ist die Datei beschädigt,
+meldet `catch` den Fehler. Du kannst weiterspielen. `canSave = false` schützt
+den alten Spielstand davor, beim nächsten Punkt überschrieben zu werden.
+
+### In VS Code
+
+Kopiere mit Java 25 beide Dateien in denselben Ordner. Ergänze ganz oben in
+`HighScore.java` diese drei Zeilen. Der [Online-Editor](/install) kennt die
+Klassen schon.
+
+```java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.save.SaveData;
+import java.io.IOException;
+```
 
 ## Wo die Spielstände liegen
 
-- **Im Browser:** im Speicher des Browsers, nur auf diesem Computer. Wenn die
-  Browserdaten gelöscht werden, sind sie weg.
-- **Auf einem Computer:** im Datenordner des Benutzers, nicht im Projekt. Der
-  Spielstand bleibt, wenn das Spiel aktualisiert oder verschoben wird.
+Füge im Konstruktor `public Game()` diese Zeile ein und lies die Ausgabe.
+
+```java
+System.out.println(this.saves.getLocation());
+```
+
+- **Studio und VS Code** zeigen den Pfad zu `main.json` im Datenordner an.
+  Sammle eine Münze, beende das Spiel und öffne die Datei im Texteditor.
+  Findest du den Rekord? Benenne zum Zurücksetzen deine Datei in
+  `main-backup.json` um. Beim nächsten Start ist der Speicherplatz leer.
+- **Im Online-Editor** siehst du die Kennung im Browserspeicher. Nimm für
+  eine neue Runde mit eigenem Rekord einen anderen Speicherplatz, etwa
+  `"gruppe2"` statt `"main"`. Wechsle zurück, um den alten Rekord zu sehen.
+
+**Im Unterricht** können Gruppen am selben Rechner und im selben Benutzerprofil
+unterschiedliche Speicherplätze verwenden. Beim Abgeben des Projektordners
+bleiben die Spielstände auf dem Rechner.
 
 Einstellungen wie Lautstärke oder Vollbild speicherst du genauso, in einer
 eigenen Klasse und einem Speicherplatz wie `"settings"`. Für gewählte Tasten
@@ -134,6 +156,9 @@ gibt es eine eigene Methode, siehe
 [Spieler wählen ihre Tasten](/guides/input#spieler-whlen-ihre-tasten).
 
 ## Eigene Datendateien lesen
+
+In Studio und VS Code brauchst du `import org.openpatch.scratch.save.File;`.
+Im Online-Editor funktioniert dieses Beispiel nicht.
 
 `File.load` liest eine JSON-Datei deines Projekts in ein Objekt, zum Beispiel
 eine Liste von Leveln oder Quizfragen:

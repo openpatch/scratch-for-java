@@ -117,6 +117,8 @@ Give a file path instead of a built-in name. Anything with a file ending, like
 this.addCostume("hero", "assets/hero.png");
 ```
 
+Try the [step-by-step guide to your own pictures, sounds and fonts](/guides/assets).
+
 In Studio, put the file into the project's `assets` folder. Draw your own
 costumes **facing right**: a sprite with direction 90 looks right, as in
 Scratch, so `move` takes it the way it looks.
@@ -295,8 +297,11 @@ class Fish extends Sprite {
     this.addCostume("fishGreen");
     this.setSize(60);
     this.setRotationStyle(RotationStyle.LEFT_RIGHT);
-    this.goToRandomPosition();
     this.setDirection(90);
+  }
+
+  public void whenAddedToStage() {
+    this.goToRandomPosition();
   }
 
   public void run() {
@@ -307,6 +312,9 @@ class Fish extends Sprite {
 ```
 
 :::
+
+Why call `goToRandomPosition()` in `whenAddedToStage()`? The fish needs to
+be on the stage before it knows the limits for its random position.
 
 | Method | Gives you |
 | --- | --- |
@@ -395,6 +403,9 @@ class Carrot extends Sprite {
   public Carrot() {
     this.addCostume("carrot");
     this.setSize(60);
+  }
+
+  public void whenAddedToStage() {
     this.goToRandomPosition();
   }
 
