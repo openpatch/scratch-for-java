@@ -1,8 +1,93 @@
 ---
 name: Changelog
-index: 91
+index: 92
 lang: en
 ---
+
+## 7.3.0
+
+
+
+`Pen.setErasing(true)` makes the pen's lines and dots remove paint and stamps from its layer,
+revealing the backdrop underneath. The pen's size controls the eraser width, and its transparency
+controls how much opacity remains. Use `isErasing()` to check the current mode.
+
+
+`isMouseDown(MouseCode button)` on stages and sprites says whether one mouse button is held down,
+so a game can do one thing while the left button is held and another while the right one is.
+`isMouseDown()` still says whether any button is.
+
+
+Costumes and backdrops can come in high resolution: a file named `hero@2x.png` (or `@3x`, `@4x`)
+holds that many pixels per costume pixel. The sprite is just as big as with a plain `hero.png`, but
+it stays sharp on screens bigger than the stage. Sizes, rotation centres, hitboxes, nine-slice
+insets and sprite-sheet frames stay in costume pixels.
+
+
+`Stage.usePensInWorld(width, height)` lets pens and stamps draw into the world instead of onto the
+screen. What they draw stays in place when the camera moves or zooms, and the area can be bigger
+than the stage. That makes a trail, a painted floor or a drawn map possible in a world the camera
+travels through. Colour sensing and `Pixels` see the drawing where the camera shows it. By default
+pens still draw on the screen, as in Scratch.
+
+
+`RotationStyle.ALL_AROUND_UPRIGHT` turns a sprite all around like `ALL_AROUND`, but it never
+shows upside down: pointing left, the costume is mirrored top to bottom. For things that aim, such
+as a weapon or a tool floating beside a character, drawn pointing right.
+
+
+`Stage.saveScreenshot(path)` saves the next frame drawn of the stage as a PNG, at the stage's size
+and with everything the window shows of it, also while the window is covered or minimised.
+`saveScreenshot(path, done)` runs `done` once the file is written, for a tour that saves a picture
+of every screen. `-Dscratch4j.capture.after=<ticks>` takes the capture of each stage that many
+ticks after it is first shown, for screens whose sprites fly in.
+
+
+`whenCharacterTyped(String character)` on stages and sprites is called for every character typed,
+as the keyboard layout makes it ("a", "A", "ö", "€"). It makes a field to type a name into
+possible, drawn in the game's own style; Backspace and Enter still come to `whenKeyPressed`. While
+a question from `ask` is open, typing goes to its answer as before.
+
+
+A clipboard: `setClipboard(text)` and `getClipboard()` on the window and on stages copy and paste
+text, such as a level code, a seed or a score, without `java.awt`. Players can also paste into the
+answer of `ask` with Ctrl+V (Cmd+V on a Mac). In a browser, a game reads the text pasted into the
+page last, and copies only right after a click or key press.
+
+
+Pen lines draw faster, diagonal and thick ones most: only the pixels near a line are visited, and
+only its anti-aliased rim is measured exactly. The pixels drawn are the same as before.
+
+
+`Window.usePenResolution(2)` keeps pen drawings and stamps at two pixels per stage pixel (up to 4),
+so games that paint much of their picture with pens stay sharp on big screens. Colour sensing still
+looks at one point per stage pixel. `Window.getPenResolution()` tells the setting; pixel art keeps 1.
+
+
+The browser runs erasing pens (`Pen.setErasing`), `Pixels.save` and `RotationStyle.ALL_AROUND_UPRIGHT`
+as the desktop does. In the browser, `Pixels.save` downloads the PNG, and the path reads back the
+saved picture until the program ends.
+
+
+Mouse releases come to the game, for drag and drop: `whenMouseReleased(MouseCode button)` on
+stages and sprites is called for every release, with `getMouseX()` and `getMouseY()` where it
+happened, and `whenReleased()` on the sprite that was clicked, even if the pointer has left it.
+`setDraggable(true)` lets the player drag a sprite, as Scratch's "set drag mode", and
+`whenDropped()` is called where it is let go. In the browser, a release now has its own position.
+
+
+`Pixels.save(path)` writes the pixels as a PNG file, creating missing folders: together with
+`Pixels.of(stage)` a game can keep what the stage shows, such as a drawing the player made. Desktop
+only; in a web page it throws an `IOException`.
+
+
+The world is now drawn at the screen's resolution. Sprites, shapes, the backdrop and pen drawings
+used to be drawn at the stage's size and then stretched to the window, so on a big or high-density
+screen they looked soft next to the sharp texts and UI. Now they are scaled once, from their own
+pixels. Pixel art keeps its crisp stage pixels, and a stage with shaders keeps stage resolution,
+because shaders are written for stage pixels. Captures (`Pixels.of`, previews, recordings) keep
+the stage's size.
+
 
 ## 7.2.1
 
