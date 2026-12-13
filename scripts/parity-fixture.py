@@ -48,23 +48,6 @@ def keys() -> list[str]:
     return re.findall(r'println\("([^"=]+)=', "\n".join(statements()))
 
 
-def known_gap(value: str) -> str:
-    """
-    Drops the ".0" Java puts on a whole double.
-
-    The browser prints `50` where Java prints `50.0`, because the IDE hands a
-    double straight to JavaScript's own string conversion. That is how the online
-    IDE prints every double in every Java program, not something about this
-    library, and it is not going to change - so it is the one difference this
-    test is built to look past rather than a drift waiting to be fixed.
-
-    A wrong *value* is still caught: 50.0 against 60 does not match either way.
-    Keep it to this: anything else the two disagree about is a real difference
-    and belongs in the output, not in here.
-    """
-    return re.sub(r"^(-?\d+)\.0$", r"\1", value)
-
-
 def build() -> str:
     if not EXPECTED.exists():
         sys.exit(f"no {EXPECTED} yet - run ./scripts/parity.sh --record first.")
@@ -76,7 +59,7 @@ def build() -> str:
     missing = [k for k in wanted if k not in recorded]
     if missing:
         sys.exit(f"parity-fixture: {missing} is not in {EXPECTED} - re-record first.")
-    expected = "".join(f"{k}={known_gap(recorded[k])}\n" for k in wanted)
+    expected = "".join(f"{k}={recorded[k]}\n" for k in wanted)
     escaped = expected.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
     return (
@@ -93,10 +76,8 @@ def build() -> str:
         "// way - scripts/parity.sh holds the desktop to those, and ScratchTest.java\n"
         "// holds the browser to the same signatures.\n"
         "//\n"
-        "// A whole double reads as `50` here and `50.0` on the desktop, because the\n"
-        "// IDE prints every double through JavaScript's own string conversion. That\n"
-        "// is settled and will not change, so the expected values below have had the\n"
-        "// trailing .0 taken off. A wrong value still fails.\n"
+        "// The IDE prints a whole double as Java does (`50.0`), so the values are the\n"
+        "// desktop's exactly.\n"
         "\n"
         "/**::\n"
         " * Scratch the browser reports what the desktop reports\n"
