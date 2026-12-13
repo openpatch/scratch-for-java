@@ -2943,8 +2943,8 @@
       "returns": "whether the pen erases instead of drawing",
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Pen/isErasing",
-      "availability": "awaiting-browser-support",
-      "availabilityReason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
     },
     {
@@ -3083,8 +3083,8 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Pen/setErasing",
-      "availability": "awaiting-browser-support",
-      "availabilityReason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
     },
     {
@@ -3477,6 +3477,36 @@
       "returns": "its pixels",
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Pixels/of",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Pixels/save(String)",
+      "memberId": "Pixels/save",
+      "owner": "org.openpatch.scratch.Pixels",
+      "className": "Pixels",
+      "methodName": "save",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "imagePath"
+      ],
+      "params": [
+        "String imagePath"
+      ],
+      "summary": "Saves the pixels as a PNG file, e.g. to keep a drawing the player made. Missing folders are\ncreated. A path that is not absolute is relative to the working directory. In the browser the\nPNG is downloaded under the path's file name, and until the program ends the path reads back\nthe saved picture, for [of(String)](of) and costumes.",
+      "description": "Saves the pixels as a PNG file, e.g. to keep a drawing the player made. Missing folders are\ncreated. A path that is not absolute is relative to the working directory. In the browser the\nPNG is downloaded under the path's file name, and until the program ends the path reads back\nthe saved picture, for [of(String)](of) and costumes.\n\n```java\nPixels.of(this.getStage()).save(\"drawings/my-drawing.png\");\n```",
+      "scratchblock": null,
+      "paramDocs": [
+        "imagePath: where to write the file; it should end in .png"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Pixels/save",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -5188,7 +5218,7 @@
         "String imagePath"
       ],
       "summary": "Adds a costume from an image file. The first costume added is the one the sprite wears.",
-      "description": "Adds a costume from an image file. The first costume added is the one the sprite wears.",
+      "description": "Adds a costume from an image file. The first costume added is the one the sprite wears.\n\nA file named with `@2x` (or `@3x`, `@4x`) before its extension, such as\n`hero@2x.png`, holds that many pixels per costume pixel: the sprite is as big as with\n`hero.png` at half the pixels, and the renderer uses the finer pixels, so it stays sharp\non big and high-density screens. Sizes, rotation centres, hitboxes and nine-slice insets stay\nin costume pixels.",
       "scratchblock": null,
       "paramDocs": [
         "name: the costume's name, for [switchCostume(String)](switchCostume)",
@@ -7310,6 +7340,28 @@
       }
     },
     {
+      "id": "Sprite/isDraggable()",
+      "memberId": "Sprite/isDraggable",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "isDraggable",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether the player can drag the sprite with the mouse",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/isDraggable",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Sprite/isGliding()",
       "memberId": "Sprite/isGliding",
       "owner": "org.openpatch.scratch.Sprite",
@@ -7394,6 +7446,36 @@
           "description": "Gibt genau dann true zurück, wenn eine Maustaste gedrückt ist"
         }
       }
+    },
+    {
+      "id": "Sprite/isMouseDown(MouseCode)",
+      "memberId": "Sprite/isMouseDown",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "isMouseDown",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [
+        "org.openpatch.scratch.MouseCode"
+      ],
+      "parameterNames": [
+        "button"
+      ],
+      "params": [
+        "MouseCode button"
+      ],
+      "summary": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
+      "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
+      "scratchblock": null,
+      "paramDocs": [
+        "button: the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
+      ],
+      "returns": "whether that button is held down",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/isMouseDown",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Sprite/isSoundPlaying(String)",
@@ -8258,6 +8340,36 @@
           "description": "Setzt die Blickrichtung in Grad (90 = rechts, 0 = oben)"
         }
       }
+    },
+    {
+      "id": "Sprite/setDraggable(boolean)",
+      "memberId": "Sprite/setDraggable",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "setDraggable",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "boolean"
+      ],
+      "parameterNames": [
+        "draggable"
+      ],
+      "params": [
+        "boolean draggable"
+      ],
+      "summary": "Lets the player drag the sprite with the left mouse button, as Scratch's \"set drag mode\"\ndoes: a press on the sprite brings it to the front, it follows the pointer while the button is\nheld, and [whenDropped()](whenDropped) is called where it is let go. [whenClicked()](whenClicked) and\n[whenReleased()](whenReleased) are still called.",
+      "description": "Lets the player drag the sprite with the left mouse button, as Scratch's \"set drag mode\"\ndoes: a press on the sprite brings it to the front, it follows the pointer while the button is\nheld, and [whenDropped()](whenDropped) is called where it is let go. [whenClicked()](whenClicked) and\n[whenReleased()](whenReleased) are still called.",
+      "scratchblock": "set drag mode [draggable v]",
+      "paramDocs": [
+        "draggable: whether the sprite can be dragged"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/setDraggable",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Sprite/setHeight(double)",
@@ -9282,6 +9394,36 @@
       }
     },
     {
+      "id": "Sprite/whenCharacterTyped(String)",
+      "memberId": "Sprite/whenCharacterTyped",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "whenCharacterTyped",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "character"
+      ],
+      "params": [
+        "String character"
+      ],
+      "summary": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
+      "description": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
+      "scratchblock": null,
+      "paramDocs": [
+        "character: the character typed, as text"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/whenCharacterTyped",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Sprite/whenClicked()",
       "memberId": "Sprite/whenClicked",
       "owner": "org.openpatch.scratch.Sprite",
@@ -9306,6 +9448,28 @@
           "description": "Wird aufgerufen, wenn die Figur angeklickt wird"
         }
       }
+    },
+    {
+      "id": "Sprite/whenDropped()",
+      "memberId": "Sprite/whenDropped",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "whenDropped",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Called when the player lets go of this sprite after dragging it (see [setDraggable(boolean)](setDraggable)), once it is at the place where it was dropped.",
+      "description": "Called when the player lets go of this sprite after dragging it (see [setDraggable(boolean)](setDraggable)), once it is at the place where it was dropped.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/whenDropped",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Sprite/whenIReceive(String)",
@@ -9480,6 +9644,58 @@
           "description": "Wird bei jeder Mausbewegung aufgerufen; x und y sind Bühnenkoordinaten"
         }
       }
+    },
+    {
+      "id": "Sprite/whenMouseReleased(MouseCode)",
+      "memberId": "Sprite/whenMouseReleased",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "whenMouseReleased",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.MouseCode"
+      ],
+      "parameterNames": [
+        "button"
+      ],
+      "params": [
+        "MouseCode button"
+      ],
+      "summary": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
+      "description": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
+      "scratchblock": null,
+      "paramDocs": [
+        "button: the button"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/whenMouseReleased",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Sprite/whenReleased()",
+      "memberId": "Sprite/whenReleased",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "whenReleased",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Called when the mouse button that clicked this sprite (see [whenClicked()](whenClicked)) is\nreleased, even if the pointer has left the sprite meanwhile. With [whenClicked()](whenClicked) it\nmakes drag and drop short: start dragging in one, let go in the other.",
+      "description": "Called when the mouse button that clicked this sprite (see [whenClicked()](whenClicked)) is\nreleased, even if the pointer has left the sprite meanwhile. With [whenClicked()](whenClicked) it\nmakes drag and drop short: start dragging in one, let go in the other.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/whenReleased",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Sprite/whenRemovedFromStage()",
@@ -9726,8 +9942,8 @@
         "String imagePath",
         "boolean stretch"
       ],
-      "summary": "Adds a backdrop, optionally stretched to the stage's size.",
-      "description": "Adds a backdrop, optionally stretched to the stage's size.",
+      "summary": "Adds a backdrop, optionally stretched to the stage's size. Like a costume, a file named with\n`@2x` before its extension holds two pixels per stage pixel.",
+      "description": "Adds a backdrop, optionally stretched to the stage's size. Like a costume, a file named with\n`@2x` before its extension holds two pixels per stage pixel.",
       "scratchblock": null,
       "paramDocs": [
         "name: the backdrop's name",
@@ -10336,6 +10552,28 @@
       }
     },
     {
+      "id": "Stage/getClipboard()",
+      "memberId": "Stage/getClipboard",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "getClipboard",
+      "static": false,
+      "returnType": "String",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "The text on the clipboard, e.g. a level code the player copied somewhere else. Players can\nalso paste into the answer of [ask(String)](ask) with Ctrl+V (Cmd+V on a Mac). In a browser\na page may only read what the player pastes into it: there it is the text pasted last or\ncopied by the game.",
+      "description": "The text on the clipboard, e.g. a level code the player copied somewhere else. Players can\nalso paste into the answer of [ask(String)](ask) with Ctrl+V (Cmd+V on a Mac). In a browser\na page may only read what the player pastes into it: there it is the text pasted last or\ncopied by the game.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the clipboard's text, \"\" when it is empty or holds no text",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/getClipboard",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Stage/getColor()",
       "memberId": "Stage/getColor",
       "owner": "org.openpatch.scratch.Stage",
@@ -10804,6 +11042,36 @@
       }
     },
     {
+      "id": "Stage/isMouseDown(MouseCode)",
+      "memberId": "Stage/isMouseDown",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "isMouseDown",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [
+        "org.openpatch.scratch.MouseCode"
+      ],
+      "parameterNames": [
+        "button"
+      ],
+      "params": [
+        "MouseCode button"
+      ],
+      "summary": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
+      "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
+      "scratchblock": null,
+      "paramDocs": [
+        "button: the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
+      ],
+      "returns": "whether that button is held down",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/isMouseDown",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Stage/isSoundPlaying(String)",
       "memberId": "Stage/isSoundPlaying",
       "owner": "org.openpatch.scratch.Stage",
@@ -11238,6 +11506,100 @@
           "description": "Wird in jedem Frame aufgerufen"
         }
       }
+    },
+    {
+      "id": "Stage/saveScreenshot(String)",
+      "memberId": "Stage/saveScreenshot",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "saveScreenshot",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "path"
+      ],
+      "params": [
+        "String path"
+      ],
+      "summary": "Saves the next frame drawn of this stage as a PNG file: everything the window shows of it,\ntexts, shaders and the UI layer included (unlike [Pixels.of(Stage)](../Pixels/of)), at the stage's\nsize whatever the size of the window. It works while the window is covered or minimised, and\nit never shows other windows. If this stage is not on screen, the picture is taken once it is.\nMissing folders are created. In a browser the PNG is downloaded under the path's file name.",
+      "description": "Saves the next frame drawn of this stage as a PNG file: everything the window shows of it,\ntexts, shaders and the UI layer included (unlike [Pixels.of(Stage)](../Pixels/of)), at the stage's\nsize whatever the size of the window. It works while the window is covered or minimised, and\nit never shows other windows. If this stage is not on screen, the picture is taken once it is.\nMissing folders are created. In a browser the PNG is downloaded under the path's file name.",
+      "scratchblock": null,
+      "paramDocs": [
+        "path: where to write the file; it should end in .png"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/saveScreenshot",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Stage/saveScreenshot(String,Runnable)",
+      "memberId": "Stage/saveScreenshot",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "saveScreenshot",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "java.lang.Runnable"
+      ],
+      "parameterNames": [
+        "path",
+        "done"
+      ],
+      "params": [
+        "String path",
+        "Runnable done"
+      ],
+      "summary": "Saves the next frame drawn of this stage as a PNG file, as [saveScreenshot(String)](saveScreenshot)\ndoes, and then runs `done`, e.g. to show the next screen of a tour through the game.",
+      "description": "Saves the next frame drawn of this stage as a PNG file, as [saveScreenshot(String)](saveScreenshot)\ndoes, and then runs `done`, e.g. to show the next screen of a tour through the game.",
+      "scratchblock": null,
+      "paramDocs": [
+        "path: where to write the file; it should end in .png",
+        "done: runs once the file is written, at the start of a tick"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/saveScreenshot",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Stage/setClipboard(String)",
+      "memberId": "Stage/setClipboard",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "setClipboard",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "String text"
+      ],
+      "summary": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
+      "description": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the text to copy"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/setClipboard",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Stage/setColor(Color)",
@@ -11726,6 +12088,40 @@
       }
     },
     {
+      "id": "Stage/usePensInWorld(int,int)",
+      "memberId": "Stage/usePensInWorld",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "usePensInWorld",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "int",
+        "int"
+      ],
+      "parameterNames": [
+        "width",
+        "height"
+      ],
+      "params": [
+        "int width",
+        "int height"
+      ],
+      "summary": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](../Pixels/index) see the drawing where the camera shows it. The pen of the\n[Layer.UI](../Layer/UI) layer stays on the screen.",
+      "description": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](../Pixels/index) see the drawing where the camera shows it. The pen of the\n[Layer.UI](../Layer/UI) layer stays on the screen.\n\nBy default pens draw on the screen, as in Scratch: the camera applies to each line when it\nis drawn, and the drawing stays put on the screen afterwards. Call this before anything is\ndrawn: what the world layers' pens drew so far is erased.\n\n```java\nthis.usePensInWorld(1600, 1200);\n```",
+      "scratchblock": null,
+      "paramDocs": [
+        "width: the width of the area in world pixels",
+        "height: its height"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/usePensInWorld",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Stage/waitSeconds(double)",
       "memberId": "Stage/waitSeconds",
       "owner": "org.openpatch.scratch.Stage",
@@ -11822,6 +12218,36 @@
           "description": "Wird beim Wechsel des Hintergrunds aufgerufen"
         }
       }
+    },
+    {
+      "id": "Stage/whenCharacterTyped(String)",
+      "memberId": "Stage/whenCharacterTyped",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "whenCharacterTyped",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "character"
+      ],
+      "params": [
+        "String character"
+      ],
+      "summary": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
+      "description": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
+      "scratchblock": null,
+      "paramDocs": [
+        "character: the character typed, as text"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/whenCharacterTyped",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Stage/whenIReceive(String)",
@@ -11958,6 +12384,36 @@
           "description": "Wird bei einem Mausklick aufgerufen"
         }
       }
+    },
+    {
+      "id": "Stage/whenMouseReleased(MouseCode)",
+      "memberId": "Stage/whenMouseReleased",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "whenMouseReleased",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.MouseCode"
+      ],
+      "parameterNames": [
+        "button"
+      ],
+      "params": [
+        "MouseCode button"
+      ],
+      "summary": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
+      "description": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
+      "scratchblock": null,
+      "paramDocs": [
+        "button: the button"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/whenMouseReleased",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Stage/whenMouseWheelMoved(double)",
@@ -14842,6 +15298,28 @@
       }
     },
     {
+      "id": "Window/getClipboard()",
+      "memberId": "Window/getClipboard",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "getClipboard",
+      "static": false,
+      "returnType": "String",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "The text on the clipboard, e.g. a level code the player copied somewhere else. In a browser a\npage may only read what the player pastes into it: there it is the text pasted last\n(Ctrl+V or Cmd+V) or copied by the game.",
+      "description": "The text on the clipboard, e.g. a level code the player copied somewhere else. In a browser a\npage may only read what the player pastes into it: there it is the text pasted last\n(Ctrl+V or Cmd+V) or copied by the game.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the clipboard's text, \"\" when it is empty or holds no text",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/getClipboard",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Window/getFrameSmoothing()",
       "memberId": "Window/getFrameSmoothing",
       "owner": "org.openpatch.scratch.Window",
@@ -15007,6 +15485,28 @@
       "returns": "the volume of the background music, from 0 to 100",
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Window/getMusicVolume",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Window/getPenResolution()",
+      "memberId": "Window/getPenResolution",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "getPenResolution",
+      "static": true,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "pen pixels per stage pixel (see [usePenResolution(double)](usePenResolution)); 1 in pixel art",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/getPenResolution",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -15347,6 +15847,36 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Window/resume",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Window/setClipboard(String)",
+      "memberId": "Window/setClipboard",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "setClipboard",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "String text"
+      ],
+      "summary": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
+      "description": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the text to copy"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/setClipboard",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -15774,6 +16304,36 @@
           "description": "Nur in der Desktop-Version: startet im Vollbild"
         }
       }
+    },
+    {
+      "id": "Window/usePenResolution(double)",
+      "memberId": "Window/usePenResolution",
+      "owner": "org.openpatch.scratch.Window",
+      "className": "Window",
+      "methodName": "usePenResolution",
+      "static": true,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "pixelsPerStagePixel"
+      ],
+      "params": [
+        "double pixelsPerStagePixel"
+      ],
+      "summary": "How sharp pen drawings and stamps are: they are kept with this many pixels per stage pixel.\nThe world is drawn at the screen's resolution, so on a big or high-density screen a pen line\nof a stage at 480 by 360 is shown two or three times its stage pixels; with 2 it keeps up\nwith a screen twice the stage's size. Each step costs memory and drawing time by its square\n(2 is four times the pixels), so use it for games that paint a lot of their picture with\npens. Colour sensing still looks at one point per stage pixel. Pixel art keeps 1: its pens\ndraw whole stage pixels. Call it before `new Window`; 1 (the default) keeps stage\npixels.",
+      "description": "How sharp pen drawings and stamps are: they are kept with this many pixels per stage pixel.\nThe world is drawn at the screen's resolution, so on a big or high-density screen a pen line\nof a stage at 480 by 360 is shown two or three times its stage pixels; with 2 it keeps up\nwith a screen twice the stage's size. Each step costs memory and drawing time by its square\n(2 is four times the pixels), so use it for games that paint a lot of their picture with\npens. Colour sensing still looks at one point per stage pixel. Pixel art keeps 1: its pens\ndraw whole stage pixels. Call it before `new Window`; 1 (the default) keeps stage\npixels.",
+      "scratchblock": null,
+      "paramDocs": [
+        "pixelsPerStagePixel: 1 to 4"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Window/usePenResolution",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Window/usePixelArt()",

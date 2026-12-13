@@ -371,6 +371,14 @@ public final class WindowHost {
     }
     int[] framebuffer = this.display.framebufferSize();
     this.renderer.render(this.shown, framebuffer[0], framebuffer[1]);
+    // Stage.saveScreenshot: the stage alone at stage size, as capture saves it
+    List<Game.Screenshot> screenshots = this.game.takeScreenshots(this.shown.stageId());
+    if (!screenshots.isEmpty()) {
+      int[] pixels = this.renderer.capture(this.shown);
+      for (Game.Screenshot s : screenshots) {
+        this.game.screenshotTaken(s, this.shown.width(), this.shown.height(), pixels);
+      }
+    }
     if (this.game.getExtensions().wantsFrames()) {
       DrawList list = this.shown;
       this.game.getExtensions().afterFrame(this.game.getStage(), new org.openpatch.scratch.extension.ExtensionContext.Frame() {

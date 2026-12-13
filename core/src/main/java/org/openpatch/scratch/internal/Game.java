@@ -75,6 +75,7 @@ public final class Game {
   private final Queue<InputEvent> events = new ConcurrentLinkedQueue<>();
   private volatile long makingStageSince;
   private final Queue<Runnable> tasks = new ConcurrentLinkedQueue<>();
+  private final Queue<Screenshot> screenshots = new ConcurrentLinkedQueue<>();
   // without a window (headless, tests) the clipboard is the program's own
   private volatile Clipboard clipboard = new Clipboard() {
     private volatile String text = "";
@@ -593,6 +594,49 @@ public final class Game {
   /** Queues an event for the start of the next batch; any thread. */
   public void post(InputEvent event) {
     this.events.add(event);
+  }
+
+  // ---- screenshots --------------------------------------------------------------------------
+
+  /** A picture a stage asked for: taken from its next draw list, written to {@code file}. */
+  public record Screenshot(int stageId, java.nio.file.Path file, Runnable done) {}
+
+  /** Asks for a picture of a stage's next drawn frame; any thread. */
+  public void requestScreenshot(Screenshot screenshot) {
+    this.screenshots.add(screenshot);
+  }
+
+  /** Window thread: takes the screenshots waiting for a picture of this stage. */
+  public List<Screenshot> takeScreenshots(int stageId) {
+    if (this.screenshots.isEmpty()) {
+      return List.of();
+    }
+    List<Screenshot> taken = new java.util.ArrayList<>();
+    for (Screenshot s : this.screenshots) {
+      if (s.stageId() == stageId && this.screenshots.remove(s)) {
+        taken.add(s);
+      }
+    }
+    return taken;
+  }
+
+  /**
+   * The picture of a screenshot, at stage size; any thread. It is written at the start of the
+   * next tick, and then {@code done} runs, both on the game thread: a file that cannot be written
+   * stops the game with the learner's other errors.
+   */
+  public void screenshotTaken(Screenshot screenshot, int width, int height, int[] argb) {
+    this.runOnGameThread(() -> {
+      try {
+        new org.openpatch.scratch.internal.image.Image(width, height, argb).writePng(screenshot.file());
+      } catch (java.io.IOException e) {
+        throw new org.openpatch.scratch.ScratchException(
+            "The screenshot could not be saved to " + screenshot.file() + ": " + e.getMessage());
+      }
+      if (screenshot.done() != null) {
+        screenshot.done().run();
+      }
+    });
   }
 
   /** Runs {@code task} at the start of the next tick, before input; any thread. */

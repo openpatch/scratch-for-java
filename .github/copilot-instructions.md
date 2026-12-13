@@ -57,7 +57,9 @@ and the tests that compile them skip on anything older. CI runs 25.
   transitions all work there.
 - To see a frame: run a program with `-Dscratch4j.preview=<dir>` (writes `frame.png` and the
   sprites in `stage.json`, then ends). `-Dscratch4j.capture=<dir>` does the same per stage while the
-  program keeps running (Studio uses it for its stage designer).
+  program keeps running (Studio uses it for its stage designer;
+  `-Dscratch4j.capture.after=<ticks>` waits that long after a stage is shown). From code,
+  `stage.saveScreenshot(path)` saves the next drawn frame.
 - Under Xvfb in a Wayland session: `XDG_SESSION_TYPE=x11 xvfb-run -a java -Dscratch4j.platform=x11 …`
   (GLFW picks Wayland otherwise). Under Xvfb the window is exactly the render size, so letterbox
   and HiDPI bugs do not reproduce there. `-Dscratch4j.debugGl` prints window, framebuffer, monitor

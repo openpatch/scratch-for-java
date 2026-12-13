@@ -29,7 +29,7 @@
   ],
   "referenceValidation": {
     "flavor": "standard",
-    "examples": 394,
+    "examples": 395,
     "knownUnsupportedExamples": 0
   },
   "members": [
@@ -6259,23 +6259,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "isDraggable",
-          "constructor": false,
-          "static": false,
-          "parameters": [],
-          "returns": "boolean",
-          "parameterNames": [],
-          "parameterDescriptions": [],
-          "description": "",
-          "returnDescription": "whether the player can drag the sprite with the mouse",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Sprite/isGliding",
@@ -6364,29 +6350,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "isMouseDown",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "org.openpatch.scratch.MouseCode"
-          ],
-          "returns": "boolean",
-          "parameterNames": [
-            "button"
-          ],
-          "parameterDescriptions": [
-            "the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
-          ],
-          "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
-          "returnDescription": "whether that button is held down",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Sprite/isSoundPlaying",
@@ -7115,29 +7081,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "setDraggable",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "boolean"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "draggable"
-          ],
-          "parameterDescriptions": [
-            "whether the sprite can be dragged"
-          ],
-          "description": "Lets the player drag the sprite with the left mouse button, as Scratch's \"set drag mode\"\ndoes: a press on the sprite brings it to the front, it follows the pointer while the button is\nheld, and [whenDropped()](whenDropped) is called where it is let go. [whenClicked()](whenClicked) and\n[whenReleased()](whenReleased) are still called.",
-          "returnDescription": "",
-          "scratchblock": "set drag mode [draggable v]",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Sprite/setHeight",
@@ -7983,29 +7929,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "whenCharacterTyped",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "java.lang.String"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "character"
-          ],
-          "parameterDescriptions": [
-            "the character typed, as text"
-          ],
-          "description": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Sprite/whenClicked",
@@ -8047,23 +7973,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "whenDropped",
-          "constructor": false,
-          "static": false,
-          "parameters": [],
-          "returns": "void",
-          "parameterNames": [],
-          "parameterDescriptions": [],
-          "description": "Called when the player lets go of this sprite after dragging it (see [setDraggable(boolean)](setDraggable)), once it is at the place where it was dropped.",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Sprite/whenIReceive",
@@ -8232,29 +8144,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "whenMouseReleased",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "org.openpatch.scratch.MouseCode"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "button"
-          ],
-          "parameterDescriptions": [
-            "the button"
-          ],
-          "description": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Sprite/whenReleased",
@@ -8274,23 +8166,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "whenReleased",
-          "constructor": false,
-          "static": false,
-          "parameters": [],
-          "returns": "void",
-          "parameterNames": [],
-          "parameterDescriptions": [],
-          "description": "Called when the mouse button that clicked this sprite (see [whenClicked()](whenClicked)) is\nreleased, even if the pointer has left the sprite meanwhile. With [whenClicked()](whenClicked) it\nmakes drag and drop short: start dragging in one, let go in the other.",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Sprite/whenRemovedFromStage",
@@ -9005,23 +8883,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "getClipboard",
-          "constructor": false,
-          "static": false,
-          "parameters": [],
-          "returns": "java.lang.String",
-          "parameterNames": [],
-          "parameterDescriptions": [],
-          "description": "The text on the clipboard, e.g. a level code the player copied somewhere else. Players can\nalso paste into the answer of [ask(String)](ask) with Ctrl+V (Cmd+V on a Mac). In a browser\na page may only read what the player pastes into it: there it is the text pasted last or\ncopied by the game.",
-          "returnDescription": "the clipboard's text, \"\" when it is empty or holds no text",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Stage/getColor",
@@ -9446,29 +9310,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "isMouseDown",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "org.openpatch.scratch.MouseCode"
-          ],
-          "returns": "boolean",
-          "parameterNames": [
-            "button"
-          ],
-          "parameterDescriptions": [
-            "the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
-          ],
-          "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
-          "returnDescription": "whether that button is held down",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Stage/isSoundPlaying",
@@ -9812,6 +9656,56 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Stage/saveScreenshot",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "saveScreenshot",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "path"
+          ],
+          "parameterDescriptions": [
+            "where to write the file; it should end in .png"
+          ],
+          "description": "Saves the next frame drawn of this stage as a PNG file: everything the window shows of it,\ntexts, shaders and the UI layer included (unlike [Pixels.of(Stage)](../Pixels/of)), at the stage's\nsize whatever the size of the window. It works while the window is covered or minimised, and\nit never shows other windows. If this stage is not on screen, the picture is taken once it is.\nMissing folders are created. In a browser the PNG is downloaded under the path's file name.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "saveScreenshot",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "java.lang.Runnable"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "path",
+            "done"
+          ],
+          "parameterDescriptions": [
+            "where to write the file; it should end in .png",
+            "runs once the file is written, at the start of a tick"
+          ],
+          "description": "Saves the next frame drawn of this stage as a PNG file, as [saveScreenshot(String)](saveScreenshot)\ndoes, and then runs `done`, e.g. to show the next screen of a tour through the game.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Stage/setClipboard",
       "owner": "org.openpatch.scratch.Stage",
       "signatures": [
@@ -9835,29 +9729,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "setClipboard",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "java.lang.String"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "text"
-          ],
-          "parameterDescriptions": [
-            "the text to copy"
-          ],
-          "description": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Stage/setColor",
@@ -10285,32 +10159,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "usePensInWorld",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "int",
-            "int"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "width",
-            "height"
-          ],
-          "parameterDescriptions": [
-            "the width of the area in world pixels",
-            "its height"
-          ],
-          "description": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](../Pixels/index) see the drawing where the camera shows it. The pen of the\n[Layer.UI](../Layer/UI) layer stays on the screen.\n\nBy default pens draw on the screen, as in Scratch: the camera applies to each line when it\nis drawn, and the drawing stays put on the screen afterwards. Call this before anything is\ndrawn: what the world layers' pens drew so far is erased.\n\n```java\nthis.usePensInWorld(1600, 1200);\n```",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Stage/waitSeconds",
@@ -10420,29 +10271,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "whenCharacterTyped",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "java.lang.String"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "character"
-          ],
-          "parameterDescriptions": [
-            "the character typed, as text"
-          ],
-          "description": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Stage/whenIReceive",
@@ -10580,29 +10411,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "whenMouseReleased",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "org.openpatch.scratch.MouseCode"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "button"
-          ],
-          "parameterDescriptions": [
-            "the button"
-          ],
-          "description": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Stage/whenMouseWheelMoved",
@@ -12978,23 +12789,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "getClipboard",
-          "constructor": false,
-          "static": false,
-          "parameters": [],
-          "returns": "java.lang.String",
-          "parameterNames": [],
-          "parameterDescriptions": [],
-          "description": "The text on the clipboard, e.g. a level code the player copied somewhere else. In a browser a\npage may only read what the player pastes into it: there it is the text pasted last\n(Ctrl+V or Cmd+V) or copied by the game.",
-          "returnDescription": "the clipboard's text, \"\" when it is empty or holds no text",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Window/getFrameSmoothing",
@@ -13510,29 +13307,9 @@
           "since": ""
         }
       ],
-      "status": "awaiting-browser-support",
-      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
-      "missingBrowserSignatures": [
-        {
-          "name": "setClipboard",
-          "constructor": false,
-          "static": false,
-          "parameters": [
-            "java.lang.String"
-          ],
-          "returns": "void",
-          "parameterNames": [
-            "text"
-          ],
-          "parameterDescriptions": [
-            "the text to copy"
-          ],
-          "description": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
-          "returnDescription": "",
-          "scratchblock": "",
-          "since": ""
-        }
-      ]
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
     },
     {
       "id": "Window/setDebug",

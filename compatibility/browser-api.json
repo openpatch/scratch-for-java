@@ -2521,6 +2521,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isGliding",
         "constructor": false,
         "static": false,
@@ -2533,6 +2540,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -2780,6 +2796,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -3062,7 +3087,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -3112,6 +3153,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -3340,6 +3397,13 @@
         "returns": "org.openpatch.scratch.Camera"
       },
       {
+        "name": "getClipboard",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "String"
+      },
+      {
         "name": "getColor",
         "constructor": false,
         "static": false,
@@ -3466,6 +3530,15 @@
         "name": "isMouseDown",
         "constructor": false,
         "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
         "parameters": [],
         "returns": "boolean"
       },
@@ -3585,6 +3658,34 @@
         "constructor": false,
         "static": false,
         "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "saveScreenshot",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String",
+          "Runnable"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "saveScreenshot",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setClipboard",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
         "returns": "void"
       },
       {
@@ -3722,6 +3823,16 @@
         "returns": "void"
       },
       {
+        "name": "usePensInWorld",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "int",
+          "int"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "waitSeconds",
         "constructor": false,
         "static": false,
@@ -3741,6 +3852,15 @@
       },
       {
         "name": "whenBackdropSwitches",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenCharacterTyped",
         "constructor": false,
         "static": false,
         "parameters": [
@@ -3777,6 +3897,15 @@
       },
       {
         "name": "whenMouseClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
         "constructor": false,
         "static": false,
         "parameters": [
@@ -4706,6 +4835,13 @@
         "returns": "void"
       },
       {
+        "name": "getClipboard",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "String"
+      },
+      {
         "name": "getFrameSmoothing",
         "constructor": false,
         "static": true,
@@ -4862,6 +4998,15 @@
         "constructor": false,
         "static": false,
         "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "setClipboard",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
         "returns": "void"
       },
       {
@@ -5854,6 +5999,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isGliding",
         "constructor": false,
         "static": false,
@@ -5866,6 +6018,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -6122,6 +6283,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -6458,7 +6628,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -6508,6 +6694,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -7242,6 +7444,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isGliding",
         "constructor": false,
         "static": false,
@@ -7254,6 +7463,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -7501,6 +7719,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -7792,7 +8019,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -7842,6 +8085,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -9042,6 +9301,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -9068,6 +9334,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -9324,6 +9599,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -9651,7 +9935,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -9704,7 +10004,23 @@
         "returns": "void"
       },
       {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenPressed",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -10386,6 +10702,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -10412,6 +10735,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -10668,6 +11000,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -11013,7 +11354,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -11063,6 +11420,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -11743,6 +12116,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -11769,6 +12149,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -12025,6 +12414,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -12379,7 +12777,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -12429,6 +12843,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -13093,6 +13523,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -13119,6 +13556,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -13382,6 +13828,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -13727,7 +14182,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -13777,6 +14248,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -14431,6 +14918,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -14457,6 +14951,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -14713,6 +15216,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -15040,7 +15552,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -15090,6 +15618,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -17630,6 +18174,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isGliding",
         "constructor": false,
         "static": false,
@@ -17642,6 +18193,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -17889,6 +18449,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -18171,7 +18740,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -18221,6 +18806,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -18449,6 +19050,13 @@
         "returns": "org.openpatch.scratch.Camera"
       },
       {
+        "name": "getClipboard",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "String"
+      },
+      {
         "name": "getColor",
         "constructor": false,
         "static": false,
@@ -18575,6 +19183,15 @@
         "name": "isMouseDown",
         "constructor": false,
         "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
         "parameters": [],
         "returns": "boolean"
       },
@@ -18694,6 +19311,34 @@
         "constructor": false,
         "static": false,
         "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "saveScreenshot",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String",
+          "Runnable"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "saveScreenshot",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setClipboard",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
         "returns": "void"
       },
       {
@@ -18831,6 +19476,16 @@
         "returns": "void"
       },
       {
+        "name": "usePensInWorld",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "int",
+          "int"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "waitSeconds",
         "constructor": false,
         "static": false,
@@ -18850,6 +19505,15 @@
       },
       {
         "name": "whenBackdropSwitches",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenCharacterTyped",
         "constructor": false,
         "static": false,
         "parameters": [
@@ -18886,6 +19550,15 @@
       },
       {
         "name": "whenMouseClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
         "constructor": false,
         "static": false,
         "parameters": [
@@ -19815,6 +20488,13 @@
         "returns": "void"
       },
       {
+        "name": "getClipboard",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "String"
+      },
+      {
         "name": "getFrameSmoothing",
         "constructor": false,
         "static": true,
@@ -19971,6 +20651,15 @@
         "constructor": false,
         "static": false,
         "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "setClipboard",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
         "returns": "void"
       },
       {
@@ -20963,6 +21652,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isGliding",
         "constructor": false,
         "static": false,
@@ -20975,6 +21671,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -21231,6 +21936,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -21567,7 +22281,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -21617,6 +22347,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -22351,6 +23097,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isGliding",
         "constructor": false,
         "static": false,
@@ -22363,6 +23116,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -22610,6 +23372,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -22901,7 +23672,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -22951,6 +23738,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -24151,6 +24954,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -24177,6 +24987,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -24433,6 +25252,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -24760,7 +25588,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -24813,7 +25657,23 @@
         "returns": "void"
       },
       {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenPressed",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -25495,6 +26355,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -25521,6 +26388,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -25777,6 +26653,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -26122,7 +27007,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -26172,6 +27073,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -26852,6 +27769,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -26878,6 +27802,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -27134,6 +28067,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -27488,7 +28430,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -27538,6 +28496,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -28202,6 +29176,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -28228,6 +29209,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -28491,6 +29481,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -28836,7 +29835,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -28886,6 +29901,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {
@@ -29540,6 +30571,13 @@
         "returns": "boolean"
       },
       {
+        "name": "isDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "boolean"
+      },
+      {
         "name": "isEnabled",
         "constructor": false,
         "static": false,
@@ -29566,6 +30604,15 @@
         "static": false,
         "parameters": [
           "org.openpatch.scratch.KeyCode"
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "isMouseDown",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
         ],
         "returns": "boolean"
       },
@@ -29822,6 +30869,15 @@
         "static": false,
         "parameters": [
           "double"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "setDraggable",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "boolean"
         ],
         "returns": "void"
       },
@@ -30149,7 +31205,23 @@
         "returns": "void"
       },
       {
+        "name": "whenCharacterTyped",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "String"
+        ],
+        "returns": "void"
+      },
+      {
         "name": "whenClicked",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "whenDropped",
         "constructor": false,
         "static": false,
         "parameters": [],
@@ -30199,6 +31271,22 @@
           "double",
           "double"
         ],
+        "returns": "void"
+      },
+      {
+        "name": "whenMouseReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [
+          "org.openpatch.scratch.MouseCode"
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "whenReleased",
+        "constructor": false,
+        "static": false,
+        "parameters": [],
         "returns": "void"
       },
       {

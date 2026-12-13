@@ -1021,6 +1021,36 @@ public class Stage {
         && b.y() <= a.y() + a.height() + 1 && a.y() <= b.y() + b.height() + 1;
   }
 
+  // ---- screenshots -----------------------------------------------------------------------
+
+  /**
+   * Saves the next frame drawn of this stage as a PNG file: everything the window shows of it,
+   * texts, shaders and the UI layer included (unlike {@link Pixels#of(Stage)}), at the stage's
+   * size whatever the size of the window. It works while the window is covered or minimised, and
+   * it never shows other windows. If this stage is not on screen, the picture is taken once it is.
+   * Missing folders are created. In a browser the PNG is downloaded under the path's file name.
+   *
+   * @param path where to write the file; it should end in .png
+   *
+   * @example.files StageSaveScreenshot.java
+   */
+  public void saveScreenshot(String path) {
+    this.saveScreenshot(path, null);
+  }
+
+  /**
+   * Saves the next frame drawn of this stage as a PNG file, as {@link #saveScreenshot(String)}
+   * does, and then runs {@code done}, e.g. to show the next screen of a tour through the game.
+   *
+   * @param path where to write the file; it should end in .png
+   * @param done runs once the file is written, at the start of a tick
+   *
+   * @example.files StageSaveScreenshot.java
+   */
+  public void saveScreenshot(String path, Runnable done) {
+    Game.current().requestScreenshot(new Game.Screenshot(this.id, java.nio.file.Path.of(path), done));
+  }
+
   // ---- events --------------------------------------------------------------------------
 
   /**

@@ -663,6 +663,32 @@ class SceneTest {
   }
 
   @Test
+  void aScreenshotWaitsForItsStagesFrameAndIsWrittenOnTheGameThread(
+      @org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+    Stage other = new Stage();
+    java.nio.file.Path file = dir.resolve("shots/menu.png");
+    List<Thread> doneOn = new ArrayList<>();
+    this.stage.saveScreenshot(file.toString(), () -> doneOn.add(Thread.currentThread()));
+    int id = this.game.drawList().stageId();
+    // the window draws another stage first: nothing for it
+    assertTrue(this.game.takeScreenshots(id + 1000).isEmpty());
+    List<Game.Screenshot> shots = this.game.takeScreenshots(id);
+    assertEquals(1, shots.size());
+    assertTrue(this.game.takeScreenshots(id).isEmpty(), "taken once");
+    int[] red = new int[480 * 360];
+    java.util.Arrays.fill(red, 0xffff0000);
+    this.game.screenshotTaken(shots.get(0), 480, 360, red);
+    assertFalse(java.nio.file.Files.exists(file), "written at the next tick");
+    this.game.runTicks(1);
+    assertEquals(List.of(this.game.getGameThread()), doneOn);
+    Pixels saved = Pixels.of(file.toString());
+    assertEquals(480, saved.getWidth());
+    assertEquals(0xffff0000, saved.getArgb(10, 10));
+    other.saveScreenshot(dir.resolve("other.png").toString());
+    assertTrue(this.game.takeScreenshots(id).isEmpty(), "another stage's screenshot waits for that stage");
+  }
+
+  @Test
   void pixelsCanBeSavedAndReadBack(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
     Pen pen = new Pen();
     this.stage.add(pen);

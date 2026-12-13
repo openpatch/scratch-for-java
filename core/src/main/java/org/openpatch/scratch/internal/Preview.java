@@ -28,7 +28,9 @@ import org.openpatch.scratch.internal.platform.Platform;
  *       fields {@code -Dscratch4j.preview.omit=a,b} are left out of the picture.
  *   <li>{@code -Dscratch4j.capture=<folder>}: the first frame of every stage into
  *       {@code <folder>/<StageClass>/} while the program keeps running
- *       ({@code -Dscratch4j.capture.omit=Stage:a,b;Other:c}).
+ *       ({@code -Dscratch4j.capture.omit=Stage:a,b;Other:c}); with
+ *       {@code -Dscratch4j.capture.after=<ticks>} that many ticks after the stage is first shown,
+ *       for a screen whose sprites fly in.
  * </ul>
  *
  * <p>The description is made on the game thread (it reads the stage's fields); the picture is
@@ -42,6 +44,9 @@ public final class Preview {
   private static final Set<String> OMIT = names(System.getProperty("scratch4j.preview.omit"));
   private static final String CAPTURE = System.getProperty("scratch4j.capture");
   private static final Map<String, Set<String>> CAPTURE_OMIT = omitByStage(System.getProperty("scratch4j.capture.omit"));
+  private static final long CAPTURE_AFTER = ticks(System.getProperty("scratch4j.capture.after"));
+  /** Capture: the tick each stage was first seen, to wait {@link #CAPTURE_AFTER} ticks from. */
+  private static final Map<Integer, Long> firstSeen = Collections.synchronizedMap(new java.util.HashMap<>());
 
   /** A picture to take: where, and the description to write next to it. */
   public record Shot(int stageId, Path folder, String json, boolean thenExit) {}
@@ -60,6 +65,18 @@ public final class Preview {
 
   public static boolean isCapture() {
     return CAPTURE != null && !CAPTURE.isBlank();
+  }
+
+  private static long ticks(String value) {
+    if (value == null || value.isBlank()) {
+      return 0;
+    }
+    try {
+      return Math.max(0, Long.parseLong(value.strip()));
+    } catch (NumberFormatException e) {
+      System.err.println("Scratch for Java: scratch4j.capture.after wants a number of ticks, not " + value);
+      return 0;
+    }
   }
 
   /** Window thread, once: a preview that never gets a stage still ends, with a message for Studio. */
@@ -103,9 +120,16 @@ public final class Preview {
       return;
     }
     int id = stageId(game);
-    if (!described.add(id)) {
+    if (described.contains(id)) {
       return;
     }
+    if (!isPreview() && CAPTURE_AFTER > 0) {
+      Long first = firstSeen.putIfAbsent(id, game.getTickCount());
+      if (first == null || game.getTickCount() - first < CAPTURE_AFTER) {
+        return;
+      }
+    }
+    described.add(id);
     Set<String> omit = isPreview() ? OMIT : CAPTURE_OMIT.getOrDefault(name, Set.of());
     Map<Sprite, String> fields = fieldsOf(stage);
     List<Sprite> sprites = Game.spritesOf(stage);
