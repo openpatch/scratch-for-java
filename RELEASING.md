@@ -1,22 +1,26 @@
 # Releasing
 
-A release spans three repositories, in this order:
+Prepare both PRs in **scratch-for-java**. Merge and release **online-ide**
+first, update **hyperbook** and wait for npm, then merge the library release.
+The browser runtime can be built from the generated files before Maven Central
+publishes the library. This order lets the docs deploy with the new IDE.
 
-1. **scratch-for-java** (this repo) — Maven Central + a GitHub release with the
-   fat jar, the NRW jar and the catalogs zip.
-2. **online-ide** — the browser runtime, published as an embedded build to
-   `https://cdn.openpatch.org/onlineide/<tag>/`.
-3. **hyperbook** — pins the online-ide tag in `packages/markdown/ide-releases.json`
-   and is published to npm.
+## One-time setup for automatic sync PRs
 
-The docs site (scratch4j.openpatch.org) builds with `hyperbook@latest`, so it
-picks up the new IDE the next time the Documentation workflow runs.
+In scratch-for-java, add the Actions secret `ONLINE_IDE_TOKEN`. Use a fine-grained
+GitHub token restricted to `openpatch/online-ide` with **Contents** and **Pull
+requests** set to **Read and write**. The workflow uses it only to update the
+`scratch-for-java-sync` branch and PR. Keep hand-written runtime changes on
+a separate branch because the next bump can replace the generated branch.
+Without the secret, Version Bump provides a patch instead.
 
-Steps 2 and 3 do not depend on step 1 being on Maven Central: the browser runtime
-is synced from the release branch, not from Central. Do them *before* merging the
-release PR, so the docs deploy that follows the merge already uses the new IDE.
-(If the release PR is merged first, re-run the Documentation workflow from the
-Actions tab — it has a `workflow_dispatch` trigger.)
+## Before the release: browser support in online-ide main
+
+Version Bump generates the sync from online-ide **main**. Land hand-written
+browser runtime for new API (a separate online-ide PR, with its probes) before
+the changeset reaches scratch-for-java main, or run Version Bump again once it
+has. The run summary and the release PR list every API group still awaiting
+browser support.
 
 ## 1. Prepare the changeset
 
@@ -35,18 +39,33 @@ Push or merge to `main` with the changeset. The Version Bump workflow bumps ever
 module in lockstep, regenerates the compatibility artifacts and catalogs
 (`compatibility/browser-policy.json` included), and opens the "Release vX.Y.Z" PR.
 
+GitHub starts no workflows for a PR that a workflow opened, so the release PR
+shows no checks. Close and reopen it to run them. The Release workflow validates
+again before it deploys either way.
+
 ## 3. Synchronize online-ide
 
-From the release branch:
+Follow the link in the release PR or Version Bump run summary. Review the
+library's browser policy and API inventory alongside the generated IDE changes.
+
+- **PR link** — wait for online-ide CI and merge the companion PR.
+- **Patch link** — download and unzip the artifact. On a fresh branch from
+  online-ide main, run `git apply /path/to/online-ide.patch`, commit the changes
+  and open a PR. Wait for CI and merge it. Check the workflow log if you
+  expected an automatic PR.
+- **Already current** — no sync commit is needed.
+
+If main has moved or the patch has expired, run Version Bump again on
+scratch-for-java main with the changeset still present. To sync locally instead,
+run the following from the library release branch and review both checkouts:
 
 ```bash
 scripts/sync-online-ide.sh /path/to/online-ide
 ```
 
-The script runs `scripts/reference-docs.sh`, writes the compatibility
-contract, the catalogs, the probes and the assets into the online-ide checkout,
-and then verifies with `--check` that everything is current. Commit and push the
-changes in online-ide, then run its tests:
+This regenerates and checks the contract, catalogs, probes, parity fixture and
+assets. It also refreshes the library's API inventory from the IDE. To run the
+IDE checks locally:
 
 ```bash
 cd /path/to/online-ide
@@ -56,17 +75,24 @@ npm run browser:install -- --with-deps
 npm run test:browser
 ```
 
-CI re-runs these checks on every push to `main` and in the release PR's
-validation, so a stale online-ide checkout fails the release.
+The Release workflow checks online-ide main again before deploying to Maven
+Central. If that check fails, finish the sync and rerun validation.
+
+From the moment the sync PR is merged until the release PR is, online-ide main
+is ahead of scratch-for-java main, so the browser check of every other
+scratch-for-java PR and push fails. Merge nothing else to scratch-for-java main
+in between; the checks pass again once the release is merged (re-run them).
 
 ## 4. Release online-ide
 
-The embedded build publishes itself when a GitHub release is created. Tag `main`
+The embedded build publishes itself when a GitHub release is created. Tag the updated `main`
 with the package version and the next `-hyperbook.<build>` number, then create
 the release:
 
 ```bash
 cd /path/to/online-ide
+git switch main
+git pull --ff-only origin main
 version=$(node -p "require('./package.json').version")
 build=$(( $(git ls-remote --tags origin 'v*-hyperbook.*' | grep -o 'hyperbook\.[0-9]*' | sort -t. -k2 -n | tail -1 | cut -d. -f2) + 1 ))
 tag="v$version-hyperbook.$build"

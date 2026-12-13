@@ -173,6 +173,9 @@ Releases are changeset-driven (see `.changeset/README.md`):
    would put a release note in front of readers about something they cannot see from the library.
 2. Merging to `main` triggers `.github/workflows/version.yml`, which bumps the version of every module
    (`mvn versions:set`, all poms in lockstep) and opens a version-bump PR (updates `CHANGELOG.md` too).
+   It also runs `scripts/sync-online-ide.sh` against online-ide main and opens a sync PR there (or
+   attaches a patch); that one is merged and released first (`RELEASING.md`). New API needs its
+   browser runtime in online-ide main before this, or it is released as awaiting browser support.
 3. Merging that PR triggers `.github/workflows/release.yml`, which publishes to Maven Central and
    creates a GitHub release with the fat jars (`-all`, `-nrw-all`) and Javadocs.
 

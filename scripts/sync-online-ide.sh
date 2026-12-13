@@ -2,7 +2,7 @@
 #
 # Synchronizes the browser compatibility artifacts and the release catalogs into an
 # online-ide checkout, then verifies that the checkout is current. Run it from the
-# release branch (see RELEASING.md); the Version Bump PR asks for it.
+# release branch (see RELEASING.md); Version Bump also runs this in CI.
 #
 #   ./scripts/sync-online-ide.sh              use the sibling ../online-ide checkout
 #   ./scripts/sync-online-ide.sh /path/to/ide  use an explicit checkout
@@ -20,9 +20,11 @@ if [ ! -f "$online_ide/package.json" ]; then
     exit 1
 fi
 
+online_ide="$(cd "$online_ide" && pwd)"
 cd "$root"
 ./scripts/reference-docs.sh
 python3 scripts/browser-compatibility.py --online-ide "$online_ide"
+python3 scripts/parity-fixture.py --online-ide "$online_ide"
 python3 scripts/release-catalogs.py --online-ide "$online_ide"
 python3 scripts/browser-compatibility.py --check --online-ide "$online_ide"
 python3 scripts/parity-fixture.py --check --strict --online-ide "$online_ide"
