@@ -146,6 +146,29 @@ public class Tile extends Sprite {
 }
 ```
 
+## Copy and paste
+
+`setClipboard(text)` copies text for the player to paste somewhere else, and
+`getClipboard()` gives the text the player copied, `""` if there is none. Both
+are on the stage and the window. Players can also paste into the answer of
+`ask` with Ctrl+V (Cmd+V on a Mac).
+
+```java
+public class LevelStage extends Stage {
+  public void whenKeyPressed(KeyCode key) {
+    if (key == KeyCode.C) {
+      this.setClipboard("LEVEL-7");
+    } else if (key == KeyCode.V) {
+      this.display("Pasted: " + this.getClipboard());
+    }
+  }
+}
+```
+
+In a browser, a page may only read what the player pastes into it:
+`getClipboard()` gives the text pasted last (Ctrl+V or Cmd+V) or copied by the
+game, and copying works right after a click or key press.
+
 ## Game controllers
 
 Plug in a controller and press a button, then the game finds it. The names are

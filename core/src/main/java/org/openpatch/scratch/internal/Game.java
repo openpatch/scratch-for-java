@@ -75,6 +75,20 @@ public final class Game {
   private final Queue<InputEvent> events = new ConcurrentLinkedQueue<>();
   private volatile long makingStageSince;
   private final Queue<Runnable> tasks = new ConcurrentLinkedQueue<>();
+  // without a window (headless, tests) the clipboard is the program's own
+  private volatile Clipboard clipboard = new Clipboard() {
+    private volatile String text = "";
+
+    @Override
+    public void set(String text) {
+      this.text = text;
+    }
+
+    @Override
+    public String get() {
+      return this.text;
+    }
+  };
   private final List<Consumer<LearnerError>> errorListeners = new CopyOnWriteArrayList<>();
   // presses that happened on the current stage: only these get a release
   private final Set<KeyCode> keysPressedHere = EnumSet.noneOf(KeyCode.class);
@@ -545,6 +559,30 @@ public final class Game {
   public int drawListStageId() {
     Stage stage = this.stage;
     return stage == null ? 0 : scene().id(stage);
+  }
+
+  /** Where copied text goes: the system's clipboard through the window. */
+  public interface Clipboard {
+    void set(String text);
+
+    /** The clipboard's text, "" when it is empty or holds something else. */
+    String get();
+  }
+
+  /** The window's clipboard from now on, instead of one inside the program. */
+  public void useClipboard(Clipboard clipboard) {
+    this.clipboard = clipboard;
+  }
+
+  /** Puts text on the clipboard; any thread. */
+  public void setClipboard(String text) {
+    this.clipboard.set(text == null ? "" : text);
+  }
+
+  /** The clipboard's text, "" when it is empty or holds something else; any thread. */
+  public String getClipboard() {
+    String text = this.clipboard.get();
+    return text == null ? "" : text;
   }
 
   /** The keyboard and mouse as the game thread sees them in this tick. */

@@ -426,6 +426,34 @@ public class Window {
     return this.host.isFullScreen();
   }
 
+  // ---- clipboard ------------------------------------------------------------------------
+
+  /**
+   * Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or
+   * a score. In a browser this only works right after a click or key press, which a "Copy" button
+   * has.
+   *
+   * @param text the text to copy
+   *
+   * @example.files WindowClipboard.java
+   */
+  public void setClipboard(String text) {
+    this.game.setClipboard(text);
+  }
+
+  /**
+   * The text on the clipboard, e.g. a level code the player copied somewhere else. In a browser a
+   * page may only read what the player pastes into it: there it is the text pasted last
+   * (Ctrl+V or Cmd+V) or copied by the game.
+   *
+   * @return the clipboard's text, "" when it is empty or holds no text
+   *
+   * @example.files WindowClipboard.java
+   */
+  public String getClipboard() {
+    return this.game.getClipboard();
+  }
+
   // ---- music and volume ---------------------------------------------------------------
 
   /**

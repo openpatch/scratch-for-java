@@ -93,6 +93,12 @@ public interface Display {
 
   void destroyCursor(long cursor);
 
+  /** Puts text on the system's clipboard. */
+  void setClipboard(String text);
+
+  /** The clipboard's text, or null when it is empty or holds something else. */
+  String getClipboard();
+
   /** The keyboard layout's name for a letter or digit key, lower case, or null. */
   String keyName(int key, int scancode);
 

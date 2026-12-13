@@ -71,6 +71,35 @@ class TimerAndAskTest {
   }
 
   @Test
+  void copiedTextComesBackFromTheClipboard() {
+    assertEquals("", this.stage.getClipboard(), "empty at first");
+    this.stage.setClipboard("SEED-4711");
+    assertEquals("SEED-4711", this.stage.getClipboard());
+    this.stage.setClipboard(null);
+    assertEquals("", this.stage.getClipboard());
+  }
+
+  @Test
+  void ctrlOrCmdVPastesIntoTheAnswerAsOneLine() {
+    this.stage.setClipboard("  level\r\n  42 \n");
+    this.stage.ask("Code?");
+    this.game.post(new InputEvent.Typed('>'));
+    this.game.post(new InputEvent.Key(KeyCode.V, true)); // V alone types, it does not paste
+    this.game.post(new InputEvent.Key(KeyCode.V, false));
+    this.game.post(new InputEvent.Key(KeyCode.CTRL, true));
+    this.game.post(new InputEvent.Key(KeyCode.V, true));
+    this.game.post(new InputEvent.Key(KeyCode.V, false));
+    this.game.post(new InputEvent.Key(KeyCode.CTRL, false));
+    this.game.post(new InputEvent.Key(KeyCode.META, true)); // Cmd on a Mac
+    this.game.post(new InputEvent.Key(KeyCode.V, true));
+    this.game.post(new InputEvent.Key(KeyCode.V, false));
+    this.game.post(new InputEvent.Key(KeyCode.META, false));
+    this.game.post(new InputEvent.Key(KeyCode.ENTER, true));
+    this.game.runTicks(1);
+    assertEquals(">level 42level 42", this.stage.getAnswer());
+  }
+
+  @Test
   void anAnswerIsTypedAndFinishedWithEnter() {
     List<KeyCode> spriteKeys = new ArrayList<>();
     Sprite s = new Sprite("red", SceneTest.RED) {

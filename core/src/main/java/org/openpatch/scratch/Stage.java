@@ -1309,6 +1309,33 @@ public class Stage {
     return this.answer;
   }
 
+  /**
+   * Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or
+   * a score. In a browser this only works right after a click or key press, which a "Copy" button
+   * has.
+   *
+   * @param text the text to copy
+   *
+   * @example.files StageClipboard.java
+   */
+  public void setClipboard(String text) {
+    Game.current().setClipboard(text);
+  }
+
+  /**
+   * The text on the clipboard, e.g. a level code the player copied somewhere else. Players can
+   * also paste into the answer of {@link #ask(String)} with Ctrl+V (Cmd+V on a Mac). In a browser
+   * a page may only read what the player pastes into it: there it is the text pasted last or
+   * copied by the game.
+   *
+   * @return the clipboard's text, "" when it is empty or holds no text
+   *
+   * @example.files StageClipboard.java
+   */
+  public String getClipboard() {
+    return Game.current().getClipboard();
+  }
+
   /** Keys and characters while a question is open. */
   private void typeIntoAnswer(InputEvent event) {
     if (event instanceof InputEvent.Typed t) {
@@ -1322,6 +1349,9 @@ public class Stage {
         this.typed.setLength(this.typed.offsetByCodePoints(this.typed.length(), -1));
       } else if (k.key() == KeyCode.ENTER) {
         this.submitAnswer();
+      } else if (k.key() == KeyCode.V && (this.isKeyPressed(KeyCode.CTRL) || this.isKeyPressed(KeyCode.META))) {
+        // pasted: an answer is one line
+        this.typed.append(Game.current().getClipboard().replaceAll("\\s*[\\r\\n]+\\s*", " ").strip());
       }
     }
   }

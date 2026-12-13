@@ -301,6 +301,16 @@ final class GlfwDisplay implements Display {
   }
 
   @Override
+  public void setClipboard(String text) {
+    glfwSetClipboardString(this.handle, text);
+  }
+
+  @Override
+  public String getClipboard() {
+    return glfwGetClipboardString(this.handle);
+  }
+
+  @Override
   public String keyName(int key, int scancode) {
     return glfwGetKeyName(key, scancode);
   }

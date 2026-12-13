@@ -68,6 +68,11 @@ public final class WindowHost {
   private boolean vsyncNeedsFocus;
   private Image cursorImage;
   private long cursor;
+  /** Clipboard work other threads asked for; the window thread does it between frames. */
+  private final java.util.Queue<Runnable> clipboardTasks = new java.util.concurrent.ConcurrentLinkedQueue<>();
+  private volatile Thread windowThread;
+  /** How long getClipboard waits for the window thread before it gives up with "". */
+  private static final long CLIPBOARD_MILLIS = 500;
 
   private WindowHost(Game game, Window window, Settings settings) {
     this.game = game;
@@ -81,6 +86,7 @@ public final class WindowHost {
   public static WindowHost start(Game game, Window window, Settings settings) {
     WindowHost host = new WindowHost(game, window, settings);
     game.onExit(window::whenExits);
+    game.useClipboard(host.new WindowClipboard());
     host.display.start(host::run);
     return host;
   }
@@ -94,6 +100,7 @@ public final class WindowHost {
   // ---- the window thread --------------------------------------------------------------------
 
   private void run() {
+    this.windowThread = Thread.currentThread();
     try {
       this.open();
     } catch (Throwable t) {
@@ -192,6 +199,7 @@ public final class WindowHost {
     int swaps = 0, fastSwaps = 0;
     while (!this.display.shouldClose() && !this.closeRequested) {
       this.display.pollEvents();
+      this.doClipboardTasks();
       int request = this.fullScreenRequest.getAndSet(-1);
       if (request >= 0 && (request == 1) != this.fullScreen) {
         this.toggleFullScreen();
@@ -306,6 +314,7 @@ public final class WindowHost {
 
   private void pollWhileWaiting() {
     this.display.pollEvents();
+    this.doClipboardTasks(); // the game thread may be waiting for the clipboard's text
     if (this.display.shouldClose()) {
       this.loop.close();
       return;
@@ -512,6 +521,54 @@ public final class WindowHost {
     double left = Math.floor((framebuffer[0] - sw * scale) / 2), top = Math.floor((framebuffer[1] - sh * scale) / 2);
     double sx = (x * toFb - left) / scale - sw / 2.0, sy = sh / 2.0 - (y * toFb - top) / scale;
     return new double[] {sx, sy};
+  }
+
+  // ---- clipboard ------------------------------------------------------------------------------
+
+  /**
+   * The system's clipboard, which the platform only lets the window thread use: other threads
+   * hand it their work and, to read it, wait a moment for the answer.
+   */
+  private final class WindowClipboard implements Game.Clipboard {
+
+    @Override
+    public void set(String text) {
+      WindowHost.this.onWindowThread(() -> WindowHost.this.display.setClipboard(text));
+    }
+
+    @Override
+    public String get() {
+      if (Thread.currentThread() == WindowHost.this.windowThread) {
+        return WindowHost.this.windowOpen ? WindowHost.this.display.getClipboard() : "";
+      }
+      java.util.concurrent.BlockingQueue<String[]> answer = new java.util.concurrent.ArrayBlockingQueue<>(1);
+      WindowHost.this.onWindowThread(() -> answer.add(new String[] {WindowHost.this.display.getClipboard()}));
+      try {
+        String[] text = answer.poll(CLIPBOARD_MILLIS, java.util.concurrent.TimeUnit.MILLISECONDS);
+        return text == null ? "" : text[0];
+      } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        return "";
+      }
+    }
+  }
+
+  private void onWindowThread(Runnable task) {
+    if (Thread.currentThread() == this.windowThread && this.windowOpen) {
+      task.run();
+    } else {
+      this.clipboardTasks.add(task);
+    }
+  }
+
+  private void doClipboardTasks() {
+    for (Runnable task; (task = this.clipboardTasks.poll()) != null; ) {
+      try {
+        task.run();
+      } catch (RuntimeException e) {
+        // a clipboard the system will not give is no reason to end the game
+      }
+    }
   }
 
   /**

@@ -29,7 +29,7 @@
   ],
   "referenceValidation": {
     "flavor": "standard",
-    "examples": 390,
+    "examples": 394,
     "knownUnsupportedExamples": 0
   },
   "members": [
@@ -8988,6 +8988,42 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Stage/getClipboard",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "getClipboard",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.lang.String",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "The text on the clipboard, e.g. a level code the player copied somewhere else. Players can\nalso paste into the answer of [ask(String)](ask) with Ctrl+V (Cmd+V on a Mac). In a browser\na page may only read what the player pastes into it: there it is the text pasted last or\ncopied by the game.",
+          "returnDescription": "the clipboard's text, \"\" when it is empty or holds no text",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "getClipboard",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.lang.String",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "The text on the clipboard, e.g. a level code the player copied somewhere else. Players can\nalso paste into the answer of [ask(String)](ask) with Ctrl+V (Cmd+V on a Mac). In a browser\na page may only read what the player pastes into it: there it is the text pasted last or\ncopied by the game.",
+          "returnDescription": "the clipboard's text, \"\" when it is empty or holds no text",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
+    },
+    {
       "id": "Stage/getColor",
       "owner": "org.openpatch.scratch.Stage",
       "signatures": [
@@ -9774,6 +9810,54 @@
       "status": "implemented",
       "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
+    },
+    {
+      "id": "Stage/setClipboard",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "setClipboard",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the text to copy"
+          ],
+          "description": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "setClipboard",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the text to copy"
+          ],
+          "description": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Stage/setColor",
@@ -12877,6 +12961,42 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Window/getClipboard",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "getClipboard",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.lang.String",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "The text on the clipboard, e.g. a level code the player copied somewhere else. In a browser a\npage may only read what the player pastes into it: there it is the text pasted last\n(Ctrl+V or Cmd+V) or copied by the game.",
+          "returnDescription": "the clipboard's text, \"\" when it is empty or holds no text",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "getClipboard",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.lang.String",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "The text on the clipboard, e.g. a level code the player copied somewhere else. In a browser a\npage may only read what the player pastes into it: there it is the text pasted last\n(Ctrl+V or Cmd+V) or copied by the game.",
+          "returnDescription": "the clipboard's text, \"\" when it is empty or holds no text",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
+    },
+    {
       "id": "Window/getFrameSmoothing",
       "owner": "org.openpatch.scratch.Window",
       "signatures": [
@@ -13365,6 +13485,54 @@
       "status": "implemented",
       "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
+    },
+    {
+      "id": "Window/setClipboard",
+      "owner": "org.openpatch.scratch.Window",
+      "signatures": [
+        {
+          "name": "setClipboard",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the text to copy"
+          ],
+          "description": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "setClipboard",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the text to copy"
+          ],
+          "description": "Copies text to the clipboard, for the player to paste somewhere else: a level code, a seed or\na score. In a browser this only works right after a click or key press, which a \"Copy\" button\nhas.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Window/setDebug",

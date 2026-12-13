@@ -330,6 +330,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Stage/getAll](/reference/Stage/getAll) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getAnswer](/reference/Stage/getAnswer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getCamera](/reference/Stage/getCamera) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/getClipboard](/reference/Stage/getClipboard) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Stage/getColor](/reference/Stage/getColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getColorEffect](/reference/Stage/getColorEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getCurrentBackdropIndex](/reference/Stage/getCurrentBackdropIndex) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -359,6 +360,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Stage/remove](/reference/Stage/remove) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/removeAll](/reference/Stage/removeAll) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/run](/reference/Stage/run) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/setClipboard](/reference/Stage/setClipboard) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Stage/setColor](/reference/Stage/setColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/setColorEffect](/reference/Stage/setColorEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/setCursor](/reference/Stage/setCursor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -464,6 +466,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Window/constructor](/reference/Window/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/debug](/reference/Window/debug) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/exit](/reference/Window/exit) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Window/getClipboard](/reference/Window/getClipboard) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Window/getFrameSmoothing](/reference/Window/getFrameSmoothing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/getGameSpeed](/reference/Window/getGameSpeed) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/getHeight](/reference/Window/getHeight) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -485,6 +488,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Window/pause](/reference/Window/pause) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/playMusic](/reference/Window/playMusic) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/resume](/reference/Window/resume) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Window/setClipboard](/reference/Window/setClipboard) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Window/setDebug](/reference/Window/setDebug) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Window/setFullScreen](/reference/Window/setFullScreen) | desktop-only | A page may only enter fullscreen right after a click or key press, and learner code runs later; this only reports a limitation. isFullScreen() works and reports the output panel's fullscreen. |
 | [Window/setGameSpeed](/reference/Window/setGameSpeed) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |

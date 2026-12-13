@@ -165,6 +165,16 @@ final class CanvasDisplay implements Display {
   }
 
   @Override
+  public void setClipboard(String text) {
+    writeClipboard(text);
+  }
+
+  @Override
+  public String getClipboard() {
+    return readClipboard();
+  }
+
+  @Override
   public String keyName(int key, int scancode) {
     return keyName(key);
   }
@@ -213,6 +223,12 @@ final class CanvasDisplay implements Display {
 
   @JSBody(params = "i", script = "return S4J.glfw.event(i);")
   private static native double event(int i);
+
+  @JSBody(params = "text", script = "S4J.glfw.setClipboard(text);")
+  private static native void writeClipboard(String text);
+
+  @JSBody(script = "return S4J.glfw.getClipboard();")
+  private static native String readClipboard();
 
   @JSBody(params = "key", script = "return S4J.glfw.keyName(key);")
   private static native String keyName(int key);

@@ -147,6 +147,29 @@ public class Tile extends Sprite {
 }
 ```
 
+## Kopieren und Einfügen
+
+`setClipboard(text)` kopiert Text, den man woanders einfügen kann, und
+`getClipboard()` gibt den Text, den man kopiert hat, `""` wenn keiner da ist.
+Beide gibt es auf der Bühne und im Fenster. In die Antwort auf `ask` kann man
+mit Strg+V (Cmd+V auf einem Mac) einfügen.
+
+```java
+public class LevelStage extends Stage {
+  public void whenKeyPressed(KeyCode key) {
+    if (key == KeyCode.C) {
+      this.setClipboard("LEVEL-7");
+    } else if (key == KeyCode.V) {
+      this.display("Eingefügt: " + this.getClipboard());
+    }
+  }
+}
+```
+
+Im Browser darf eine Seite nur lesen, was man in sie einfügt: `getClipboard()`
+gibt den zuletzt eingefügten Text (Strg+V oder Cmd+V) oder den, den das Spiel
+kopiert hat, und kopieren klappt direkt nach einem Klick oder Tastendruck.
+
 ## Controller
 
 Schließ einen Controller an und drücke eine Taste darauf. Dann findet das Spiel

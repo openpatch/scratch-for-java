@@ -177,6 +177,13 @@ const S4J = (() => {
     events.push([3, x, y, 0, 0, 0], [4, button(e.button), 0, mods(e), 0, 0]);
   });
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  // a page may only read the clipboard when the player pastes: the game gets the text pasted
+  // last (Ctrl+V or Cmd+V), or what it copied itself
+  let clipboard = "";
+  window.addEventListener("paste", (e) => {
+    const text = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
+    if (text) clipboard = text;
+  });
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
     const steps = e.deltaMode === 0 ? e.deltaY / 100 : e.deltaMode === 1 ? e.deltaY / 3 : e.deltaY;
@@ -205,6 +212,12 @@ const S4J = (() => {
     nextEvent: () => { current = events.shift() || null; return current ? current[0] : 0; },
     event: (i) => current[i],
     keyName: (k) => keyNames[k] || null,
+    setClipboard: (text) => {
+      clipboard = text;
+      // needs a recent click or key press, which a game's "Copy" button has
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+    },
+    getClipboard: () => clipboard || null,
     windowWidth: () => canvas.clientWidth,
     windowHeight: () => canvas.clientHeight,
     framebufferWidth: () => canvas.width,
