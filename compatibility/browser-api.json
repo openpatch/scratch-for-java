@@ -2138,7 +2138,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@113 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -2352,18 +2352,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@111 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@111 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@112 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@112 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -3327,7 +3327,7 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@110 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
         "returns": "int"
       },
@@ -3371,9 +3371,9 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@109 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@109 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getAll",
@@ -5570,7 +5570,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@113 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -5816,18 +5816,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@111 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@111 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@112 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@112 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -7045,7 +7045,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@113 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -7268,18 +7268,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@111 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@111 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@112 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@112 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -8373,9 +8373,9 @@
         "parameters": [
           "String",
           "String",
-          "Class<T@89>"
+          "Class<T>"
         ],
-        "returns": "org.openpatch.scratch.save.SaveData<T@89>"
+        "returns": "org.openpatch.scratch.save.SaveData<T>"
       },
       {
         "name": "getLocation",
@@ -8389,16 +8389,16 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "java.util.function.Supplier<? extends T@89>"
+          "java.util.function.Supplier<? extends T>"
         ],
-        "returns": "T@89"
+        "returns": "T"
       },
       {
         "name": "save",
         "constructor": false,
         "static": false,
         "parameters": [
-          "T@89"
+          "T"
         ],
         "returns": "void"
       }
@@ -8888,7 +8888,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@113 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -9125,18 +9125,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@111 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@111 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@112 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@112 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -10275,7 +10275,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@113 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -10526,18 +10526,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@111 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@111 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@112 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@112 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -11689,7 +11689,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@113 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -11933,18 +11933,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@111 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@111 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@112 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@112 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -13110,7 +13110,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@113 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -13347,18 +13347,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@111 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@111 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@112 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@112 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -14505,7 +14505,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@113 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -14742,18 +14742,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@111 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@111 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@112 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "List<T@112 extends org.openpatch.scratch.Sprite>"
+        "returns": "List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -17791,7 +17791,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@232 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -18005,18 +18005,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@230 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@230 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@231 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@231 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -18980,7 +18980,7 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@229 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
         "returns": "int"
       },
@@ -19024,9 +19024,9 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@228 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@228 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getAll",
@@ -21223,7 +21223,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@232 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -21469,18 +21469,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@230 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@230 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@231 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@231 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -22698,7 +22698,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@232 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -22921,18 +22921,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@230 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@230 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@231 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@231 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -24026,9 +24026,9 @@
         "parameters": [
           "String",
           "String",
-          "Class<T@202>"
+          "Class<T>"
         ],
-        "returns": "org.openpatch.scratch.save.SaveData<T@202>"
+        "returns": "org.openpatch.scratch.save.SaveData<T>"
       },
       {
         "name": "getLocation",
@@ -24042,16 +24042,16 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "java.util.function.Supplier<? extends T@202>"
+          "java.util.function.Supplier<? extends T>"
         ],
-        "returns": "T@202"
+        "returns": "T"
       },
       {
         "name": "save",
         "constructor": false,
         "static": false,
         "parameters": [
-          "T@202"
+          "T"
         ],
         "returns": "void"
       }
@@ -24541,7 +24541,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@232 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -24778,18 +24778,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@230 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@230 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@231 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@231 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -25928,7 +25928,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@232 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -26179,18 +26179,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@230 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@230 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@231 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@231 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -27342,7 +27342,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@232 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -27586,18 +27586,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@230 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@230 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@231 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@231 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -28763,7 +28763,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@232 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -29000,18 +29000,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@230 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@230 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@231 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@231 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
@@ -30158,7 +30158,7 @@
         "constructor": false,
         "static": false,
         "parameters": [],
-        "returns": "T@232 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "debug",
@@ -30395,18 +30395,18 @@
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@230 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "T@230 extends org.openpatch.scratch.Sprite"
+        "returns": "T extends org.openpatch.scratch.Sprite"
       },
       {
         "name": "getTouchingSprites",
         "constructor": false,
         "static": false,
         "parameters": [
-          "Class<T@231 extends org.openpatch.scratch.Sprite>"
+          "Class<T extends org.openpatch.scratch.Sprite>"
         ],
-        "returns": "nrw.List<T@231 extends org.openpatch.scratch.Sprite>"
+        "returns": "nrw.List<T extends org.openpatch.scratch.Sprite>"
       },
       {
         "name": "getTransparency",
