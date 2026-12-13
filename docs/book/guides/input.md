@@ -102,6 +102,50 @@ class Gem extends Sprite {
 
 :::
 
+## Drag and drop
+
+A sprite the player can move with the mouse, as with :scratchblock[set drag mode [draggable v]]:
+
+```java
+public class Card extends Sprite {
+  public Card() {
+    this.addCostume("gemBlue");
+    this.setDraggable(true);
+  }
+
+  public void whenDropped() {
+    this.say("Dropped at " + this.getX() + ", " + this.getY(), 1);
+  }
+}
+```
+
+For your own dragging, use `whenReleased()`: it is called when the button that
+clicked the sprite is let go, even if the pointer has left it meanwhile.
+`whenMouseReleased(MouseCode button)` is called for every release anywhere on
+the stage. In both, `getMouseX()` and `getMouseY()` are where the button was
+released.
+
+```java
+public class Tile extends Sprite {
+  private boolean dragging;
+
+  public void whenClicked() {
+    this.dragging = true;
+    this.goToFrontLayer();
+  }
+
+  public void run() {
+    if (this.dragging) {
+      this.goToMousePointer();
+    }
+  }
+
+  public void whenReleased() {
+    this.dragging = false;
+  }
+}
+```
+
 ## Game controllers
 
 Plug in a controller and press a button, then the game finds it. The names are

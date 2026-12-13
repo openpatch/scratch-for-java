@@ -120,6 +120,7 @@ Sekunde.
 | :scratchblock[(Antwort)] | `this.getAnswer()` |
 | :scratchblock[<Taste [Leertaste v] gedrückt?>] | `this.isKeyPressed(KeyCode.SPACE)` |
 | :scratchblock[<Maustaste gedrückt?>] | `this.isMouseDown()` |
+| :scratchblock[setze Ziehbarkeit auf [ziehbar v]] | `this.setDraggable(true);`, danach wird `whenDropped()` aufgerufen, wo sie losgelassen wird |
 | :scratchblock[(Maus x-Position)] :scratchblock[(Maus y-Position)] | `this.getMouseX()`, `this.getMouseY()` |
 | :scratchblock[(Stoppuhr)] | `this.getTimer().getSeconds()` |
 | :scratchblock[setze Stoppuhr zurück] | `this.getTimer().reset();`, danach ist `this.getTimer().after(30)` nach 30 Sekunden wahr |

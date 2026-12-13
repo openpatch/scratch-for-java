@@ -20,8 +20,23 @@ public final class Compositor {
   /** Something the compositor stacks: a costume on the screen, or a canvas. */
   public sealed interface Part permits Picture, CanvasPart {}
 
-  /** A layer's canvas, fixed on screen. */
-  public record CanvasPart(Canvas canvas) implements Part {}
+  /**
+   * A layer's canvas: fixed on screen, or lying in the world and seen through a camera at
+   * ({@code cameraX}, {@code cameraY}) with {@code zoom} (1 is 100%).
+   */
+  public record CanvasPart(Canvas canvas, boolean inWorld, double cameraX, double cameraY, double zoom)
+      implements Part {
+
+    /** A canvas fixed on screen. */
+    public CanvasPart(Canvas canvas) {
+      this(canvas, false, 0, 0, 1);
+    }
+
+    int sample(int px, int py, double x, double y) {
+      return this.inWorld ? this.canvas.at(x / this.zoom + this.cameraX, y / this.zoom + this.cameraY)
+          : this.canvas.atStagePixel(px, py);
+    }
+  }
 
   /**
    * A costume through an affine map from costume pixels (origin top left, y down) to screen
@@ -214,7 +229,7 @@ public final class Compositor {
     double r = 0, g = 0, b = 0, covered = 0;
     for (int i = parts.size() - 1; i >= 0 && covered < 0.999; i--) {
       Part part = parts.get(i);
-      int c = part instanceof Picture pic ? pic.sample(x, y) : ((CanvasPart) part).canvas().atStagePixel(px, py);
+      int c = part instanceof Picture pic ? pic.sample(x, y) : ((CanvasPart) part).sample(px, py, x, y);
       int alpha = c >>> 24;
       if (alpha == 0) {
         continue;

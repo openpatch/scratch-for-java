@@ -103,6 +103,50 @@ class Gem extends Sprite {
 
 :::
 
+## Ziehen und Ablegen
+
+Eine Figur, die man mit der Maus verschieben kann, wie mit :scratchblock[setze Ziehbarkeit auf [ziehbar v]]:
+
+```java
+public class Card extends Sprite {
+  public Card() {
+    this.addCostume("gemBlue");
+    this.setDraggable(true);
+  }
+
+  public void whenDropped() {
+    this.say("Abgelegt bei " + this.getX() + ", " + this.getY(), 1);
+  }
+}
+```
+
+Wer selbst ziehen will, nimmt `whenReleased()`: Es wird aufgerufen, wenn die
+Maustaste losgelassen wird, mit der die Figur angeklickt wurde, auch wenn der
+Mauszeiger sie inzwischen verlassen hat. `whenMouseReleased(MouseCode button)`
+wird bei jedem Loslassen irgendwo auf der Bühne aufgerufen. In beiden geben
+`getMouseX()` und `getMouseY()` an, wo losgelassen wurde.
+
+```java
+public class Tile extends Sprite {
+  private boolean dragging;
+
+  public void whenClicked() {
+    this.dragging = true;
+    this.goToFrontLayer();
+  }
+
+  public void run() {
+    if (this.dragging) {
+      this.goToMousePointer();
+    }
+  }
+
+  public void whenReleased() {
+    this.dragging = false;
+  }
+}
+```
+
 ## Controller
 
 Schließ einen Controller an und drücke eine Taste darauf. Dann findet das Spiel

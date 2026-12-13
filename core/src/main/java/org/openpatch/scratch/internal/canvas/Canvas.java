@@ -113,12 +113,30 @@ public final class Canvas {
     }
     double dx = bx - ax, dy = by - ay, length2 = dx * dx + dy * dy;
     int alpha = color >>> 24;
+    // Only the rim needs the exact distance: pixels well inside are fully covered and pixels
+    // outside are skipped, and each row only visits the stretch near the line (a diagonal's
+    // bounding box is mostly empty). The pixels drawn are the same as measuring every one.
+    double outside = (r + 0.5) * (r + 0.5) * (1 + 1e-9) + 1e-9;
+    double inside = r > 0.5 ? (r - 0.5) * (r - 0.5) * (1 - 1e-9) - 1e-9 : -1;
+    double length = Math.sqrt(length2);
+    boolean steep = Math.abs(dy) > 1e-6;
     for (int py = top; py <= bottom; py++) {
-      for (int px = left; px <= right; px++) {
-        double cx = px + 0.5 - ax, cy = py + 0.5 - ay;
+      double cy = py + 0.5 - ay;
+      int from = left, to = right;
+      if (steep) {
+        // pixels further than r + 0.5 from the infinite line are further from the segment too
+        double reach = (r + 1.5) * length / Math.abs(dy), mid = cy * dx / dy + ax - 0.5;
+        from = Math.max(left, (int) Math.floor(mid - reach));
+        to = Math.min(right, (int) Math.ceil(mid + reach));
+      }
+      for (int px = from; px <= to; px++) {
+        double cx = px + 0.5 - ax;
         double t = length2 == 0 ? 0 : Math.max(0, Math.min(1, (cx * dx + cy * dy) / length2));
-        double distance = Math.hypot(cx - t * dx, cy - t * dy);
-        double coverage = Math.max(0, Math.min(1, r + 0.5 - distance));
+        double ex = cx - t * dx, ey = cy - t * dy, distance2 = ex * ex + ey * ey;
+        if (distance2 > outside) {
+          continue;
+        }
+        double coverage = distance2 < inside ? 1 : Math.max(0, Math.min(1, r + 0.5 - Math.hypot(ex, ey)));
         if (coverage > 0) {
           int i = py * this.width + px;
           int a = (int) Math.round(alpha * coverage);

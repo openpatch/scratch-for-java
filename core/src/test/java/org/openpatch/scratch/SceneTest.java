@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openpatch.scratch.internal.Game;
 import org.openpatch.scratch.internal.draw.DrawList;
+import org.openpatch.scratch.internal.draw.LayerDraw;
 import org.openpatch.scratch.internal.draw.SpriteDraw;
 import org.openpatch.scratch.internal.input.InputEvent;
 
@@ -357,6 +358,91 @@ class SceneTest {
   }
 
   @Test
+  void aReleaseComesToEveryoneAtItsOwnPositionAndToTheSpriteThatWasClicked() {
+    List<String> events = new ArrayList<>();
+    Stage stage = new Stage() {
+      @Override
+      public void whenMouseReleased(MouseCode button) {
+        events.add("stage " + button + " at " + this.getMouseX() + "," + this.getMouseY());
+      }
+    };
+    class Card extends Sprite {
+      final String name;
+
+      Card(String name, double x) {
+        super("red", RED);
+        this.name = name;
+        this.setPosition(x, 0);
+      }
+
+      @Override
+      public void whenMouseReleased(MouseCode button) {
+        events.add(this.name + " saw " + button);
+      }
+
+      @Override
+      public void whenReleased() {
+        events.add(this.name + " released at " + this.getMouseX());
+      }
+    }
+    stage.add(new Card("a", 0));
+    stage.add(new Card("b", 100));
+    this.game.setStage(stage);
+    // pressed on a, released far away within the same batch: the release keeps its own position
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, true, 1, 1));
+    this.game.post(new InputEvent.Move(60, 0));
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, false, 50, 5));
+    this.game.post(new InputEvent.Move(70, 0));
+    this.game.runTicks(1);
+    assertEquals(List.of("stage LEFT at 50.0,5.0", "a saw LEFT", "b saw LEFT", "a released at 50.0"), events);
+    events.clear();
+    // a press on no sprite: only the stage-wide release
+    this.game.post(new InputEvent.Button(MouseCode.RIGHT, true, -100, 0));
+    this.game.post(new InputEvent.Button(MouseCode.RIGHT, false, 1, 1));
+    this.game.runTicks(1);
+    assertEquals(List.of("stage RIGHT at 1.0,1.0", "a saw RIGHT", "b saw RIGHT"), events);
+  }
+
+  @Test
+  void aDraggableSpriteFollowsThePointerAndIsDroppedWhereItWasLetGo() {
+    List<String> events = new ArrayList<>();
+    Sprite back = new Sprite("red", RED);
+    Sprite card = new Sprite("red", RED) {
+      @Override
+      public void whenDropped() {
+        events.add("dropped at " + this.getX() + "," + this.getY());
+      }
+    };
+    card.setDraggable(true);
+    card.setPosition(-3, 0);
+    this.stage.add(card);
+    this.stage.add(back); // in front of the card, but not where it is pressed
+    back.setPosition(40, 0);
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, true, 0, 0)); // 3 to the right of its centre
+    this.game.runTicks(1);
+    assertSame(card, this.stage.spritesInOrder().get(this.stage.spritesInOrder().size() - 1), "brought to the front");
+    this.game.post(new InputEvent.Move(20, 10));
+    this.game.runTicks(1);
+    assertEquals(17, card.getX(), 1e-9);
+    assertEquals(10, card.getY(), 1e-9);
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, false, 30, 20));
+    this.game.post(new InputEvent.Move(90, 90));
+    this.game.runTicks(1);
+    assertEquals(List.of("dropped at 27.0,20.0"), events);
+    assertEquals(27, card.getX(), 1e-9, "no longer follows the pointer");
+  }
+
+  @Test
+  void aSpriteThatIsNotDraggableStaysPut() {
+    Sprite card = new Sprite("red", RED);
+    this.stage.add(card);
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, true, 0, 0));
+    this.game.post(new InputEvent.Move(20, 10));
+    this.game.runTicks(1);
+    assertEquals(0, card.getX(), 1e-9);
+  }
+
+  @Test
   void theMouseStaysDownWhileDragging() {
     this.game.post(new InputEvent.Button(MouseCode.LEFT, true, 0, 0));
     this.game.post(new InputEvent.Move(30, 30));
@@ -443,6 +529,54 @@ class SceneTest {
     assertTrue(me.isTouchingColor(green), "the line drawn by the statement before");
     this.stage.eraseAll();
     assertFalse(me.isTouchingColor(green), "erased by the statement before");
+  }
+
+  @Test
+  void aScreenPenStaysOnTheScreenWhenTheCameraMoves() {
+    Pen pen = new Pen();
+    this.stage.add(pen);
+    pen.setColor(new Color(255, 0, 0));
+    pen.setSize(20);
+    pen.down();
+    pen.up();
+    this.stage.getCamera().setX(100);
+    assertEquals(new Color(255, 0, 0), Pixels.of(this.stage).getColor(240, 180), "Scratch's pen: on the screen");
+  }
+
+  @Test
+  void aPenInTheWorldDrawsBeyondTheStageAndMovesWithTheCamera() {
+    this.stage.usePensInWorld(2000, 1000);
+    Pen pen = new Pen();
+    this.stage.add(pen);
+    pen.setColor(new Color(255, 0, 0));
+    pen.setSize(20);
+    pen.setPosition(700, 300); // far outside the 480 × 360 stage
+    pen.down();
+    pen.up();
+    Camera camera = this.stage.getCamera();
+    assertEquals(new Color(255, 255, 255), Pixels.of(this.stage).getColor(240, 180), "not on the screen yet");
+    camera.setPosition(700, 300);
+    assertEquals(new Color(255, 0, 0), Pixels.of(this.stage).getColor(240, 180), "the camera went to it");
+    camera.setZoom(200);
+    assertEquals(new Color(255, 0, 0), Pixels.of(this.stage).getColor(240 + 15, 180), "zoomed: twice as wide");
+
+    LayerDraw layer = this.game.drawList().layers().get(Layer.BACKGROUND.ordinal());
+    assertTrue(layer.canvasInWorld());
+    assertEquals(2000, layer.canvasAreaWidth());
+    assertEquals(1000, layer.canvasAreaHeight());
+    assertFalse(this.game.drawList().layers().get(Layer.UI.ordinal()).canvasInWorld(), "the UI pen stays on screen");
+  }
+
+  @Test
+  void aStampInTheWorldStaysWhereTheSpriteWas() {
+    this.stage.usePensInWorld(1000, 1000);
+    Sprite s = new Sprite("red", RED);
+    this.stage.add(s);
+    s.setPosition(300, 0);
+    s.stamp();
+    s.hide();
+    this.stage.getCamera().setX(300);
+    assertEquals(new Color(255, 0, 0), Pixels.of(this.stage).getColor(240, 180));
   }
 
   @Test
@@ -611,5 +745,21 @@ class SceneTest {
     assertEquals(1.0, org.openpatch.scratch.internal.Costume.densityOf("hero@1x.png"), 1e-9);
     assertEquals(4.0, org.openpatch.scratch.internal.Costume.densityOf("assets/hero@4x.png"), 1e-9);
     assertEquals(1.0, org.openpatch.scratch.internal.Costume.densityOf("a@2x/hero.png"), 1e-9);
+  }
+
+  @Test
+  void eachMouseButtonCanBeAskedAbout() {
+    Sprite s = new Sprite("red", RED);
+    this.stage.add(s);
+    this.game.post(new InputEvent.Button(MouseCode.RIGHT, true, 0, 0));
+    this.game.runTicks(1);
+    assertTrue(this.stage.isMouseDown(MouseCode.RIGHT));
+    assertTrue(s.isMouseDown(MouseCode.RIGHT));
+    assertFalse(this.stage.isMouseDown(MouseCode.LEFT));
+    assertFalse(s.isMouseDown(MouseCode.LEFT));
+    assertTrue(this.stage.isMouseDown(), "any button");
+    this.game.post(new InputEvent.Button(MouseCode.RIGHT, false, 0, 0));
+    this.game.runTicks(1);
+    assertFalse(this.stage.isMouseDown(MouseCode.RIGHT));
   }
 }

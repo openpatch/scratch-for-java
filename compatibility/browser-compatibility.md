@@ -245,9 +245,10 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Sprite/isAsking](/reference/Sprite/isAsking) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/isClone](/reference/Sprite/isClone) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/isColorTouchingColor](/reference/Sprite/isColorTouchingColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/isDraggable](/reference/Sprite/isDraggable) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Sprite/isGliding](/reference/Sprite/isGliding) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/isKeyPressed](/reference/Sprite/isKeyPressed) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
-| [Sprite/isMouseDown](/reference/Sprite/isMouseDown) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/isMouseDown](/reference/Sprite/isMouseDown) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Sprite/isSoundPlaying](/reference/Sprite/isSoundPlaying) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/isTouchingColor](/reference/Sprite/isTouchingColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/isTouchingEdge](/reference/Sprite/isTouchingEdge) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -271,6 +272,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Sprite/setAnimationInterval](/reference/Sprite/setAnimationInterval) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setColorEffect](/reference/Sprite/setColorEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setDirection](/reference/Sprite/setDirection) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/setDraggable](/reference/Sprite/setDraggable) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Sprite/setHeight](/reference/Sprite/setHeight) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setHitbox](/reference/Sprite/setHitbox) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setLayer](/reference/Sprite/setLayer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -297,12 +299,16 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Sprite/turnRight](/reference/Sprite/turnRight) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/whenAddedToStage](/reference/Sprite/whenAddedToStage) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/whenBackdropSwitches](/reference/Sprite/whenBackdropSwitches) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/whenCharacterTyped](/reference/Sprite/whenCharacterTyped) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Sprite/whenClicked](/reference/Sprite/whenClicked) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/whenDropped](/reference/Sprite/whenDropped) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Sprite/whenIReceive](/reference/Sprite/whenIReceive) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/whenKeyPressed](/reference/Sprite/whenKeyPressed) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/whenKeyReleased](/reference/Sprite/whenKeyReleased) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/whenMouseClicked](/reference/Sprite/whenMouseClicked) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/whenMouseMoved](/reference/Sprite/whenMouseMoved) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/whenMouseReleased](/reference/Sprite/whenMouseReleased) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
+| [Sprite/whenReleased](/reference/Sprite/whenReleased) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Sprite/whenRemovedFromStage](/reference/Sprite/whenRemovedFromStage) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/whenStartsAsClone](/reference/Sprite/whenStartsAsClone) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/add](/reference/Stage/add) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -341,7 +347,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Stage/hideVariable](/reference/Stage/hideVariable) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/isAsking](/reference/Stage/isAsking) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/isKeyPressed](/reference/Stage/isKeyPressed) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
-| [Stage/isMouseDown](/reference/Stage/isMouseDown) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/isMouseDown](/reference/Stage/isMouseDown) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Stage/isSoundPlaying](/reference/Stage/isSoundPlaying) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/nextBackdrop](/reference/Stage/nextBackdrop) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/pauseWith](/reference/Stage/pauseWith) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -366,13 +372,16 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Stage/stopSorting](/reference/Stage/stopSorting) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/stopSound](/reference/Stage/stopSound) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/switchBackdrop](/reference/Stage/switchBackdrop) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/usePensInWorld](/reference/Stage/usePensInWorld) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Stage/waitSeconds](/reference/Stage/waitSeconds) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/waitUntil](/reference/Stage/waitUntil) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/whenBackdropSwitches](/reference/Stage/whenBackdropSwitches) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/whenCharacterTyped](/reference/Stage/whenCharacterTyped) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Stage/whenIReceive](/reference/Stage/whenIReceive) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/whenKeyPressed](/reference/Stage/whenKeyPressed) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/whenKeyReleased](/reference/Stage/whenKeyReleased) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/whenMouseClicked](/reference/Stage/whenMouseClicked) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/whenMouseReleased](/reference/Stage/whenMouseReleased) | awaiting-browser-support | Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract. |
 | [Stage/whenMouseWheelMoved](/reference/Stage/whenMouseWheelMoved) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Text/addFont](/reference/Text/addFont) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Text/constructor](/reference/Text/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |

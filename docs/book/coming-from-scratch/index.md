@@ -117,6 +117,7 @@ Times are in **seconds**, as in Scratch: `0.5` is half a second.
 | :scratchblock[(answer)] | `this.getAnswer()` |
 | :scratchblock[<key [space v] pressed?>] | `this.isKeyPressed(KeyCode.SPACE)` |
 | :scratchblock[<mouse down?>] | `this.isMouseDown()` |
+| :scratchblock[set drag mode [draggable v]] | `this.setDraggable(true);`, then `whenDropped()` is called where it is let go |
 | :scratchblock[(mouse x)] :scratchblock[(mouse y)] | `this.getMouseX()`, `this.getMouseY()` |
 | :scratchblock[(timer)] | `this.getTimer().getSeconds()` |
 | :scratchblock[reset timer] | `this.getTimer().reset();`, then `this.getTimer().after(30)` is true after 30 seconds |

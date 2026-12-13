@@ -2,6 +2,7 @@ package org.openpatch.scratch;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Set;
 import org.openpatch.scratch.internal.Costume;
@@ -61,6 +62,8 @@ public class Stage {
   private final java.util.Map<String, Monitor> monitors = new java.util.LinkedHashMap<>();
   private final SoundBank sounds = new SoundBank();
   private final Canvas[] canvases = new Canvas[Layer.values().length];
+  /** The world area the pens of the world layers draw on; 0 while they draw on the screen. */
+  private int penWorldWidth, penWorldHeight;
   private final List<Costume> backdrops = new ArrayList<>();
   private final List<Boolean> stretched = new ArrayList<>();
   private String cursor;
@@ -80,6 +83,11 @@ public class Stage {
   private Sprite askingSprite;
   private final StringBuilder typed = new StringBuilder();
   private String answer = "";
+  // per button, the sprite whenClicked went to for the press held now (whenReleased)
+  private final EnumMap<MouseCode, Sprite> pressedSprites = new EnumMap<>(MouseCode.class);
+  // the draggable sprite the left button holds, and its offset from the pointer
+  private Sprite dragged;
+  private double dragOffsetX, dragOffsetY;
 
   /** A stage the size of the window. */
   public Stage() {
@@ -867,18 +875,60 @@ public class Stage {
 
   // ---- canvases: pens and stamps ------------------------------------------------------
 
+  /**
+   * Lets the pens and stamps of the world layers draw into the world instead of onto the screen:
+   * what they draw stays where it was drawn when the camera moves or zooms, like a sprite. They
+   * draw on an area of {@code width} by {@code height} world pixels around the world's centre
+   * (0, 0), which may be bigger than the stage, for a world the camera travels through. Colour
+   * sensing and {@link Pixels} see the drawing where the camera shows it. The pen of the
+   * {@link Layer#UI} layer stays on the screen.
+   *
+   * <p>By default pens draw on the screen, as in Scratch: the camera applies to each line when it
+   * is drawn, and the drawing stays put on the screen afterwards. Call this before anything is
+   * drawn: what the world layers' pens drew so far is erased.
+   *
+   * <pre>{@code
+   * this.usePensInWorld(1600, 1200);
+   * }</pre>
+   *
+   * @param width the width of the area in world pixels
+   * @param height its height
+   *
+   * @example.files StageUsePensInWorld.java
+   */
+  public void usePensInWorld(int width, int height) {
+    this.penWorldWidth = Math.max(1, width);
+    this.penWorldHeight = Math.max(1, height);
+    for (Layer layer : Layer.values()) {
+      if (layer != Layer.UI) {
+        this.canvases[layer.ordinal()] = null;
+      }
+    }
+  }
+
+  /** Whether the pens of this layer draw into the world rather than onto the screen. */
+  private boolean penInWorld(Layer layer) {
+    return this.penWorldWidth > 0 && layer != Layer.UI;
+  }
+
   Canvas canvas(Layer layer) {
     Canvas c = this.canvases[layer.ordinal()];
-    if (c == null) {
+    if (c == null && this.penInWorld(layer)) {
+      c = new Canvas(this.penWorldWidth, this.penWorldHeight, Window.getPenResolution());
+      this.canvases[layer.ordinal()] = c;
+    } else if (c == null) {
       c = new Canvas(this.width, this.height, Window.getPenResolution());
       this.canvases[layer.ordinal()] = c;
     }
     return c;
   }
 
-  /** A pen line between two world points; the canvas is fixed on screen, so the camera applies now. */
+  /**
+   * A pen line between two world points. A canvas fixed on screen gets it through the camera now;
+   * a canvas in the world takes world points as they are.
+   */
   void penLine(Layer layer, double x0, double y0, double x1, double y1, double size, int argb, boolean erasing) {
-    if (layer != Layer.UI) {
+    if (layer != Layer.UI && !this.penInWorld(layer)) {
       x0 = this.camera.toScreenX(x0);
       y0 = this.camera.toScreenY(y0);
       x1 = this.camera.toScreenX(x1);
@@ -895,7 +945,11 @@ public class Stage {
 
   void stamp(Layer layer, Image costume, double[] costumeToWorld, Effects effects, boolean ui) {
     double[] m = costumeToWorld;
-    if (!ui && layer != Layer.UI) {
+    if (ui && this.penInWorld(layer)) {
+      // a UI sprite's screen position, stamped into the world: screen → world through the camera
+      double z = 100 / this.camera.getZoom(), cx = this.camera.getX(), cy = this.camera.getY();
+      m = new double[] {m[0] * z, m[1] * z, m[2] * z, m[3] * z, m[4] * z + cx, m[5] * z + cy};
+    } else if (!ui && layer != Layer.UI && !this.penInWorld(layer)) {
       // world → screen: scale by zoom around the camera position
       double z = this.camera.getZoom() / 100, cx = this.camera.getX(), cy = this.camera.getY();
       m = new double[] {m[0] * z, m[1] * z, m[2] * z, m[3] * z, (m[4] - cx) * z, (m[5] - cy) * z};
@@ -944,7 +998,9 @@ public class Stage {
     for (Layer layer : new Layer[] {Layer.BACKGROUND, Layer.MAIN, Layer.FOREGROUND}) {
       Canvas canvas = this.canvases[layer.ordinal()];
       if (canvas != null) {
-        parts.add(new Compositor.CanvasPart(canvas));
+        parts.add(this.penInWorld(layer)
+            ? new Compositor.CanvasPart(canvas, true, this.camera.getX(), this.camera.getY(), this.camera.getZoom() / 100)
+            : new Compositor.CanvasPart(canvas));
       }
       for (Sprite s : this.sprites.get(layer.ordinal())) {
         if (s == left || (near != null && !overlaps(near, s.paintedBounds()))) {
@@ -1012,6 +1068,17 @@ public class Stage {
   public void whenKeyReleased(KeyCode key) {}
 
   /**
+   * Called for every character typed, as the keyboard layout makes it: "a", "A", "ö", "?" or "€".
+   * Use it for a field to type a name into; keys like Backspace or Enter come to {@link
+   * #whenKeyPressed(KeyCode)}. While a question is open, typing goes to its answer instead.
+   *
+   * @param character the character typed, as text
+   *
+   * @example.files StageWhenCharacterTyped.java
+   */
+  public void whenCharacterTyped(String character) {}
+
+  /**
    * Called when a mouse button is pressed anywhere on the stage.
    *
    * @param button the button
@@ -1020,6 +1087,16 @@ public class Stage {
    * @example.files StageWhenMouseClicked.java
    */
   public void whenMouseClicked(MouseCode button) {}
+
+  /**
+   * Called when a mouse button is released anywhere on the stage, once per press. During the
+   * call, {@link #getMouseX()} and {@link #getMouseY()} give where it was released.
+   *
+   * @param button the button
+   *
+   * @example.files StageWhenMouseReleased.java
+   */
+  public void whenMouseReleased(MouseCode button) {}
 
   /**
    * Called when the mouse wheel turns.
@@ -1049,6 +1126,19 @@ public class Stage {
    */
   public boolean isMouseDown() {
     return Game.current().getInput().isMouseDown();
+  }
+
+  /**
+   * Whether one mouse button is held down: the left one to paint, the right one to do something
+   * else, for instance.
+   *
+   * @param button the button: {@link MouseCode#LEFT}, {@link MouseCode#RIGHT} or {@link
+   *     MouseCode#CENTER}
+   * @return whether that button is held down
+   * @example.files StageIsMouseDownButton.java
+   */
+  public boolean isMouseDown(MouseCode button) {
+    return Game.current().getInput().isButtonDown(button);
   }
 
   /**
@@ -1310,6 +1400,7 @@ public class Stage {
         s.advanceGlide();
       }
     }
+    this.followDrag();
     this.run();
     for (Sprite s : order) {
       // a sprite removed earlier in this tick does not run any more
@@ -1357,12 +1448,45 @@ public class Stage {
         s.whenMouseClicked(b.button());
       }
       // only the frontmost sprite under the pointer is clicked (decision log, Phase 2)
+      Sprite clicked = null;
       for (int i = order.size() - 1; i >= 0; i--) {
         Sprite s = order.get(i);
         if (s.getStage() == this && s.isTouchingMousePointer()) {
-          s.whenClicked();
+          clicked = s;
           break;
         }
+      }
+      this.pressedSprites.put(b.button(), clicked);
+      if (clicked != null) {
+        if (b.button() == MouseCode.LEFT && clicked.isDraggable()) {
+          Vector2 at = clicked.getMouse();
+          this.dragged = clicked;
+          this.dragOffsetX = clicked.getX() - at.getX();
+          this.dragOffsetY = clicked.getY() - at.getY();
+          clicked.goToFrontLayer(); // as in Scratch
+        }
+        clicked.whenClicked();
+      }
+    } else if (event instanceof InputEvent.Button b) {
+      Sprite dropped = b.button() == MouseCode.LEFT ? this.dragged : null;
+      if (dropped != null) {
+        this.dragged = null;
+        if (dropped.getStage() == this && dropped.isDraggable()) {
+          this.moveDragged(dropped); // lands where the button was released
+        } else {
+          dropped = null;
+        }
+      }
+      this.whenMouseReleased(b.button());
+      for (Sprite s : this.spritesInOrder()) {
+        s.whenMouseReleased(b.button());
+      }
+      Sprite released = this.pressedSprites.remove(b.button());
+      if (released != null && released.getStage() == this) {
+        released.whenReleased();
+      }
+      if (dropped != null && dropped.getStage() == this) {
+        dropped.whenDropped();
       }
     } else if (event instanceof InputEvent.Move) {
       Vector2 m = this.getMouse();
@@ -1372,7 +1496,33 @@ public class Stage {
       }
     } else if (event instanceof InputEvent.Wheel w) {
       this.whenMouseWheelMoved(w.steps());
+    } else if (event instanceof InputEvent.Typed t) {
+      String character = new String(Character.toChars(t.codepoint())); // TeaVM lacks Character.toString(int)
+      this.whenCharacterTyped(character);
+      for (Sprite s : this.spritesInOrder()) {
+        s.whenCharacterTyped(character);
+      }
     }
+  }
+
+  /** Moves the dragged sprite to the pointer, or lets go of it when it can no longer be dragged. */
+  private void followDrag() {
+    Sprite s = this.dragged;
+    if (s == null) {
+      return;
+    }
+    Game game = Game.currentOrNull();
+    if (s.getStage() != this || !s.isDraggable() || game == null
+        || !game.getInput().isButtonDown(MouseCode.LEFT)) {
+      this.dragged = null; // removed, made undraggable, or the release went elsewhere (a pause menu)
+      return;
+    }
+    this.moveDragged(s);
+  }
+
+  private void moveDragged(Sprite s) {
+    Vector2 at = s.getMouse();
+    s.setPosition(at.getX() + this.dragOffsetX, at.getY() + this.dragOffsetY);
   }
 
   DrawList draw(long tick) {
@@ -1411,8 +1561,10 @@ public class Stage {
         }
       }
       Canvas canvas = this.canvases[layer.ordinal()];
+      boolean inWorld = this.penInWorld(layer);
       layers.add(new LayerDraw(layer.ordinal(), canvas != null, canvas == null ? List.of() : canvas.takeChanges(),
-          items, layer != Layer.UI, canvas == null ? 0 : canvas.getWidth(), canvas == null ? 0 : canvas.getHeight()));
+          items, layer != Layer.UI, canvas == null ? 0 : canvas.getWidth(), canvas == null ? 0 : canvas.getHeight(),
+          inWorld, inWorld ? this.penWorldWidth : this.width, inWorld ? this.penWorldHeight : this.height));
     }
     SpriteDraw backdrop = null;
     if (!this.backdrops.isEmpty()) {
@@ -1608,6 +1760,11 @@ public class Stage {
 
     @Override
     public void shown(Stage stage, boolean shown) {
+      if (!shown) {
+        // a release while another stage is shown never comes here
+        stage.pressedSprites.clear();
+        stage.dragged = null;
+      }
       if (shown) {
         // the renderer may have let go of this stage's canvas textures meanwhile
         for (Canvas c : stage.canvases) {

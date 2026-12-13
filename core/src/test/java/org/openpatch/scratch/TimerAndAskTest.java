@@ -106,6 +106,35 @@ class TimerAndAskTest {
   }
 
   @Test
+  void typedCharactersReachTheStageAndItsSpritesUnlessAQuestionIsOpen() {
+    StringBuilder onStage = new StringBuilder(), onSprite = new StringBuilder();
+    Stage typing = new Stage() {
+      @Override
+      public void whenCharacterTyped(String character) {
+        onStage.append(character);
+      }
+    };
+    typing.add(new Sprite("red", SceneTest.RED) {
+      @Override
+      public void whenCharacterTyped(String character) {
+        onSprite.append(character);
+      }
+    });
+    this.game.setStage(typing);
+    for (int cp : "Jö€".codePoints().toArray()) {
+      this.game.post(new InputEvent.Typed(cp));
+    }
+    this.game.post(new InputEvent.Typed(0x1F3A8)); // a palette, outside the basic plane
+    this.game.runTicks(1);
+    assertEquals("Jö€\uD83C\uDFA8", onStage.toString());
+    assertEquals(onStage.toString(), onSprite.toString());
+    typing.ask("Name?");
+    this.game.post(new InputEvent.Typed('x'));
+    this.game.runTicks(1);
+    assertEquals("Jö€\uD83C\uDFA8", onStage.toString(), "the open question takes the typing");
+  }
+
+  @Test
   void theStageAsksInACardWhoseCheckButtonFinishesTheAnswer() {
     this.stage.ask("Name?");
     this.game.post(new InputEvent.Typed('A'));

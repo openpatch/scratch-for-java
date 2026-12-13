@@ -29,7 +29,7 @@
   ],
   "referenceValidation": {
     "flavor": "standard",
-    "examples": 381,
+    "examples": 390,
     "knownUnsupportedExamples": 0
   },
   "members": [
@@ -6242,6 +6242,42 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Sprite/isDraggable",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "isDraggable",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the player can drag the sprite with the mouse",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "isDraggable",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the player can drag the sprite with the mouse",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
+    },
+    {
       "id": "Sprite/isGliding",
       "owner": "org.openpatch.scratch.Sprite",
       "signatures": [
@@ -6307,11 +6343,50 @@
           "returnDescription": "whether a mouse button is held down",
           "scratchblock": "&lt;mouse down?&gt;",
           "since": ""
+        },
+        {
+          "name": "isMouseDown",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
+          ],
+          "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
+          "returnDescription": "whether that button is held down",
+          "scratchblock": "",
+          "since": ""
         }
       ],
-      "status": "implemented",
-      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
-      "missingBrowserSignatures": []
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "isMouseDown",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
+          ],
+          "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
+          "returnDescription": "whether that button is held down",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Sprite/isSoundPlaying",
@@ -7015,6 +7090,54 @@
       "status": "implemented",
       "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
+    },
+    {
+      "id": "Sprite/setDraggable",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "setDraggable",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "boolean"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "draggable"
+          ],
+          "parameterDescriptions": [
+            "whether the sprite can be dragged"
+          ],
+          "description": "Lets the player drag the sprite with the left mouse button, as Scratch's \"set drag mode\"\ndoes: a press on the sprite brings it to the front, it follows the pointer while the button is\nheld, and [whenDropped()](whenDropped) is called where it is let go. [whenClicked()](whenClicked) and\n[whenReleased()](whenReleased) are still called.",
+          "returnDescription": "",
+          "scratchblock": "set drag mode [draggable v]",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "setDraggable",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "boolean"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "draggable"
+          ],
+          "parameterDescriptions": [
+            "whether the sprite can be dragged"
+          ],
+          "description": "Lets the player drag the sprite with the left mouse button, as Scratch's \"set drag mode\"\ndoes: a press on the sprite brings it to the front, it follows the pointer while the button is\nheld, and [whenDropped()](whenDropped) is called where it is let go. [whenClicked()](whenClicked) and\n[whenReleased()](whenReleased) are still called.",
+          "returnDescription": "",
+          "scratchblock": "set drag mode [draggable v]",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Sprite/setHeight",
@@ -7837,6 +7960,54 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Sprite/whenCharacterTyped",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "whenCharacterTyped",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "character"
+          ],
+          "parameterDescriptions": [
+            "the character typed, as text"
+          ],
+          "description": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "whenCharacterTyped",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "character"
+          ],
+          "parameterDescriptions": [
+            "the character typed, as text"
+          ],
+          "description": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
+    },
+    {
       "id": "Sprite/whenClicked",
       "owner": "org.openpatch.scratch.Sprite",
       "signatures": [
@@ -7857,6 +8028,42 @@
       "status": "implemented",
       "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
+    },
+    {
+      "id": "Sprite/whenDropped",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "whenDropped",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Called when the player lets go of this sprite after dragging it (see [setDraggable(boolean)](setDraggable)), once it is at the place where it was dropped.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "whenDropped",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Called when the player lets go of this sprite after dragging it (see [setDraggable(boolean)](setDraggable)), once it is at the place where it was dropped.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Sprite/whenIReceive",
@@ -8000,6 +8207,90 @@
       "status": "implemented",
       "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
+    },
+    {
+      "id": "Sprite/whenMouseReleased",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "whenMouseReleased",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button"
+          ],
+          "description": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "whenMouseReleased",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button"
+          ],
+          "description": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
+    },
+    {
+      "id": "Sprite/whenReleased",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "whenReleased",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Called when the mouse button that clicked this sprite (see [whenClicked()](whenClicked)) is\nreleased, even if the pointer has left the sprite meanwhile. With [whenClicked()](whenClicked) it\nmakes drag and drop short: start dragging in one, let go in the other.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "whenReleased",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Called when the mouse button that clicked this sprite (see [whenClicked()](whenClicked)) is\nreleased, even if the pointer has left the sprite meanwhile. With [whenClicked()](whenClicked) it\nmakes drag and drop short: start dragging in one, let go in the other.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Sprite/whenRemovedFromStage",
@@ -9098,11 +9389,50 @@
           "returnDescription": "whether a mouse button is held down",
           "scratchblock": "&lt;mouse down?&gt;",
           "since": ""
+        },
+        {
+          "name": "isMouseDown",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
+          ],
+          "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
+          "returnDescription": "whether that button is held down",
+          "scratchblock": "",
+          "since": ""
         }
       ],
-      "status": "implemented",
-      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
-      "missingBrowserSignatures": []
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "isMouseDown",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button: [MouseCode.LEFT](../MouseCode/LEFT), [MouseCode.RIGHT](../MouseCode/RIGHT) or [MouseCode.CENTER](../MouseCode/CENTER)"
+          ],
+          "description": "Whether one mouse button is held down: the left one to paint, the right one to do something\nelse, for instance.",
+          "returnDescription": "whether that button is held down",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Stage/isSoundPlaying",
@@ -9845,6 +10175,60 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Stage/usePensInWorld",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "usePensInWorld",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "int",
+            "int"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "width",
+            "height"
+          ],
+          "parameterDescriptions": [
+            "the width of the area in world pixels",
+            "its height"
+          ],
+          "description": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](../Pixels/index) see the drawing where the camera shows it. The pen of the\n[Layer.UI](../Layer/UI) layer stays on the screen.\n\nBy default pens draw on the screen, as in Scratch: the camera applies to each line when it\nis drawn, and the drawing stays put on the screen afterwards. Call this before anything is\ndrawn: what the world layers' pens drew so far is erased.\n\n```java\nthis.usePensInWorld(1600, 1200);\n```",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "usePensInWorld",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "int",
+            "int"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "width",
+            "height"
+          ],
+          "parameterDescriptions": [
+            "the width of the area in world pixels",
+            "its height"
+          ],
+          "description": "Lets the pens and stamps of the world layers draw into the world instead of onto the screen:\nwhat they draw stays where it was drawn when the camera moves or zooms, like a sprite. They\ndraw on an area of `width` by `height` world pixels around the world's centre\n(0, 0), which may be bigger than the stage, for a world the camera travels through. Colour\nsensing and [Pixels](../Pixels/index) see the drawing where the camera shows it. The pen of the\n[Layer.UI](../Layer/UI) layer stays on the screen.\n\nBy default pens draw on the screen, as in Scratch: the camera applies to each line when it\nis drawn, and the drawing stays put on the screen afterwards. Call this before anything is\ndrawn: what the world layers' pens drew so far is erased.\n\n```java\nthis.usePensInWorld(1600, 1200);\n```",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
+    },
+    {
       "id": "Stage/waitSeconds",
       "owner": "org.openpatch.scratch.Stage",
       "signatures": [
@@ -9927,6 +10311,54 @@
       "status": "implemented",
       "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
+    },
+    {
+      "id": "Stage/whenCharacterTyped",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "whenCharacterTyped",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "character"
+          ],
+          "parameterDescriptions": [
+            "the character typed, as text"
+          ],
+          "description": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "whenCharacterTyped",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "character"
+          ],
+          "parameterDescriptions": [
+            "the character typed, as text"
+          ],
+          "description": "Called for every character typed, as the keyboard layout makes it: \"a\", \"A\", \"ö\", \"?\" or \"\\u20ac\".\nUse it for a field to type a name into; keys like Backspace or Enter come to [whenKeyPressed(KeyCode)](whenKeyPressed). While a question is open, typing goes to its answer instead.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Stage/whenIReceive",
@@ -10039,6 +10471,54 @@
       "status": "implemented",
       "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "missingBrowserSignatures": []
+    },
+    {
+      "id": "Stage/whenMouseReleased",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "whenMouseReleased",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button"
+          ],
+          "description": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "awaiting-browser-support",
+      "reason": "Some desktop overloads are not declared by the browser. See the missing signatures in the compatibility contract.",
+      "missingBrowserSignatures": [
+        {
+          "name": "whenMouseReleased",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button"
+          ],
+          "description": "Called when a mouse button is released anywhere on the stage, once per press. During the\ncall, [getMouseX()](getMouseX) and [getMouseY()](getMouseY) give where it was released.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
     },
     {
       "id": "Stage/whenMouseWheelMoved",

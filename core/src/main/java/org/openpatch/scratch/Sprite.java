@@ -68,6 +68,7 @@ public class Sprite implements Cloneable {
   private double[] worldHitboxKey;
   private boolean hitboxDisabled;
   private boolean isClone;
+  private boolean draggable;
   private Pen pen;
   private SoundBank sounds = new SoundBank();
   private Timer timer = new Timer();
@@ -1839,6 +1840,20 @@ public class Sprite implements Cloneable {
   }
 
   /**
+   * Whether one mouse button is held down: the left one to paint, the right one to do something
+   * else, for instance.
+   *
+   * @param button the button: {@link MouseCode#LEFT}, {@link MouseCode#RIGHT} or {@link
+   *     MouseCode#CENTER}
+   * @return whether that button is held down
+   * @example.files SpriteIsMouseDownButton.java
+   */
+  public boolean isMouseDown(MouseCode button) {
+    Game game = Game.currentOrNull();
+    return game != null && game.getInput().isButtonDown(button);
+  }
+
+  /**
    * @param key a key
    * @return whether the key is held down
    *
@@ -1859,6 +1874,17 @@ public class Sprite implements Cloneable {
    * @scratchblock when [space v] key pressed
    */
   public void whenKeyPressed(KeyCode key) {}
+
+  /**
+   * Called for every character typed, as the keyboard layout makes it: "a", "A", "ö", "?" or "€".
+   * Use it for a field to type a name into; keys like Backspace or Enter come to {@link
+   * #whenKeyPressed(KeyCode)}. While a question is open, typing goes to its answer instead.
+   *
+   * @param character the character typed, as text
+   *
+   * @example.files SpriteWhenCharacterTyped.java
+   */
+  public void whenCharacterTyped(String character) {}
 
   /**
    * Called when a key is released.
@@ -1896,6 +1922,57 @@ public class Sprite implements Cloneable {
    * @scratchblock when this sprite clicked
    */
   public void whenClicked() {}
+
+  /**
+   * Called when a mouse button is released anywhere on the stage, once per press. During the
+   * call, {@link #getMouseX()} and {@link #getMouseY()} give where it was released.
+   *
+   * @param button the button
+   *
+   * @example.files SpriteWhenMouseReleased.java
+   */
+  public void whenMouseReleased(MouseCode button) {}
+
+  /**
+   * Called when the mouse button that clicked this sprite (see {@link #whenClicked()}) is
+   * released, even if the pointer has left the sprite meanwhile. With {@link #whenClicked()} it
+   * makes drag and drop short: start dragging in one, let go in the other.
+   *
+   * @example.files SpriteWhenReleased.java
+   */
+  public void whenReleased() {}
+
+  /**
+   * Lets the player drag the sprite with the left mouse button, as Scratch's "set drag mode"
+   * does: a press on the sprite brings it to the front, it follows the pointer while the button is
+   * held, and {@link #whenDropped()} is called where it is let go. {@link #whenClicked()} and
+   * {@link #whenReleased()} are still called.
+   *
+   * @param draggable whether the sprite can be dragged
+   *
+   * @example.files SpriteSetDraggable.java
+   * @scratchblock set drag mode [draggable v]
+   */
+  public void setDraggable(boolean draggable) {
+    this.draggable = draggable;
+  }
+
+  /**
+   * @return whether the player can drag the sprite with the mouse
+   *
+   * @example.files SpriteSetDraggable.java
+   */
+  public boolean isDraggable() {
+    return this.draggable;
+  }
+
+  /**
+   * Called when the player lets go of this sprite after dragging it (see {@link
+   * #setDraggable(boolean)}), once it is at the place where it was dropped.
+   *
+   * @example.files SpriteSetDraggable.java
+   */
+  public void whenDropped() {}
 
   // ---- events and broadcasts ---------------------------------------------------------
 

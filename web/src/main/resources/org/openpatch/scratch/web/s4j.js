@@ -172,7 +172,10 @@ const S4J = (() => {
     const [x, y] = local(e);
     events.push([3, x, y, 0, 0, 0], [4, button(e.button), 1, mods(e), 0, 0]);
   });
-  canvas.addEventListener("pointerup", (e) => events.push([4, button(e.button), 0, mods(e), 0, 0]));
+  canvas.addEventListener("pointerup", (e) => {
+    const [x, y] = local(e); // where it was released, for whenMouseReleased and dropping
+    events.push([3, x, y, 0, 0, 0], [4, button(e.button), 0, mods(e), 0, 0]);
+  });
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();

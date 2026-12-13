@@ -296,7 +296,7 @@ public final class Renderer {
         if (!layer.world()) {
           continue;
         }
-        this.drawCanvas(list.stageId(), layer.index(), fixed, ww, wh, true);
+        this.drawCanvas(list.stageId(), layer, layer.canvasInWorld() ? worldView : fixed, ww, wh, true);
         this.drawItems(layer.items(), worldView, ww, wh, true, list.tick());
       }
       this.world.resolve();
@@ -330,7 +330,7 @@ public final class Renderer {
         if (!layer.world()) {
           continue;
         }
-        this.drawCanvas(list.stageId(), layer.index(), fixed, targetW, targetH, false);
+        this.drawCanvas(list.stageId(), layer, layer.canvasInWorld() ? worldView : fixed, targetW, targetH, false);
         this.drawItems(layer.items(), worldView, targetW, targetH, false, list.tick());
       }
     } else {
@@ -347,7 +347,7 @@ public final class Renderer {
       if (layer.world()) {
         continue;
       }
-      this.drawCanvas(list.stageId(), layer.index(), screen, targetW, targetH, intoTarget);
+      this.drawCanvas(list.stageId(), layer, screen, targetW, targetH, intoTarget);
       this.drawItems(layer.items(), screen, targetW, targetH, intoTarget, list.tick());
     }
     for (TextDraw text : list.ui()) {
@@ -647,14 +647,17 @@ public final class Renderer {
     this.stageLastSeen.put(list.stageId(), System.nanoTime());
   }
 
-  private void drawCanvas(int stageId, int layer, View view, int targetW, int targetH, boolean flipped) {
+  /** A layer's canvas over the area it covers: the screen, or (through the camera) part of the world. */
+  private void drawCanvas(int stageId, LayerDraw layer, View view, int targetW, int targetH, boolean flipped) {
     Texture[] textures = this.canvases.get(stageId);
-    if (textures == null || textures[layer] == null) {
+    if (textures == null || textures[layer.index()] == null) {
       return;
     }
-    double x0 = view.px(-view.width() / 2.0), y0 = view.py(view.height() / 2.0);
-    double x1 = view.px(view.width() / 2.0), y1 = view.py(-view.height() / 2.0);
-    this.drawTexture(textures[layer], x0, y0, x1, y1, targetW, targetH, flipped);
+    double w = layer.canvasAreaWidth() > 0 ? layer.canvasAreaWidth() : view.width();
+    double h = layer.canvasAreaHeight() > 0 ? layer.canvasAreaHeight() : view.height();
+    double x0 = view.px(-w / 2), y0 = view.py(h / 2);
+    double x1 = view.px(w / 2), y1 = view.py(-h / 2);
+    this.drawTexture(textures[layer.index()], x0, y0, x1, y1, targetW, targetH, flipped);
   }
 
   /** Canvas textures of stages not shown for 30 s go (the stage resends them if shown again). */
