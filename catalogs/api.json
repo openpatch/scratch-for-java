@@ -1582,6 +1582,1216 @@
       }
     },
     {
+      "id": "Group/add(Sprite)",
+      "memberId": "Group/add",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "add",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Sprite"
+      ],
+      "parameterNames": [
+        "sprite"
+      ],
+      "params": [
+        "Sprite sprite"
+      ],
+      "summary": "Adds a sprite where it is. If the group is on a stage, the sprite goes onto it too.",
+      "description": "Adds a sprite where it is. If the group is on a stage, the sprite goes onto it too.",
+      "scratchblock": null,
+      "paramDocs": [
+        "sprite: the sprite"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/add",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/add(Sprite,double,double)",
+      "memberId": "Group/add",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "add",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Sprite",
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "sprite",
+        "dx",
+        "dy"
+      ],
+      "params": [
+        "Sprite sprite",
+        "double dx",
+        "double dy"
+      ],
+      "summary": "Adds a sprite at an offset from the group's position.",
+      "description": "Adds a sprite at an offset from the group's position.",
+      "scratchblock": null,
+      "paramDocs": [
+        "sprite: the sprite",
+        "dx: how far right of the group's position",
+        "dy: how far above it"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/add",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/add(Text)",
+      "memberId": "Group/add",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "add",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Text"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "Text text"
+      ],
+      "summary": "Adds a text where it is.",
+      "description": "Adds a text where it is.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the text"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/add",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/add(Text,double,double)",
+      "memberId": "Group/add",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "add",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Text",
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "text",
+        "dx",
+        "dy"
+      ],
+      "params": [
+        "Text text",
+        "double dx",
+        "double dy"
+      ],
+      "summary": "Adds a text at an offset from the group's position.",
+      "description": "Adds a text at an offset from the group's position.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the text",
+        "dx: how far right of the group's position",
+        "dy: how far above it"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/add",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/add(Group)",
+      "memberId": "Group/add",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "add",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Group"
+      ],
+      "parameterNames": [
+        "group"
+      ],
+      "params": [
+        "Group group"
+      ],
+      "summary": "Adds a smaller group where it is.",
+      "description": "Adds a smaller group where it is.",
+      "scratchblock": null,
+      "paramDocs": [
+        "group: the group"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/add",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/changePosition(double,double)",
+      "memberId": "Group/changePosition",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "changePosition",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "dx",
+        "dy"
+      ],
+      "params": [
+        "double dx",
+        "double dy"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "dx: how far to move right",
+        "dy: how far to move up"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/changePosition",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/constructor()",
+      "memberId": "Group/constructor",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "constructor",
+      "static": false,
+      "returnType": "Group",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "An empty group at (0, 0).",
+      "description": "An empty group at (0, 0).",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/constructor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/constructor(double,double)",
+      "memberId": "Group/constructor",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "constructor",
+      "static": false,
+      "returnType": "Group",
+      "parameterTypes": [
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "x",
+        "y"
+      ],
+      "params": [
+        "double x",
+        "double y"
+      ],
+      "summary": "An empty group at a position.",
+      "description": "An empty group at a position.",
+      "scratchblock": null,
+      "paramDocs": [
+        "x: its x",
+        "y: its y"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/constructor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/contains(double,double)",
+      "memberId": "Group/contains",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "contains",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "x",
+        "y"
+      ],
+      "params": [
+        "double x",
+        "double y"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "x: stage x",
+        "y: stage y"
+      ],
+      "returns": "whether a visible sprite of the group (or of a smaller group) is at the point",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/contains",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/getSprites()",
+      "memberId": "Group/getSprites",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "getSprites",
+      "static": false,
+      "returnType": "List<Sprite>",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the group's sprites, its smaller groups' not included",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/getSprites",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/getStage()",
+      "memberId": "Group/getStage",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "getStage",
+      "static": false,
+      "returnType": "Stage",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the stage the group is on, or null",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/getStage",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/getTexts()",
+      "memberId": "Group/getTexts",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "getTexts",
+      "static": false,
+      "returnType": "List<Text>",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the group's texts, its smaller groups' not included",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/getTexts",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/getX()",
+      "memberId": "Group/getX",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "getX",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the group's x",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/getX",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/getY()",
+      "memberId": "Group/getY",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "getY",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the group's y",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/getY",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/goToFrontLayer()",
+      "memberId": "Group/goToFrontLayer",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "goToFrontLayer",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Brings every member to the front of its layer, keeping their order.",
+      "description": "Brings every member to the front of its layer, keeping their order.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/goToFrontLayer",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/hide()",
+      "memberId": "Group/hide",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "hide",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Hides every member.",
+      "description": "Hides every member.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/hide",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/isVisible()",
+      "memberId": "Group/isVisible",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "isVisible",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether the group is shown",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/isVisible",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/remove(Sprite)",
+      "memberId": "Group/remove",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "remove",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Sprite"
+      ],
+      "parameterNames": [
+        "sprite"
+      ],
+      "params": [
+        "Sprite sprite"
+      ],
+      "summary": "Takes a sprite out of the group and off the stage.",
+      "description": "Takes a sprite out of the group and off the stage.",
+      "scratchblock": null,
+      "paramDocs": [
+        "sprite: the sprite"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/remove",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/remove(Text)",
+      "memberId": "Group/remove",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "remove",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Text"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "Text text"
+      ],
+      "summary": "Takes a text out of the group and off the stage.",
+      "description": "Takes a text out of the group and off the stage.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the text"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/remove",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/remove()",
+      "memberId": "Group/remove",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "remove",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Takes the group and everything in it off its stage. It can be added again.",
+      "description": "Takes the group and everything in it off its stage. It can be added again.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/remove",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/setLayer(Layer)",
+      "memberId": "Group/setLayer",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "setLayer",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Layer"
+      ],
+      "parameterNames": [
+        "layer"
+      ],
+      "params": [
+        "Layer layer"
+      ],
+      "summary": "Puts every member on a layer, keeping their order.",
+      "description": "Puts every member on a layer, keeping their order.",
+      "scratchblock": null,
+      "paramDocs": [
+        "layer: the layer"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/setLayer",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/setPosition(double,double)",
+      "memberId": "Group/setPosition",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "setPosition",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "x",
+        "y"
+      ],
+      "params": [
+        "double x",
+        "double y"
+      ],
+      "summary": "Moves the group: every member moves by as much.",
+      "description": "Moves the group: every member moves by as much.",
+      "scratchblock": null,
+      "paramDocs": [
+        "x: the new x",
+        "y: the new y"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/setPosition",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/setX(double)",
+      "memberId": "Group/setX",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "setX",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "x"
+      ],
+      "params": [
+        "double x"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "x: the new x"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/setX",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/setY(double)",
+      "memberId": "Group/setY",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "setY",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "y"
+      ],
+      "params": [
+        "double y"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "y: the new y"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/setY",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Group/show()",
+      "memberId": "Group/show",
+      "owner": "org.openpatch.scratch.Group",
+      "className": "Group",
+      "methodName": "show",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Shows every member.",
+      "description": "Shows every member.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Group/show",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/click(double,double)",
+      "memberId": "HeadlessGame/click",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "click",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "x",
+        "y"
+      ],
+      "params": [
+        "double x",
+        "double y"
+      ],
+      "summary": "Moves the pointer to a point and clicks there with the left button: pressed and released,\nboth handed out at the next tick.",
+      "description": "Moves the pointer to a point and clicks there with the left button: pressed and released,\nboth handed out at the next tick.",
+      "scratchblock": null,
+      "paramDocs": [
+        "x: stage x",
+        "y: stage y"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/click",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/constructor(int,int)",
+      "memberId": "HeadlessGame/constructor",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "constructor",
+      "static": false,
+      "returnType": "HeadlessGame",
+      "parameterTypes": [
+        "int",
+        "int"
+      ],
+      "parameterNames": [
+        "width",
+        "height"
+      ],
+      "params": [
+        "int width",
+        "int height"
+      ],
+      "summary": "A game without a window.",
+      "description": "A game without a window.",
+      "scratchblock": null,
+      "paramDocs": [
+        "width: the stage's width",
+        "height: the stage's height"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/constructor",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/getPixels()",
+      "memberId": "HeadlessGame/getPixels",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "getPixels",
+      "static": false,
+      "returnType": "Pixels",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "what the stage shows now, as [Pixels.of(Stage)](/reference/Pixels/of)",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/getPixels",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/getStage()",
+      "memberId": "HeadlessGame/getStage",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "getStage",
+      "static": false,
+      "returnType": "Stage",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the stage shown now",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/getStage",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/getTicks()",
+      "memberId": "HeadlessGame/getTicks",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "getTicks",
+      "static": false,
+      "returnType": "long",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the ticks run so far; 60 make a second",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/getTicks",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/getWindow()",
+      "memberId": "HeadlessGame/getWindow",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "getWindow",
+      "static": false,
+      "returnType": "Window",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the window without a screen: the same as [Window.getInstance()](/reference/Window/getInstance)",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/getWindow",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/hasEnded()",
+      "memberId": "HeadlessGame/hasEnded",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "hasEnded",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether the program ended through [Window.exit()](/reference/Window/exit)",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/hasEnded",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/moveMouse(double,double)",
+      "memberId": "HeadlessGame/moveMouse",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "moveMouse",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "x",
+        "y"
+      ],
+      "params": [
+        "double x",
+        "double y"
+      ],
+      "summary": "Moves the mouse pointer.",
+      "description": "Moves the mouse pointer.",
+      "scratchblock": null,
+      "paramDocs": [
+        "x: stage x",
+        "y: stage y"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/moveMouse",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/pressKey(KeyCode)",
+      "memberId": "HeadlessGame/pressKey",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "pressKey",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.KeyCode"
+      ],
+      "parameterNames": [
+        "key"
+      ],
+      "params": [
+        "KeyCode key"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "key: the key to press; it stays down until [releaseKey(KeyCode)](releaseKey)"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/pressKey",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/pressMouse(MouseCode)",
+      "memberId": "HeadlessGame/pressMouse",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "pressMouse",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.MouseCode"
+      ],
+      "parameterNames": [
+        "button"
+      ],
+      "params": [
+        "MouseCode button"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "button: the button to press where the pointer is"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/pressMouse",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/releaseKey(KeyCode)",
+      "memberId": "HeadlessGame/releaseKey",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "releaseKey",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.KeyCode"
+      ],
+      "parameterNames": [
+        "key"
+      ],
+      "params": [
+        "KeyCode key"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "key: the key to let go of"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/releaseKey",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/releaseMouse(MouseCode)",
+      "memberId": "HeadlessGame/releaseMouse",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "releaseMouse",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.MouseCode"
+      ],
+      "parameterNames": [
+        "button"
+      ],
+      "params": [
+        "MouseCode button"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "button: the button to let go of where the pointer is"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/releaseMouse",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/runSeconds(double)",
+      "memberId": "HeadlessGame/runSeconds",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "runSeconds",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "seconds"
+      ],
+      "params": [
+        "double seconds"
+      ],
+      "summary": "Runs game time.",
+      "description": "Runs game time.",
+      "scratchblock": null,
+      "paramDocs": [
+        "seconds: how long, rounded to whole ticks"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/runSeconds",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/runTicks(int)",
+      "memberId": "HeadlessGame/runTicks",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "runTicks",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "int"
+      ],
+      "parameterNames": [
+        "ticks"
+      ],
+      "params": [
+        "int ticks"
+      ],
+      "summary": "Runs ticks, each 1/60 of a second of game time. The input given before is handed out in the\nfirst of them.",
+      "description": "Runs ticks, each 1/60 of a second of game time. The input given before is handed out in the\nfirst of them.",
+      "scratchblock": null,
+      "paramDocs": [
+        "ticks: how many"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/runTicks",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/runUntil(BooleanSupplier,int)",
+      "memberId": "HeadlessGame/runUntil",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "runUntil",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [
+        "java.util.function.BooleanSupplier",
+        "int"
+      ],
+      "parameterNames": [
+        "condition",
+        "maxTicks"
+      ],
+      "params": [
+        "BooleanSupplier condition",
+        "int maxTicks"
+      ],
+      "summary": "Runs ticks until a condition holds, checked before each tick.",
+      "description": "Runs ticks until a condition holds, checked before each tick.",
+      "scratchblock": null,
+      "paramDocs": [
+        "condition: what to wait for",
+        "maxTicks: the most ticks to run"
+      ],
+      "returns": "whether the condition holds at the end",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/runUntil",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/setStage(Stage)",
+      "memberId": "HeadlessGame/setStage",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "setStage",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Stage"
+      ],
+      "parameterNames": [
+        "stage"
+      ],
+      "params": [
+        "Stage stage"
+      ],
+      "summary": "Shows a stage at once.",
+      "description": "Shows a stage at once.",
+      "scratchblock": null,
+      "paramDocs": [
+        "stage: the stage"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/setStage",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/turnMouseWheel(double)",
+      "memberId": "HeadlessGame/turnMouseWheel",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "turnMouseWheel",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "steps"
+      ],
+      "params": [
+        "double steps"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "steps: notches to turn the wheel; positive is towards the player"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/turnMouseWheel",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "HeadlessGame/typeText(String)",
+      "memberId": "HeadlessGame/typeText",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "className": "HeadlessGame",
+      "methodName": "typeText",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "String text"
+      ],
+      "summary": "Types text, character by character, as `whenCharacterTyped` receives it. It presses no\nkeys: use [pressKey(KeyCode)](pressKey) for Enter or Backspace.",
+      "description": "Types text, character by character, as `whenCharacterTyped` receives it. It presses no\nkeys: use [pressKey(KeyCode)](pressKey) for Enter or Backspace.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the characters"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/HeadlessGame/typeText",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
       "id": "HtmlColor/getRandom()",
       "memberId": "HtmlColor/getRandom",
       "owner": "org.openpatch.scratch.HtmlColor",
@@ -2718,8 +3928,8 @@
       "parameterTypes": [],
       "parameterNames": [],
       "params": [],
-      "summary": "Erases everything drawn on the pen's layer, by any pen or stamp.",
-      "description": "Erases everything drawn on the pen's layer, by any pen or stamp.",
+      "summary": "Erases everything drawn on the pen's layer, by any pen or stamp. A pen with a canvas of its\nown (see [setCanvas(String)](setCanvas)) erases only that canvas.",
+      "description": "Erases everything drawn on the pen's layer, by any pen or stamp. A pen with a canvas of its\nown (see [setCanvas(String)](setCanvas)) erases only that canvas.",
       "scratchblock": "erase all",
       "paramDocs": [],
       "returns": null,
@@ -2732,6 +3942,28 @@
           "description": "Löscht alles Gezeichnete"
         }
       }
+    },
+    {
+      "id": "Pen/getCanvas()",
+      "memberId": "Pen/getCanvas",
+      "owner": "org.openpatch.scratch.Pen",
+      "className": "Pen",
+      "methodName": "getCanvas",
+      "static": false,
+      "returnType": "String",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the name of the pen's own canvas, or null when it draws on its layer's shared canvas",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Pen/getCanvas",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Pen/getColor()",
@@ -2943,6 +4175,36 @@
       "returns": "whether the pen erases instead of drawing",
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Pen/isErasing",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Pen/setCanvas(String)",
+      "memberId": "Pen/setCanvas",
+      "owner": "org.openpatch.scratch.Pen",
+      "className": "Pen",
+      "methodName": "setCanvas",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "name"
+      ],
+      "params": [
+        "String name"
+      ],
+      "summary": "Lets the pen draw on a canvas of its own instead of its layer's shared canvas. The canvas\nbelongs to the pen's layer at the moment the name is first used on a stage (the pen is added\nwith the name set, or gets the name while on the stage). It lies above the layer's shared\ncanvas and the canvases named before it, below the layer's sprites; set the layer first. Pens with the same canvas\nname share it. Erasing with this pen, and [eraseAll()](eraseAll), only touch this canvas, so\npaint can be wiped without wiping the ink drawn above it.",
+      "description": "Lets the pen draw on a canvas of its own instead of its layer's shared canvas. The canvas\nbelongs to the pen's layer at the moment the name is first used on a stage (the pen is added\nwith the name set, or gets the name while on the stage). It lies above the layer's shared\ncanvas and the canvases named before it, below the layer's sprites; set the layer first. Pens with the same canvas\nname share it. Erasing with this pen, and [eraseAll()](eraseAll), only touch this canvas, so\npaint can be wiped without wiping the ink drawn above it.\n\n```java\nPen paint = new Pen();\npaint.setLayer(Layer.MAIN);\npaint.setCanvas(\"paint\");\nPen ink = new Pen();\nink.setLayer(Layer.MAIN);\nink.setCanvas(\"ink\"); // made after \"paint\": always drawn on top of it\n```",
+      "scratchblock": null,
+      "paramDocs": [
+        "name: the canvas's name, or null for the layer's shared canvas"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Pen/setCanvas",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -4998,6 +6260,268 @@
       }
     },
     {
+      "id": "Snapshot/area(double,double,double,double)",
+      "memberId": "Snapshot/area",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "area",
+      "static": false,
+      "returnType": "Snapshot",
+      "parameterTypes": [
+        "double",
+        "double",
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "params": [
+        "double x",
+        "double y",
+        "double width",
+        "double height"
+      ],
+      "summary": "The area of the world to take. The size of the picture follows it, one pixel per world pixel,\nunless [size(int, int)](size) is called after it.",
+      "description": "The area of the world to take. The size of the picture follows it, one pixel per world pixel,\nunless [size(int, int)](size) is called after it.",
+      "scratchblock": null,
+      "paramDocs": [
+        "x: the area's left edge",
+        "y: the area's bottom edge",
+        "width: its width in world pixels",
+        "height: its height in world pixels"
+      ],
+      "returns": "this snapshot",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/area",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Snapshot/layers(Layer[])",
+      "memberId": "Snapshot/layers",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "layers",
+      "static": false,
+      "returnType": "Snapshot",
+      "parameterTypes": [
+        "org.openpatch.scratch.Layer[]"
+      ],
+      "parameterNames": [
+        "layers"
+      ],
+      "params": [
+        "Layer[] layers"
+      ],
+      "summary": "Only these world layers take part, with their canvases and sprites.",
+      "description": "Only these world layers take part, with their canvases and sprites.",
+      "scratchblock": null,
+      "paramDocs": [
+        "layers: the layers; `Layer.UI` is never part of a snapshot"
+      ],
+      "returns": "this snapshot",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/layers",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Snapshot/of(Stage)",
+      "memberId": "Snapshot/of",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "of",
+      "static": true,
+      "returnType": "Snapshot",
+      "parameterTypes": [
+        "org.openpatch.scratch.Stage"
+      ],
+      "parameterNames": [
+        "stage"
+      ],
+      "params": [
+        "Stage stage"
+      ],
+      "summary": "Starts a snapshot of a stage's world.",
+      "description": "Starts a snapshot of a stage's world.",
+      "scratchblock": null,
+      "paramDocs": [
+        "stage: the stage"
+      ],
+      "returns": "the snapshot, to set up and [take()](take)",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/of",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Snapshot/onlyCanvas(String)",
+      "memberId": "Snapshot/onlyCanvas",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "onlyCanvas",
+      "static": false,
+      "returnType": "Snapshot",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "name"
+      ],
+      "params": [
+        "String name"
+      ],
+      "summary": "Takes one named canvas alone, transparent where nothing is drawn on it: no backdrop, no\nsprites, no other canvas.",
+      "description": "Takes one named canvas alone, transparent where nothing is drawn on it: no backdrop, no\nsprites, no other canvas.",
+      "scratchblock": null,
+      "paramDocs": [
+        "name: the canvas's name"
+      ],
+      "returns": "this snapshot",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/onlyCanvas",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Snapshot/size(int,int)",
+      "memberId": "Snapshot/size",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "size",
+      "static": false,
+      "returnType": "Snapshot",
+      "parameterTypes": [
+        "int",
+        "int"
+      ],
+      "parameterNames": [
+        "width",
+        "height"
+      ],
+      "params": [
+        "int width",
+        "int height"
+      ],
+      "summary": "The size of the picture in pixels; the area is stretched to it.",
+      "description": "The size of the picture in pixels; the area is stretched to it.",
+      "scratchblock": null,
+      "paramDocs": [
+        "width: the picture's width",
+        "height: the picture's height"
+      ],
+      "returns": "this snapshot",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/size",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Snapshot/take()",
+      "memberId": "Snapshot/take",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "take",
+      "static": false,
+      "returnType": "Pixels",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Takes the picture, as the world is at this moment.",
+      "description": "Takes the picture, as the world is at this moment.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "its pixels, to read colours from or to [Pixels.save(String) save](/reference/Pixels/save)",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/take",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Snapshot/withoutBackdrop()",
+      "memberId": "Snapshot/withoutBackdrop",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "withoutBackdrop",
+      "static": false,
+      "returnType": "Snapshot",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Leaves out the backdrop and the stage colour: where nothing is drawn, the picture is\ntransparent.",
+      "description": "Leaves out the backdrop and the stage colour: where nothing is drawn, the picture is\ntransparent.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "this snapshot",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/withoutBackdrop",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Snapshot/withoutCanvas(String)",
+      "memberId": "Snapshot/withoutCanvas",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "withoutCanvas",
+      "static": false,
+      "returnType": "Snapshot",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "name"
+      ],
+      "params": [
+        "String name"
+      ],
+      "summary": "Leaves out a named canvas (see [Pen.setCanvas(String)](/reference/Pen/setCanvas)), such as hints drawn for the\nplayer.",
+      "description": "Leaves out a named canvas (see [Pen.setCanvas(String)](/reference/Pen/setCanvas)), such as hints drawn for the\nplayer.",
+      "scratchblock": null,
+      "paramDocs": [
+        "name: the canvas's name"
+      ],
+      "returns": "this snapshot",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/withoutCanvas",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Snapshot/withoutSprites()",
+      "memberId": "Snapshot/withoutSprites",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "className": "Snapshot",
+      "methodName": "withoutSprites",
+      "static": false,
+      "returnType": "Snapshot",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Leaves out the sprites: only the backdrop and what the pens drew.",
+      "description": "Leaves out the sprites: only the backdrop and what the pens drew.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "this snapshot",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Snapshot/withoutSprites",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "SoundPlayback/isPlaying()",
       "memberId": "SoundPlayback/isPlaying",
       "owner": "org.openpatch.scratch.SoundPlayback",
@@ -5193,6 +6717,40 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/addAnimation",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Sprite/addCostume(String,Pixels)",
+      "memberId": "Sprite/addCostume",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "addCostume",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "org.openpatch.scratch.Pixels"
+      ],
+      "parameterNames": [
+        "name",
+        "pixels"
+      ],
+      "params": [
+        "String name",
+        "Pixels pixels"
+      ],
+      "summary": "Adds a costume made from pixels: a drawing the player made, a [Snapshot](/reference/Snapshot) of the level,\na picture computed by the game. No file is read or written, and the picture lives as long as\nthe sprite keeps the costume, so a game can make a new one every round.",
+      "description": "Adds a costume made from pixels: a drawing the player made, a [Snapshot](/reference/Snapshot) of the level,\na picture computed by the game. No file is read or written, and the picture lives as long as\nthe sprite keeps the costume, so a game can make a new one every round.",
+      "scratchblock": null,
+      "paramDocs": [
+        "name: the costume's name",
+        "pixels: the picture"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/addCostume",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -5508,6 +7066,36 @@
           "description": "Sendet eine Nachricht an alle Figuren und die Bühne"
         }
       }
+    },
+    {
+      "id": "Sprite/changeBrightnessEffect(double)",
+      "memberId": "Sprite/changeBrightnessEffect",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "changeBrightnessEffect",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "by"
+      ],
+      "params": [
+        "double by"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": "change [brightness v] effect by (by)",
+      "paramDocs": [
+        "by: how much to change the brightness effect"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/changeBrightnessEffect",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Sprite/changeColorEffect(double)",
@@ -6216,6 +7804,28 @@
           "description": "Gibt die zuletzt eingegebene Antwort zurück, sonst eine leere Zeichenkette"
         }
       }
+    },
+    {
+      "id": "Sprite/getBrightnessEffect()",
+      "memberId": "Sprite/getBrightnessEffect",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "getBrightnessEffect",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the brightness effect, from -100 to 100",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/getBrightnessEffect",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Sprite/getColorEffect()",
@@ -8278,6 +9888,36 @@
       "translations": {}
     },
     {
+      "id": "Sprite/setBrightnessEffect(double)",
+      "memberId": "Sprite/setBrightnessEffect",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "setBrightnessEffect",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "value"
+      ],
+      "params": [
+        "double value"
+      ],
+      "summary": "Scratch's brightness effect: -100 turns the costume black, 100 turns it white, 0 leaves it as\nit is. Its outline stays, so 100 makes a white silhouette, as for a hit flash.",
+      "description": "Scratch's brightness effect: -100 turns the costume black, 100 turns it white, 0 leaves it as\nit is. Its outline stays, so 100 makes a white silhouette, as for a hit flash.",
+      "scratchblock": "set [brightness v] effect to (value)",
+      "paramDocs": [
+        "value: the effect, from -100 to 100"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/setBrightnessEffect",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Sprite/setColorEffect(double)",
       "memberId": "Sprite/setColorEffect",
       "owner": "org.openpatch.scratch.Sprite",
@@ -8998,8 +10638,8 @@
       "parameterTypes": [],
       "parameterNames": [],
       "params": [],
-      "summary": "Stamps the costume onto the canvas of the sprite's pen layer (behind the sprites unless the\npen was moved): a picture of the sprite as it looks now, effects included, that stays.",
-      "description": "Stamps the costume onto the canvas of the sprite's pen layer (behind the sprites unless the\npen was moved): a picture of the sprite as it looks now, effects included, that stays.",
+      "summary": "Stamps the costume onto the canvas of the sprite's pen layer (behind the sprites unless the\npen was moved), or onto the pen's own canvas if it has one: a picture of the sprite as it looks now, effects included, that stays.",
+      "description": "Stamps the costume onto the canvas of the sprite's pen layer (behind the sprites unless the\npen was moved), or onto the pen's own canvas if it has one: a picture of the sprite as it looks now, effects included, that stays.",
       "scratchblock": "stamp",
       "paramDocs": [],
       "returns": null,
@@ -9450,6 +11090,36 @@
       }
     },
     {
+      "id": "Sprite/whenClicked(MouseCode)",
+      "memberId": "Sprite/whenClicked",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "whenClicked",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.MouseCode"
+      ],
+      "parameterNames": [
+        "button"
+      ],
+      "params": [
+        "MouseCode button"
+      ],
+      "summary": "Called when this sprite is clicked, with the button that clicked it: the same moments as\n[whenClicked()](whenClicked), which this calls unless you override it. Override this one to react\nonly to some buttons, for example to open a menu with the right one.",
+      "description": "Called when this sprite is clicked, with the button that clicked it: the same moments as\n[whenClicked()](whenClicked), which this calls unless you override it. Override this one to react\nonly to some buttons, for example to open a menu with the right one.",
+      "scratchblock": null,
+      "paramDocs": [
+        "button: the button that was pressed over the sprite"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/whenClicked",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Sprite/whenDropped()",
       "memberId": "Sprite/whenDropped",
       "owner": "org.openpatch.scratch.Sprite",
@@ -9698,6 +11368,36 @@
       "translations": {}
     },
     {
+      "id": "Sprite/whenReleased(MouseCode)",
+      "memberId": "Sprite/whenReleased",
+      "owner": "org.openpatch.scratch.Sprite",
+      "className": "Sprite",
+      "methodName": "whenReleased",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.MouseCode"
+      ],
+      "parameterNames": [
+        "button"
+      ],
+      "params": [
+        "MouseCode button"
+      ],
+      "summary": "Called when the button that clicked this sprite is released, with that button: the same\nmoments as [whenReleased()](whenReleased), which this calls unless you override it. Each button that\nclicked the sprite is released on its own, also while another one is held.",
+      "description": "Called when the button that clicked this sprite is released, with that button: the same\nmoments as [whenReleased()](whenReleased), which this calls unless you override it. Each button that\nclicked the sprite is released on its own, also while another one is held.",
+      "scratchblock": null,
+      "paramDocs": [
+        "button: the button that clicked the sprite and was released now"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Sprite/whenReleased",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Sprite/whenRemovedFromStage()",
       "memberId": "Sprite/whenRemovedFromStage",
       "owner": "org.openpatch.scratch.Sprite",
@@ -9846,6 +11546,36 @@
           "description": "Fügt der Bühne einen Text hinzu"
         }
       }
+    },
+    {
+      "id": "Stage/add(Group)",
+      "memberId": "Stage/add",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "add",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Group"
+      ],
+      "parameterNames": [
+        "group"
+      ],
+      "params": [
+        "Group group"
+      ],
+      "summary": "Adds a group: every sprite, text and smaller group in it. A group can only be on one stage;\nit leaves the old one.",
+      "description": "Adds a group: every sprite, text and smaller group in it. A group can only be on one stage;\nit leaves the old one.",
+      "scratchblock": null,
+      "paramDocs": [
+        "group: the group"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/add",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Stage/addBackdrop(String,String)",
@@ -10100,6 +11830,36 @@
           "description": "Sendet eine Nachricht an alle whenIReceive-Empfänger"
         }
       }
+    },
+    {
+      "id": "Stage/changeBrightnessEffect(double)",
+      "memberId": "Stage/changeBrightnessEffect",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "changeBrightnessEffect",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "by"
+      ],
+      "params": [
+        "double by"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": "change [brightness v] effect by (by)",
+      "paramDocs": [
+        "by: how much to change the backdrop's brightness effect"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/changeBrightnessEffect",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Stage/changeColorEffect(double)",
@@ -10406,6 +12166,36 @@
       }
     },
     {
+      "id": "Stage/eraseCanvas(String)",
+      "memberId": "Stage/eraseCanvas",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "eraseCanvas",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "name"
+      ],
+      "params": [
+        "String name"
+      ],
+      "summary": "Erases everything drawn on one named canvas (see [Pen.setCanvas(String)](/reference/Pen/setCanvas)), leaving the\nother canvases of its layer alone. A name no pen has drawn with yet erases nothing.",
+      "description": "Erases everything drawn on one named canvas (see [Pen.setCanvas(String)](/reference/Pen/setCanvas)), leaving the\nother canvases of its layer alone. A name no pen has drawn with yet erases nothing.",
+      "scratchblock": null,
+      "paramDocs": [
+        "name: the canvas's name"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/eraseCanvas",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Stage/extension(Class,Supplier)",
       "memberId": "Stage/extension",
       "owner": "org.openpatch.scratch.Stage",
@@ -10524,6 +12314,28 @@
           "description": "Gibt die zuletzt eingegebene Antwort zurück, sonst eine leere Zeichenkette"
         }
       }
+    },
+    {
+      "id": "Stage/getBrightnessEffect()",
+      "memberId": "Stage/getBrightnessEffect",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "getBrightnessEffect",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the backdrop's brightness effect, from -100 to 100",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/getBrightnessEffect",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
     },
     {
       "id": "Stage/getCamera()",
@@ -11320,6 +13132,36 @@
       }
     },
     {
+      "id": "Stage/remove(Group)",
+      "memberId": "Stage/remove",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "remove",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.Group"
+      ],
+      "parameterNames": [
+        "group"
+      ],
+      "params": [
+        "Group group"
+      ],
+      "summary": "Removes a group and everything in it.",
+      "description": "Removes a group and everything in it.",
+      "scratchblock": null,
+      "paramDocs": [
+        "group: the group"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/remove",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "Stage/remove(Text)",
       "memberId": "Stage/remove",
       "owner": "org.openpatch.scratch.Stage",
@@ -11336,8 +13178,8 @@
       "params": [
         "Text text"
       ],
-      "summary": "",
-      "description": "",
+      "summary": "Removes a group and everything in it.",
+      "description": "Removes a group and everything in it.",
       "scratchblock": null,
       "paramDocs": [
         "text: a text of its own to remove"
@@ -11404,8 +13246,8 @@
       "params": [
         "Pen pen"
       ],
-      "summary": "",
-      "description": "",
+      "summary": "Removes a group and everything in it.",
+      "description": "Removes a group and everything in it.",
       "scratchblock": null,
       "paramDocs": [
         "pen: a pen of its own to remove"
@@ -11567,6 +13409,36 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/saveScreenshot",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Stage/setBrightnessEffect(double)",
+      "memberId": "Stage/setBrightnessEffect",
+      "owner": "org.openpatch.scratch.Stage",
+      "className": "Stage",
+      "methodName": "setBrightnessEffect",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "value"
+      ],
+      "params": [
+        "double value"
+      ],
+      "summary": "Scratch's brightness effect on the backdrop: -100 turns it black, 100 white, 0 leaves it as it\nis.",
+      "description": "Scratch's brightness effect on the backdrop: -100 turns it black, 100 white, 0 leaves it as it\nis.",
+      "scratchblock": "set [brightness v] effect to (value)",
+      "paramDocs": [
+        "value: the effect, from -100 to 100"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Stage/setBrightnessEffect",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -13143,6 +15015,58 @@
       "returns": "whether the text is shown",
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/Text/isVisible",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Text/measure()",
+      "memberId": "Text/measure",
+      "owner": "org.openpatch.scratch.Text",
+      "className": "Text",
+      "methodName": "measure",
+      "static": false,
+      "returnType": "TextMetrics",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Measures the text as it would be drawn now: with its font, size, style and width, wrapped and\nwith the fallback font for characters its font lacks, exactly as the stage draws it. The text\nneed not be on a stage.",
+      "description": "Measures the text as it would be drawn now: with its font, size, style and width, wrapped and\nwith the fallback font for characters its font lacks, exactly as the stage draws it. The text\nneed not be on a stage.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "its lines and sizes",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Text/measure",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "Text/measure(String)",
+      "memberId": "Text/measure",
+      "owner": "org.openpatch.scratch.Text",
+      "className": "Text",
+      "methodName": "measure",
+      "static": false,
+      "returnType": "TextMetrics",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "words"
+      ],
+      "params": [
+        "String words"
+      ],
+      "summary": "Measures other words as this text would draw them, without showing them: to pick the longest\nlabel that fits, or the size a box needs before it is made.",
+      "description": "Measures other words as this text would draw them, without showing them: to pick the longest\nlabel that fits, or the size a box needs before it is made.",
+      "scratchblock": null,
+      "paramDocs": [
+        "words: the words to measure"
+      ],
+      "returns": "their lines and sizes in this text's font, size, style and width",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/Text/measure",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -17464,6 +19388,56 @@
       "translations": {}
     },
     {
+      "id": "drawing/Drawing/imageNineSlice(String,double,double,double,double,double)",
+      "memberId": "drawing/Drawing/imageNineSlice",
+      "owner": "org.openpatch.scratch.drawing.Drawing",
+      "className": "Drawing",
+      "methodName": "imageNineSlice",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "double",
+        "double",
+        "double",
+        "double",
+        "double"
+      ],
+      "parameterNames": [
+        "path",
+        "x",
+        "y",
+        "width",
+        "height",
+        "inset"
+      ],
+      "params": [
+        "String path",
+        "double x",
+        "double y",
+        "double width",
+        "double height",
+        "double inset"
+      ],
+      "summary": "An image stretched to a size by nine-slicing, centred on a point: the corners keep their size,\nthe edges stretch along, the middle both ways, as a panel or button that fits any size.\nInsets are in the image's logical pixels (a `name@4x.png` file has a quarter as many as\nit has image pixels).",
+      "description": "An image stretched to a size by nine-slicing, centred on a point: the corners keep their size,\nthe edges stretch along, the middle both ways, as a panel or button that fits any size.\nInsets are in the image's logical pixels (a `name@4x.png` file has a quarter as many as\nit has image pixels).",
+      "scratchblock": null,
+      "paramDocs": [
+        "path: an image file or a built-in sprite name",
+        "x: x of its centre",
+        "y: y of its centre",
+        "width: the width",
+        "height: the height",
+        "inset: how far the corners reach in from every edge"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/drawing/Drawing/imageNineSlice",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "drawing/Drawing/imageWidth(String)",
       "memberId": "drawing/Drawing/imageWidth",
       "owner": "org.openpatch.scratch.drawing.Drawing",
@@ -18159,6 +20133,36 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/extension/Canvas/drawText",
+      "availability": "desktop-only",
+      "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "translations": {}
+    },
+    {
+      "id": "extension/Canvas/imageDensity(String)",
+      "memberId": "extension/Canvas/imageDensity",
+      "owner": "org.openpatch.scratch.extension.Canvas",
+      "className": "Canvas",
+      "methodName": "imageDensity",
+      "static": false,
+      "returnType": "double",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "path"
+      ],
+      "params": [
+        "String path"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "path: an image or a built-in sprite name"
+      ],
+      "returns": "its image pixels per logical pixel: N for a file named `name@Nx.png`, else 1",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/extension/Canvas/imageDensity",
       "availability": "desktop-only",
       "availabilityReason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
       "translations": {}
@@ -21806,6 +23810,36 @@
       "translations": {}
     },
     {
+      "id": "ui/Slider/whenChangeFinished(double)",
+      "memberId": "ui/Slider/whenChangeFinished",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "className": "Slider",
+      "methodName": "whenChangeFinished",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "value"
+      ],
+      "params": [
+        "double value"
+      ],
+      "summary": "Called when the player is done changing the value: the mouse button is let go of after\nclicking or dragging, or a step was made with the keyboard. For what should not happen at\nevery small change, such as saving the settings or playing a sound.",
+      "description": "Called when the player is done changing the value: the mouse button is let go of after\nclicking or dragging, or a step was made with the keyboard. For what should not happen at\nevery small change, such as saving the settings or playing a sound.",
+      "scratchblock": null,
+      "paramDocs": [
+        "value: the value the player chose"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Slider/whenChangeFinished",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "ui/Slider/whenChanged(double)",
       "memberId": "ui/Slider/whenChanged",
       "owner": "org.openpatch.scratch.ui.Slider",
@@ -21831,6 +23865,326 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Slider/whenChanged",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/constructor(String)",
+      "memberId": "ui/TextField/constructor",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "constructor",
+      "static": false,
+      "returnType": "TextField",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "placeholder"
+      ],
+      "params": [
+        "String placeholder"
+      ],
+      "summary": "A text field of 300 × 40 stage pixels.",
+      "description": "A text field of 300 × 40 stage pixels.",
+      "scratchblock": null,
+      "paramDocs": [
+        "placeholder: shown faded while the field is empty"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/constructor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/getMaxLength()",
+      "memberId": "ui/TextField/getMaxLength",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "getMaxLength",
+      "static": false,
+      "returnType": "int",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "the most characters the player can type",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/getMaxLength",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/getValue()",
+      "memberId": "ui/TextField/getValue",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "getValue",
+      "static": false,
+      "returnType": "String",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "what the field says",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/getValue",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/isEditing()",
+      "memberId": "ui/TextField/isEditing",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "isEditing",
+      "static": false,
+      "returnType": "boolean",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": "whether the player is typing into the field now",
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/isEditing",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/setMaxLength(int)",
+      "memberId": "ui/TextField/setMaxLength",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "setMaxLength",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "int"
+      ],
+      "parameterNames": [
+        "maxLength"
+      ],
+      "params": [
+        "int maxLength"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "maxLength: the most characters the player can type"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/setMaxLength",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/setValue(String)",
+      "memberId": "ui/TextField/setValue",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "setValue",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "String text"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: what the field says, cut to the longest text allowed; [whenChanged(String)](whenChanged)\n    is not called"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/setValue",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/startEditing()",
+      "memberId": "ui/TextField/startEditing",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "startEditing",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Starts typing into the field, as a click on it does: it gets the focus too.",
+      "description": "Starts typing into the field, as a click on it does: it gets the focus too.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/startEditing",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/stopEditing()",
+      "memberId": "ui/TextField/stopEditing",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "stopEditing",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [],
+      "parameterNames": [],
+      "params": [],
+      "summary": "Ends typing, as Enter does: [whenSubmitted(String)](whenSubmitted) is called.",
+      "description": "Ends typing, as Enter does: [whenSubmitted(String)](whenSubmitted) is called.",
+      "scratchblock": null,
+      "paramDocs": [],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/stopEditing",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/whenChanged(String)",
+      "memberId": "ui/TextField/whenChanged",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "whenChanged",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "String text"
+      ],
+      "summary": "Called for every change the player types, with what the field says now.",
+      "description": "Called for every change the player types, with what the field says now.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: the text"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/whenChanged",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/whenCharacterTyped(String)",
+      "memberId": "ui/TextField/whenCharacterTyped",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "whenCharacterTyped",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "character"
+      ],
+      "params": [
+        "String character"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "character: "
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/whenCharacterTyped",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/whenKeyPressed(KeyCode)",
+      "memberId": "ui/TextField/whenKeyPressed",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "whenKeyPressed",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "org.openpatch.scratch.KeyCode"
+      ],
+      "parameterNames": [
+        "key"
+      ],
+      "params": [
+        "KeyCode key"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "key: "
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/whenKeyPressed",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/TextField/whenSubmitted(String)",
+      "memberId": "ui/TextField/whenSubmitted",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "className": "TextField",
+      "methodName": "whenSubmitted",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "text"
+      ],
+      "params": [
+        "String text"
+      ],
+      "summary": "Called when the player ends typing with Enter or by clicking somewhere else.",
+      "description": "Called when the player ends typing with Enter or by clicking somewhere else.",
+      "scratchblock": null,
+      "paramDocs": [
+        "text: what the field says"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/TextField/whenSubmitted",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}
@@ -22182,6 +24536,36 @@
       "translations": {}
     },
     {
+      "id": "ui/Widget/setFont(String)",
+      "memberId": "ui/Widget/setFont",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setFont",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String"
+      ],
+      "parameterNames": [
+        "path"
+      ],
+      "params": [
+        "String path"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "path: the label's font file (TrueType), or null for the default font"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setFont",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "ui/Widget/setLabel(String)",
       "memberId": "ui/Widget/setLabel",
       "owner": "org.openpatch.scratch.ui.Widget",
@@ -22212,6 +24596,78 @@
       "translations": {}
     },
     {
+      "id": "ui/Widget/setPanel(String,double)",
+      "memberId": "ui/Widget/setPanel",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setPanel",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "double"
+      ],
+      "parameterNames": [
+        "image",
+        "inset"
+      ],
+      "params": [
+        "String image",
+        "double inset"
+      ],
+      "summary": "Draws the widget's panel from an image instead of the rounded rectangle: nine-sliced, so the\ncorners keep their size whatever the widget's size. Focused, it is drawn a little lighter.",
+      "description": "Draws the widget's panel from an image instead of the rounded rectangle: nine-sliced, so the\ncorners keep their size whatever the widget's size. Focused, it is drawn a little lighter.",
+      "scratchblock": null,
+      "paramDocs": [
+        "image: an image file or a built-in sprite name; null for the rounded rectangle",
+        "inset: how far its corners reach in from every edge, in the image's logical pixels"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setPanel",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/setPanel(String,String,double)",
+      "memberId": "ui/Widget/setPanel",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setPanel",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "java.lang.String",
+        "java.lang.String",
+        "double"
+      ],
+      "parameterNames": [
+        "image",
+        "focusedImage",
+        "inset"
+      ],
+      "params": [
+        "String image",
+        "String focusedImage",
+        "double inset"
+      ],
+      "summary": "Draws the widget's panel from images: one as it is, one while it has the focus (the mouse\nover it, or chosen with the keyboard), both nine-sliced.",
+      "description": "Draws the widget's panel from images: one as it is, one while it has the focus (the mouse\nover it, or chosen with the keyboard), both nine-sliced.",
+      "scratchblock": null,
+      "paramDocs": [
+        "image: the panel; null for the rounded rectangle",
+        "focusedImage: the panel while focused",
+        "inset: how far the corners reach in from every edge, in the images' logical pixels"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setPanel",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
       "id": "ui/Widget/setTextColor(Color)",
       "memberId": "ui/Widget/setTextColor",
       "owner": "org.openpatch.scratch.ui.Widget",
@@ -22237,6 +24693,36 @@
       "returns": null,
       "since": "",
       "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setTextColor",
+      "availability": "implemented",
+      "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "translations": {}
+    },
+    {
+      "id": "ui/Widget/setTextSize(double)",
+      "memberId": "ui/Widget/setTextSize",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "className": "Widget",
+      "methodName": "setTextSize",
+      "static": false,
+      "returnType": "void",
+      "parameterTypes": [
+        "double"
+      ],
+      "parameterNames": [
+        "size"
+      ],
+      "params": [
+        "double size"
+      ],
+      "summary": "",
+      "description": "",
+      "scratchblock": null,
+      "paramDocs": [
+        "size: the label's text size"
+      ],
+      "returns": null,
+      "since": "",
+      "docsUrl": "https://scratch4j.openpatch.org/reference/ui/Widget/setTextSize",
       "availability": "implemented",
       "availabilityReason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
       "translations": {}

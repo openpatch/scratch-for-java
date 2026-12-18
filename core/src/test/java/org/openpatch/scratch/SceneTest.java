@@ -404,6 +404,60 @@ class SceneTest {
   }
 
   @Test
+  void theClickedSpriteHearsWhichButtonClickedItAndEachButtonIsReleasedOnItsOwn() {
+    List<String> events = new ArrayList<>();
+    class Card extends Sprite {
+      final String name;
+
+      Card(String name) {
+        super("red", RED);
+        this.name = name;
+      }
+
+      @Override
+      public void whenClicked(MouseCode button) {
+        events.add(this.name + " clicked " + button);
+      }
+
+      @Override
+      public void whenReleased(MouseCode button) {
+        events.add(this.name + " released " + button);
+      }
+    }
+    this.stage.add(new Card("back"));
+    this.stage.add(new Card("front"));
+    // left held, right pressed and released meanwhile, then left released away from the sprite
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, true, 1, 1));
+    this.game.post(new InputEvent.Button(MouseCode.RIGHT, true, 1, 1));
+    this.game.post(new InputEvent.Button(MouseCode.RIGHT, false, 1, 1));
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, false, 200, 100));
+    this.game.runTicks(1);
+    assertEquals(List.of("front clicked LEFT", "front clicked RIGHT", "front released RIGHT",
+        "front released LEFT"), events);
+  }
+
+  @Test
+  void aSpriteThatOnlyKnowsTheOldClickHearsEveryButtonOnce() {
+    List<String> events = new ArrayList<>();
+    Sprite card = new Sprite("red", RED) {
+      @Override
+      public void whenClicked() {
+        events.add("clicked");
+      }
+
+      @Override
+      public void whenReleased() {
+        events.add("released");
+      }
+    };
+    this.stage.add(card);
+    this.game.post(new InputEvent.Button(MouseCode.RIGHT, true, 1, 1));
+    this.game.post(new InputEvent.Button(MouseCode.RIGHT, false, 1, 1));
+    this.game.runTicks(1);
+    assertEquals(List.of("clicked", "released"), events);
+  }
+
+  @Test
   void aDraggableSpriteFollowsThePointerAndIsDroppedWhereItWasLetGo() {
     List<String> events = new ArrayList<>();
     Sprite back = new Sprite("red", RED);

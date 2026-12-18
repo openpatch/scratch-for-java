@@ -17,10 +17,19 @@ import java.util.List;
  * @param canvasInWorld whether the canvas lies in the world, seen through the camera
  * @param canvasAreaWidth the width the canvas covers, in stage pixels (on screen) or world pixels
  * @param canvasAreaHeight the height it covers
+ * @param namedCanvases the layer's named canvases, drawn after its canvas, oldest first; they cover
+ *     the same area
  */
 public record LayerDraw(int index, boolean canvas, List<CanvasRegion> canvasChanges, List<Item> items,
     boolean world, int canvasWidth, int canvasHeight, boolean canvasInWorld, int canvasAreaWidth,
-    int canvasAreaHeight) {
+    int canvasAreaHeight, List<CanvasDraw> namedCanvases) {
+
+  /** A layer without named canvases. */
+  public LayerDraw(int index, boolean canvas, List<CanvasRegion> canvasChanges, List<Item> items, boolean world,
+      int canvasWidth, int canvasHeight, boolean canvasInWorld, int canvasAreaWidth, int canvasAreaHeight) {
+    this(index, canvas, canvasChanges, items, world, canvasWidth, canvasHeight, canvasInWorld, canvasAreaWidth,
+        canvasAreaHeight, List.of());
+  }
 
   /** A layer whose canvas, if any, covers the screen. */
   public LayerDraw(int index, boolean canvas, List<CanvasRegion> canvasChanges, List<Item> items, boolean world,

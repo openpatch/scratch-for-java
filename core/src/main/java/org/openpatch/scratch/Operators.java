@@ -18,6 +18,7 @@ package org.openpatch.scratch;
  * }</pre>
  *
  * @example.files OperatorsAll.java
+ * @level beginner
  */
 public class Operators {
   private Operators() {}
@@ -75,6 +76,7 @@ public class Operators {
    * @return the minimum
    *
    * @example.files OperatorsMin.java
+   * @level beginner Numbers
    */
   public static final double min(double... v) {
     double m = Double.MAX_VALUE;
@@ -95,6 +97,7 @@ public class Operators {
    * @return the maximum
    *
    * @example.files OperatorsMax.java
+   * @level beginner Numbers
    */
   public static final double max(double... v) {
     double m = Double.NEGATIVE_INFINITY;
@@ -179,6 +182,7 @@ public class Operators {
    * @scratchblock (round (x))
    *
    * @example.files OperatorsRound.java
+   * @level beginner Numbers
    */
   public static final int round(double x) {
     return (int) Math.round(x);
@@ -216,6 +220,7 @@ public class Operators {
    * @scratchblock ((x) mod (y))
    *
    * @example.files OperatorsMod.java
+   * @level beginner Numbers
    */
   public static final double mod(double x, double y) {
     return ((x % y) + y) % y;
@@ -246,6 +251,7 @@ public class Operators {
    * @return the absolute value
    *
    * @example.files OperatorsAbsOf.java
+   * @level beginner Numbers
    */
   public static final int absOf(int x) {
     return Math.abs(x);

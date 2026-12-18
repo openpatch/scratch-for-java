@@ -205,4 +205,89 @@ class UiTest {
     assertSame(level, this.game.getStage());
     assertTrue(this.log.isEmpty(), "the game's buttons heard nothing");
   }
+
+  void type(String text) {
+    text.codePoints().forEach(cp -> this.game.post(new InputEvent.Typed(cp)));
+    this.tick();
+  }
+
+  void click(double x, double y) {
+    this.game.post(new InputEvent.Move(x, y));
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, true, x, y));
+    this.tick();
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, false, x, y));
+    this.tick();
+  }
+
+  @Test
+  void aTextFieldTakesTheKeysWhileTypedIntoAndHandsThemBack() {
+    List<String> submitted = new ArrayList<>();
+    TextField name = new TextField("Your name") {
+      @Override
+      public void whenSubmitted(String text) {
+        submitted.add(text);
+      }
+    };
+    name.setPosition(0, 50);
+    name.setMaxLength(12);
+    this.stage.add(name);
+    this.tick();
+    assertEquals("Your name", name.labelText(), "the placeholder while empty");
+
+    this.click(0, 50);
+    assertTrue(name.isEditing());
+    this.type("wasd ");
+    this.tap(KeyCode.DOWN); // not a letter, but it does not move the focus either
+    assertSame(name, this.focused());
+    this.tap(KeyCode.ENTER);
+    assertFalse(name.isEditing());
+    assertEquals(List.of("wasd "), submitted);
+    assertTrue(this.log.isEmpty(), "Enter and Space pressed no button");
+
+    // Escape gives up and puts the old text back
+    this.tap(KeyCode.SPACE); // the focused field: starts typing
+    assertTrue(name.isEditing());
+    this.tap(KeyCode.BACKSPACE);
+    this.type("ö and more than twelve");
+    assertEquals("wasdö and mo", name.getValue(), "cut at twelve characters");
+    this.tap(KeyCode.ESCAPE);
+    assertEquals("wasd ", name.getValue());
+    assertEquals(1, submitted.size());
+
+    // pasting, then a click on a button ends typing and presses the button
+    this.click(0, 50);
+    this.game.setClipboard("SEED-42\nsecond line");
+    this.game.post(new InputEvent.Key(KeyCode.CTRL, true));
+    this.tap(KeyCode.V);
+    this.game.post(new InputEvent.Key(KeyCode.CTRL, false));
+    this.tick();
+    assertEquals("wasd SEED-42", name.getValue());
+    this.click(0, -100);
+    assertFalse(name.isEditing());
+    assertEquals(List.of("wasd ", "wasd SEED-42"), submitted);
+    assertEquals(List.of("bottom"), this.log);
+  }
+
+  @Test
+  void aSliderSaysWhenThePlayerIsDoneChangingIt() {
+    List<Double> finished = new ArrayList<>();
+    Slider volume = new Slider("Volume", 0, 100, 50) {
+      @Override
+      public void whenChangeFinished(double value) {
+        finished.add(value);
+      }
+    };
+    volume.setPosition(0, -160);
+    this.stage.add(volume);
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, true, volume.getX() + 150 - 16, -160));
+    this.tick();
+    this.game.post(new InputEvent.Move(volume.getX() + 60, -160));
+    this.tick();
+    assertTrue(finished.isEmpty(), "still dragging");
+    this.game.post(new InputEvent.Button(MouseCode.LEFT, false, volume.getX() + 60, -160));
+    this.tick();
+    assertEquals(List.of(volume.getValue()), finished);
+    this.tap(KeyCode.RIGHT);
+    assertEquals(2, finished.size(), "a keyboard step is finished at once");
+  }
 }

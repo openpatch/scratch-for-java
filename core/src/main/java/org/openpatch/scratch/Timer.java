@@ -17,6 +17,7 @@ import org.openpatch.scratch.internal.Game;
  *   }
  * }
  * }</pre>
+ * @level advanced
  */
 public class Timer {
 

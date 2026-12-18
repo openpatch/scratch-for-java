@@ -56,4 +56,25 @@ class EffectsTest {
     assertEquals(14, (out >> 8) & 0xff);
     assertEquals(0, out & 0xff);
   }
+
+  @Test
+  void fullBrightnessIsAWhiteSilhouetteThatKeepsItsEdges() {
+    Effects e = new Effects(0, 0, 0xffffffff, 100);
+    assertEquals(WHITE, e.apply(RED));
+    assertEquals(0x80ffffff, e.apply(0x80123456), "a half-transparent edge stays half transparent");
+    assertEquals(0, e.apply(0), "transparent stays transparent");
+  }
+
+  @Test
+  void brightnessAddsToEveryChannelLikeScratch() {
+    assertEquals(0xffc0c0c0, new Effects(0, 0, 0xffffffff, 25).apply(GREY));
+    assertEquals(0xff000000, new Effects(0, 0, 0xffffffff, -100).apply(WHITE));
+    assertEquals(0xff800000, new Effects(0, 0, 0xffffffff, -50).apply(RED));
+  }
+
+  @Test
+  void brightnessComesBeforeTintAndGhost() {
+    Effects e = new Effects(0, 50, 0xffff0000, 100);
+    assertEquals(0x80ff0000, e.apply(BLACK));
+  }
 }

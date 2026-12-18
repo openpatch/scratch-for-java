@@ -8,6 +8,7 @@ import org.openpatch.scratch.internal.geom.Geometry;
  * ellipses are stored as polygons that stay within a quarter pixel of the true outline.
  *
  * <p>Shapes that only touch, along an edge or at a corner, do not intersect.
+ * @level advanced
  */
 public class Shape {
 

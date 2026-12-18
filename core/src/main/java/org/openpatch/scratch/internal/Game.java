@@ -98,6 +98,8 @@ public final class Game {
   private volatile Stage stage;
   private volatile long tick;
   private volatile LearnerError stopped;
+  /** A headless game the program ended: no ticks run any more. */
+  private volatile boolean ended;
   private volatile Thread gameThread;
   private volatile boolean debug;
   // which parts of debug mode are on: -Dscratch4j.debug presets them, the panel switches them
@@ -437,7 +439,7 @@ public final class Game {
    */
   public void runTicks(int ticks) {
     this.gameThread = Thread.currentThread();
-    for (int i = 0; i < ticks && this.stopped == null; i++) {
+    for (int i = 0; i < ticks && this.stopped == null && !this.ended; i++) {
       this.tick(i == 0);
     }
   }
@@ -684,6 +686,19 @@ public final class Game {
   /** Runs at the end, on the game thread: {@code Window.whenExits()}, extensions' onExit. */
   public void onExit(Runnable hook) {
     this.exitHooks.add(hook);
+  }
+
+  /** {@code Window.exit()} without a window: the exit hooks now, then no more ticks. */
+  public void stopHeadless() {
+    if (!this.ended) {
+      this.ended = true;
+      this.exit();
+    }
+  }
+
+  /** Whether a headless game's program ended through {@code Window.exit()}. */
+  public boolean hasEnded() {
+    return this.ended;
   }
 
   /** The end of the program, on the game thread: the stage's and the exit hooks. */

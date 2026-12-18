@@ -8,10 +8,22 @@ package org.openpatch.scratch.internal.draw;
  *     turn (0 = none, wraps at 200)
  * @param transparency Scratch's ghost effect in percent (0 = opaque, 100 = invisible)
  * @param tint ARGB colour the costume is multiplied by ({@code 0xffffffff} = none)
+ * @param brightness Scratch's brightness effect (-100 = black, 0 = none, 100 = white): adds
+ *     {@code brightness / 100} to every colour channel, the alpha stays
  */
-public record Effects(double colorEffect, double transparency, int tint) {
+public record Effects(double colorEffect, double transparency, int tint, double brightness) {
 
-  public static final Effects NONE = new Effects(0, 0, 0xffffffff);
+  public static final Effects NONE = new Effects(0, 0, 0xffffffff, 0);
+
+  /** Effects without brightness. */
+  public Effects(double colorEffect, double transparency, int tint) {
+    this(colorEffect, transparency, tint, 0);
+  }
+
+  /** The same effects with another brightness, clamped to -100..100. */
+  public Effects withBrightness(double brightness) {
+    return new Effects(this.colorEffect, this.transparency, this.tint, Math.max(-100, Math.min(100, brightness)));
+  }
 
   /**
    * Scratch's own thresholds (sprite.frag in scratch-render): colours darker or greyer than this
@@ -22,10 +34,14 @@ public record Effects(double colorEffect, double transparency, int tint) {
   private static final double MIN_SATURATION = 0.09;
 
   public boolean isNone() {
-    return this.colorEffect % 200 == 0 && this.transparency == 0 && this.tint == 0xffffffff;
+    return this.colorEffect % 200 == 0 && this.transparency == 0 && this.tint == 0xffffffff
+        && this.brightness == 0;
   }
 
-  /** A costume pixel (straight ARGB) with the effects applied, in the order hue, tint, ghost. */
+  /**
+   * A costume pixel (straight ARGB) with the effects applied, in the order hue, brightness, tint,
+   * ghost.
+   */
   public int apply(int argb) {
     int a = argb >>> 24;
     if (a == 0 || this.isNone()) {
@@ -39,6 +55,12 @@ public record Effects(double colorEffect, double transparency, int tint) {
       g = rgb[1];
       b = rgb[2];
     }
+    if (this.brightness != 0) {
+      double add = Math.max(-100, Math.min(100, this.brightness)) / 100 * 255;
+      r = clamp(r + add);
+      g = clamp(g + add);
+      b = clamp(b + add);
+    }
     if (this.tint != 0xffffffff) {
       r = r * ((this.tint >> 16) & 0xff) / 255;
       g = g * ((this.tint >> 8) & 0xff) / 255;
@@ -50,6 +72,10 @@ public record Effects(double colorEffect, double transparency, int tint) {
       a = (int) Math.round(a * keep);
     }
     return a << 24 | r << 16 | g << 8 | b;
+  }
+
+  private static int clamp(double channel) {
+    return (int) Math.round(Math.max(0, Math.min(255, channel)));
   }
 
   /**

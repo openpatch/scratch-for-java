@@ -1,5 +1,8 @@
 ---
 name: {{ name }}
+{{#if levels}}
+navigation: page
+{{/if}}
 {{#if index}}
 index: {{ index }}
 {{/if}}
@@ -43,10 +46,30 @@ and does nothing.
 {{/each}}
 {{/if}}
 
-{{#if classes}}
-## Classes
+{{#if levels}}
+Choose a class to see its methods. Each class starts with a link to its introduction.
 
-{{#each classes}}
-- [{{this}}]({{this}})
+[Beginner](#beginner) · [Advanced](#advanced) · [Expert](#expert) · [Extensions](#extensions) · [All core classes](#all-core-classes)
+
+{{#each levels}}
+## {{title}}
+
+{{#each sections}}
+{{#each names}}[{{this}}]({{@root.path}}/{{this}}){{#unless @last}} · {{/unless}}{{/each}}
+
 {{/each}}
+{{/each}}
+## Extensions
+
+{{#each extensions}}
+- [{{name}}]({{path}})
+{{/each}}
+
+## All core classes
+{{else}}
+[Reference](/reference)
+
+## Classes
 {{/if}}
+
+{{#each classes}}[{{this}}]({{@root.path}}/{{this}}){{#unless @last}} · {{/unless}}{{/each}}

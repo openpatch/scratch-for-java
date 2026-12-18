@@ -153,6 +153,8 @@ public final class Compositor {
 
   private final int width, height;
   private final int background;
+  /** False: nothing behind the parts, the result keeps its transparency. */
+  private final boolean opaque;
   private final List<Part> parts;
 
   /**
@@ -165,7 +167,43 @@ public final class Compositor {
     this.width = width;
     this.height = height;
     this.background = stageColor | 0xff000000;
+    this.opaque = true;
     this.parts = backToFront;
+  }
+
+  /**
+   * A compositor with nothing behind the parts: where they leave gaps, its pixels stay
+   * (partly) transparent.
+   *
+   * @param backToFront the parts, back to front
+   */
+  public Compositor(List<Part> backToFront) {
+    this.width = 0;
+    this.height = 0;
+    this.background = 0;
+    this.opaque = false;
+    this.parts = backToFront;
+  }
+
+  /**
+   * An area of the parts' coordinates (origin in the centre, y up) as {@code outWidth} by {@code
+   * outHeight} pixels, top row first, each sampled at its centre. For snapshots: the parts are
+   * placed in the world, so canvases should be given as lying in the world.
+   *
+   * @param left the area's smallest x
+   * @param bottom the area's smallest y
+   */
+  public int[] render(double left, double bottom, double areaWidth, double areaHeight, int outWidth,
+      int outHeight) {
+    int[] out = new int[outWidth * outHeight];
+    double sx = areaWidth / outWidth, sy = areaHeight / outHeight;
+    for (int py = 0; py < outHeight; py++) {
+      double y = bottom + areaHeight - (py + 0.5) * sy;
+      for (int px = 0; px < outWidth; px++) {
+        out[py * outWidth + px] = this.composite(this.parts, px, py, left + (px + 0.5) * sx, y);
+      }
+    }
+    return out;
   }
 
   /** The opaque colour the world layers show at stage pixel {@code (px, py)} (y down). */
@@ -239,6 +277,12 @@ public final class Compositor {
       g += a * ((c >> 8) & 0xff);
       b += a * (c & 0xff);
       covered += a;
+    }
+    if (!this.opaque) {
+      if (covered <= 0) {
+        return 0;
+      }
+      return clamp(covered * 255) << 24 | clamp(r / covered) << 16 | clamp(g / covered) << 8 | clamp(b / covered);
     }
     if (covered < 0.999) {
       double a = 1 - covered;

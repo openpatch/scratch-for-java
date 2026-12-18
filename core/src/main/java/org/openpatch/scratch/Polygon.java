@@ -2,7 +2,10 @@ package org.openpatch.scratch;
 
 import java.util.Arrays;
 
-/** A polygon given by its corners, concave ones included. The outline closes by itself. */
+/**
+ * A polygon given by its corners, concave ones included. The outline closes by itself.
+ * @level advanced
+ */
 public class Polygon extends Shape {
 
   private double[] corners = new double[0];

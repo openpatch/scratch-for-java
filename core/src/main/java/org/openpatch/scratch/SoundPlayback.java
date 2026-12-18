@@ -5,6 +5,7 @@ import org.openpatch.scratch.internal.audio.AudioEngine;
 /**
  * One copy of a sound started with {@code playSoundCopy}: it can be stopped or made louder or
  * quieter while it plays, independently of other copies.
+ * @level advanced
  */
 public final class SoundPlayback {
 

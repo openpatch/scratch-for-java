@@ -51,6 +51,17 @@ public class Slider extends Widget {
    */
   public void whenChanged(double value) {}
 
+  /**
+   * Called when the player is done changing the value: the mouse button is let go of after
+   * clicking or dragging, or a step was made with the keyboard. For what should not happen at
+   * every small change, such as saving the settings or playing a sound.
+   *
+   * @param value the value the player chose
+   *
+   * @example.files UiExample.java
+   */
+  public void whenChangeFinished(double value) {}
+
   /** @return the value */
   public double getValue() {
     return this.value;
@@ -90,7 +101,13 @@ public class Slider extends Widget {
   @Override
   boolean step(int direction) {
     this.change(this.value + direction * (this.step > 0 ? this.step : (this.max - this.min) / 20));
+    this.whenChangeFinished(this.value);
     return true;
+  }
+
+  @Override
+  void released() {
+    this.whenChangeFinished(this.value);
   }
 
   // the bar takes the right half

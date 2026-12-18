@@ -20,12 +20,12 @@ final class Programs {
       layout(location = 1) in vec2 texCoord;
       layout(location = 2) in vec4 vertexColor;
       layout(location = 3) in vec4 vertexEffectTint;
-      layout(location = 4) in vec2 vertexEffects;   // colour effect in turns, ghost (how much stays)
+      layout(location = 4) in vec3 vertexEffects;   // colour effect in turns, ghost (how much stays), brightness -1..1
       uniform mat3 transform;
       out vec2 uv;
       out vec4 tint;
       flat out vec4 _effectTint;
-      flat out vec2 _effects;
+      flat out vec3 _effects;
       void main() {
         gl_Position = vec4((transform * vec3(position, 1.0)).xy, 0.0, 1.0);
         uv = texCoord;
@@ -37,12 +37,12 @@ final class Programs {
 
   /**
    * The graphic effects, the same maths as {@code Effects.apply} on the CPU: hue turned in HSV,
-   * then tint, then ghost. On straight colours. They come with the vertices, so sprites with
+   * then brightness, then tint, then ghost. On straight colours. They come with the vertices, so sprites with
    * different effects are drawn together.
    */
   static final String EFFECTS = """
       flat in vec4 _effectTint;    // multiplies, straight
-      flat in vec2 _effects;       // colour effect in turns 0..1, ghost: how much stays 0..1
+      flat in vec3 _effects;       // colour effect in turns 0..1, ghost: how much stays 0..1, brightness -1..1
       vec3 _rgb2hsv(vec3 c) {
         vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
         vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
@@ -68,6 +68,9 @@ final class Programs {
           }
           hsv.x = fract(hsv.x + colorEffect);
           c.rgb = _hsv2rgb(hsv);
+        }
+        if (_effects.z != 0.0) {
+          c.rgb = clamp(c.rgb + _effects.z, 0.0, 1.0);
         }
         c *= _effectTint;
         c.a *= _effects.y;

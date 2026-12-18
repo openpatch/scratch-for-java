@@ -1,6 +1,9 @@
 package org.openpatch.scratch;
 
-/** A triangle. */
+/**
+ * A triangle.
+ * @level advanced
+ */
 public class Triangle extends Shape {
 
   /**

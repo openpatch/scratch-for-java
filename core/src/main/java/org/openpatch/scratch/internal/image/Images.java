@@ -5,13 +5,24 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
-/** Loads images by path and keeps them: a costume used by many sprites is decoded once. */
+/**
+ * Loads images by path and keeps the ones used last: a costume used by many sprites is decoded
+ * once. The cache holds at most {@link #LIMIT} pixels, the least recently used go first; a
+ * costume keeps its own image, so only images nothing uses any more are decoded again. A game
+ * that loads a new picture every round (a gallery of saved drawings) does not grow without end.
+ */
 public final class Images {
 
-  private static final Map<String, Image> CACHE = new ConcurrentHashMap<>();
+  /** Pixels the cache keeps at most: 24 million, 96 MB. */
+  static final long LIMIT = 24_000_000L;
+
+  private static final LinkedHashMap<String, Image> CACHE = new LinkedHashMap<>(64, 0.75f, true);
+  private static long cachedPixels;
+  private static long limit = LIMIT;
 
   private Images() {}
 
@@ -22,18 +33,65 @@ public final class Images {
    * @throws IllegalArgumentException when there is no such image or it cannot be decoded
    */
   public static Image load(String path) {
-    Image cached = CACHE.get(path);
-    if (cached != null) {
-      return cached;
+    synchronized (CACHE) {
+      Image cached = CACHE.get(path);
+      if (cached != null) {
+        return cached;
+      }
     }
-    // not computeIfAbsent: decoding may take a while and must not block other paths
+    // decoded outside the lock: decoding may take a while and must not block other paths
     Image image = decode(path);
-    Image raced = CACHE.putIfAbsent(path, image);
-    if (raced != null) {
-      return raced;
+    synchronized (CACHE) {
+      Image raced = CACHE.get(path);
+      if (raced != null) {
+        return raced;
+      }
+      CACHE.put(path, image);
+      cachedPixels += pixels(image);
+      trim();
     }
     org.openpatch.scratch.internal.Assets.noteLoadedLate("image", path);
     return image;
+  }
+
+  private static long pixels(Image image) {
+    return (long) image.getWidth() * image.getHeight();
+  }
+
+  /** Lets go of the least recently used images until the cache fits; the newest always stays. */
+  private static void trim() {
+    Iterator<Image> it = CACHE.values().iterator();
+    while (cachedPixels > limit && CACHE.size() > 1 && it.hasNext()) {
+      cachedPixels -= pixels(it.next());
+      it.remove();
+    }
+  }
+
+  /** Forgets the image of a path, e.g. after the file was written again. */
+  public static void forget(String path) {
+    synchronized (CACHE) {
+      Image image = CACHE.remove(path);
+      if (image != null) {
+        cachedPixels -= pixels(image);
+      }
+    }
+  }
+
+  /** The pixels the cache holds now, for tests. */
+  public static long cachedPixels() {
+    synchronized (CACHE) {
+      return cachedPixels;
+    }
+  }
+
+  /** Sets the cache's limit in pixels, for tests; returns the old one. */
+  public static long setLimit(long pixels) {
+    synchronized (CACHE) {
+      long old = limit;
+      limit = Math.max(0, pixels);
+      trim();
+      return old;
+    }
   }
 
   /** A bundled sprite, turned to face right as sprites do at direction 90 (the atlas says how it is drawn). */
