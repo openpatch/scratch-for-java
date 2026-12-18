@@ -1,8 +1,39 @@
 ---
 name: Changelog
-index: 92
+index: 93
 lang: en
 ---
+
+## 7.4.0
+
+
+
+`HeadlessGame` runs a game without a window, for tests and bots: `runTicks`, `runSeconds`, `runUntil`, keys (`pressKey`, `releaseKey`, `typeText`), the mouse (`moveMouse`, `pressMouse`, `releaseMouse`, `click`, `turnMouseWheel`) in stage coordinates (centre, y up), and `getPixels()`. `Window.getInstance()` returns its window, so stage switches and `exit()` work, and an exception in the game is thrown by the tick that ran it.
+
+
+`Snapshot.of(stage)` takes a picture of an area of the world without the camera, at a size of your choice: `.area(x, y, width, height)`, `.size(w, h)`, `.layers(...)`, `.withoutSprites()`, `.withoutBackdrop()`, `.withoutCanvas(name)`, `.onlyCanvas(name)`, then `.take()` for its `Pixels`. Nothing on the stage changes for it, so a game can save the whole level or one canvas while the camera follows the player.
+
+
+`Sprite.whenClicked(MouseCode)` and `Sprite.whenReleased(MouseCode)` tell the clicked sprite which button clicked it and which one was let go, so a sprite can react to the left button only or open a menu with the right one. When two buttons are held, each is released on its own. By default they call `whenClicked()` and `whenReleased()`, so existing programs behave as before.
+
+
+`Text.measure()` and `Text.measure(String)` return a `TextMetrics`: the lines as they wrap, the size of the words and of the box or bubble around them, the line height and the first baseline. It measures exactly what the stage draws (font, fallback glyphs, wrapping, padding), also for words not shown yet, so a game can pick a label that fits instead of guessing from the number of characters.
+
+
+Scratch's brightness effect for sprites and the backdrop: `setBrightnessEffect`, `changeBrightnessEffect` and `getBrightnessEffect`, from -100 (black) to 100 (white). The outline stays, so 100 gives a white silhouette for a hit flash without a second costume.
+
+
+`Group` keeps sprites, texts and smaller groups together: added with or without an offset from the group's position, they move (`setPosition`, `changePosition`), show, hide, change layer and leave the stage together (`stage.add(group)`, `group.remove()`). A member added to a group on a stage goes onto the stage too, and `contains(x, y)` tells whether a visible member is at a point.
+
+
+`Pen.setCanvas(String)` gives a pen a canvas of its own in its layer, above the layer's shared canvas and the canvases named before it, below the layer's sprites. Erasing with that pen and its `eraseAll()` only touch that canvas, and `Stage.eraseCanvas(String)` erases one canvas: paint can be wiped without wiping the ink drawn above it. A sprite's stamp lands on its pen's canvas.
+
+
+`Sprite.addCostume(name, Pixels)` makes a costume from pixels, such as a `Snapshot` or a drawing, without writing a file. Loaded images are cached up to 24 million pixels and the least recently used go first, so a game that shows a new picture every round no longer keeps all of them; the GPU textures of images nothing uses any more are deleted. `Pixels.save` makes a later costume from the same path show the new picture.
+
+
+The ui extension has a `TextField`: a click or Enter starts typing, Backspace deletes, Ctrl+V pastes, Enter or a click elsewhere ends typing (`whenSubmitted`), Escape gives up; while it is typed into, the keys do not move the focus. Widgets can be drawn from nine-sliced images with `setPanel(image, inset)` or `setPanel(image, focusedImage, inset)`, and their label takes `setFont` and `setTextSize`. `Slider.whenChangeFinished(value)` is called when the player lets go of the slider or makes a keyboard step. `Drawing.imageNineSlice` draws a nine-sliced image.
+
 
 ## 7.3.0
 
