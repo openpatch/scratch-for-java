@@ -15,12 +15,14 @@ package org.openpatch.scratch;
  * this.getPen().down();
  * this.move(50);
  * }</pre>
+ * @level beginner
  */
 public class Pen {
 
   private Stage stage;
   private Sprite sprite;
   private Layer layer = Layer.BACKGROUND;
+  private String canvas;
   private Color color = new Color(0, 0, 255);
   private double size = 1;
   private double transparency;
@@ -40,6 +42,7 @@ public class Pen {
   Pen(Pen pen, Sprite sprite) {
     this.sprite = sprite;
     this.layer = pen.layer;
+    this.canvas = pen.canvas;
     this.color = pen.color;
     this.size = pen.size;
     this.transparency = pen.transparency;
@@ -70,6 +73,7 @@ public class Pen {
    * @param color the colour to draw lines in
    *
    * @example.files PenSetColor.java
+   * @level beginner Drawing
    */
   public void setColor(Color color) {
     this.color = color;
@@ -122,6 +126,7 @@ public class Pen {
    *
    * @example.files PenSetSize.java
    * @scratchblock set pen size to (size)
+   * @level beginner Drawing
    */
   public void setSize(double size) {
     this.size = Math.max(1, size);
@@ -201,6 +206,46 @@ public class Pen {
     this.layer = layer;
   }
 
+  /**
+   * Lets the pen draw on a canvas of its own instead of its layer's shared canvas. The canvas
+   * belongs to the pen's layer at the moment the name is first used on a stage (the pen is added
+   * with the name set, or gets the name while on the stage). It lies above the layer's shared
+   * canvas and the canvases named before it, below the layer's sprites; set the layer first. Pens with the same canvas
+   * name share it. Erasing with this pen, and {@link #eraseAll()}, only touch this canvas, so
+   * paint can be wiped without wiping the ink drawn above it.
+   *
+   * <pre>{@code
+   * Pen paint = new Pen();
+   * paint.setLayer(Layer.MAIN);
+   * paint.setCanvas("paint");
+   * Pen ink = new Pen();
+   * ink.setLayer(Layer.MAIN);
+   * ink.setCanvas("ink"); // made after "paint": always drawn on top of it
+   * }</pre>
+   *
+   * @param name the canvas's name, or null for the layer's shared canvas
+   *
+   * @example.files PenSetCanvas.java
+   * @level expert
+   */
+  public void setCanvas(String name) {
+    this.canvas = name;
+    Stage stage = this.stage();
+    if (stage != null) {
+      stage.claimCanvas(name, this.layer);
+    }
+  }
+
+  /**
+   * @return the name of the pen's own canvas, or null when it draws on its layer's shared canvas
+   *
+   * @example.files PenSetCanvas.java
+   * @level expert
+   */
+  public String getCanvas() {
+    return this.canvas;
+  }
+
   /** @return whether the pen is down and draws when it moves */
   public boolean isDown() {
     return this.down;
@@ -211,6 +256,7 @@ public class Pen {
    *
    * @example.files PenDown.java
    * @scratchblock pen down
+   * @level beginner Drawing
    */
   public void down() {
     this.down = true;
@@ -222,6 +268,7 @@ public class Pen {
    *
    * @example.files PenUp.java
    * @scratchblock pen up
+   * @level beginner Drawing
    */
   public void up() {
     this.down = false;
@@ -234,6 +281,7 @@ public class Pen {
    * @param y world y
    *
    * @example.files PenSetPosition.java
+   * @level beginner Drawing
    */
   public void setPosition(double x, double y) {
     double fromX = this.x, fromY = this.y;
@@ -289,20 +337,26 @@ public class Pen {
    */
   public void stamp() {
     if (this.sprite != null) {
-      this.sprite.stamp(this.layer);
+      this.sprite.stamp(this.layer, this.canvas);
     }
   }
 
   /**
-   * Erases everything drawn on the pen's layer, by any pen or stamp.
+   * Erases everything drawn on the pen's layer, by any pen or stamp. A pen with a canvas of its
+   * own (see {@link #setCanvas(String)}) erases only that canvas.
    *
    * @example.files PenEraseAll.java
    * @scratchblock erase all
+   * @level beginner Drawing
    */
   public void eraseAll() {
     Stage stage = this.stage();
     if (stage != null) {
-      stage.eraseLayer(this.layer);
+      if (this.canvas != null) {
+        stage.eraseCanvas(this.canvas);
+      } else {
+        stage.eraseLayer(this.layer);
+      }
     }
   }
 
@@ -321,6 +375,6 @@ public class Pen {
     int argb = this.erasing
         ? (int) Math.round(255 * opacity) << 24
         : this.color.withAlpha(this.color.getAlpha() * opacity).toARGB();
-    stage.penLine(this.layer, fromX, fromY, toX, toY, this.size, argb, this.erasing);
+    stage.penLine(this.layer, this.canvas, fromX, fromY, toX, toY, this.size, argb, this.erasing);
   }
 }

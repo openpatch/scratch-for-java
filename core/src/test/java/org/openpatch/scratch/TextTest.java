@@ -116,4 +116,40 @@ class TextTest {
     assertFalse(t.isVisible());
     assertTrue(this.frame().overlay().isEmpty());
   }
+
+  @Test
+  void measureReportsWhatTheStageDraws() {
+    Text box = new Text("Paint the whole floor before the bell", 0, 0, 120, TextStyle.BOX);
+    this.stage.add(box);
+    TextMetrics m = box.measure();
+    TextDraw drawn = this.frame().overlay().get(0);
+    assertEquals(drawn.width(), m.boxWidth(), 1e-9);
+    assertEquals(drawn.height(), m.boxHeight(), 1e-9);
+    assertEquals(drawn.layout().lines().size(), m.lineCount());
+    assertTrue(m.lineCount() > 1, "it wraps");
+    assertEquals(m.lineCount() * m.lineHeight(), m.height(), 1e-9);
+    assertEquals(8, m.padding(), 1e-9);
+    assertEquals(m.width() + 16, m.boxWidth(), 1e-9);
+    assertEquals(drawn.layout().lines().get(0).baseline(), m.baseline(), 1e-9);
+  }
+
+  @Test
+  void measureTriesOtherWordsWithoutShowingThem() {
+    Text label = new Text("Go", 0, 0, 0);
+    TextMetrics shortWord = label.measure("Go");
+    TextMetrics longWord = label.measure("Gallery of every painting");
+    assertTrue(longWord.width() > shortWord.width());
+    assertEquals(1, longWord.lineCount(), "plain text without a width does not wrap");
+    assertEquals("Go", label.getText(), "the text still says what it said");
+    assertTrue(shortWord.fitsIn(100, 100));
+    assertFalse(longWord.fitsIn(shortWord.width(), 100));
+    // explicit line breaks and a German umlaut, wrapped at the label's width
+    label.setWidth(80);
+    TextMetrics german = label.measure("Größe\nÜbung macht den Meister");
+    assertTrue(german.lineCount() >= 3, String.valueOf(german.lines()));
+    assertEquals("Größe", german.lines().get(0));
+    for (String line : german.lines()) {
+      assertTrue(label.measure(line).width() <= 80, line);
+    }
+  }
 }

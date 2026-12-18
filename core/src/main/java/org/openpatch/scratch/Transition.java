@@ -17,6 +17,7 @@ import org.openpatch.scratch.internal.image.Images;
  *
  * <p>During a transition the old stage stands still, the new stage's {@code run()} starts once the
  * transition is over, and input is ignored.
+ * @level advanced
  */
 public final class Transition {
 

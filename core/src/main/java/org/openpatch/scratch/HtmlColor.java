@@ -14,6 +14,7 @@ import java.util.Random;
  * }</pre>
  *
  * @example.files HtmlColorAll.java
+ * @level advanced
  */
 public final class HtmlColor {
 

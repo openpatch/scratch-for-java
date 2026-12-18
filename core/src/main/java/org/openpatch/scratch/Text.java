@@ -19,6 +19,7 @@ import org.openpatch.scratch.internal.text.TextLayout;
  * <p>Texts are laid out from the font file at their nominal size, in stage units, so where lines
  * break and how large boxes and bubbles are never depends on the window. They are drawn at the
  * window's resolution, in front of the foreground layer (or in the UI layer), and stay sharp.
+ * @level advanced
  */
 public class Text {
 
@@ -612,11 +613,7 @@ public class Text {
 
   /** The layout as it would be drawn now: font, size and wrapping resolved. */
   TextLayout layout() {
-    boolean bubble = this.style == TextStyle.SPEAK || this.style == TextStyle.THINK;
-    double wrap = bubble && (this.sprite != null || this.width <= 0) ? BUBBLE_MAX_WIDTH
-        : this.bandWidth > 0 ? this.bandWidth : this.width;
-    double inner = this.style == TextStyle.PLAIN ? wrap : wrap - 2 * PADDING;
-    return this.layoutOf(this.text, wrap > 0 ? Math.max(1, inner) : 0);
+    return this.layoutOf(this.text, this.innerWrap());
   }
 
   /** Other words in this text's font and size (the ask box draws its own card around them). */
@@ -627,6 +624,66 @@ public class Text {
       s = f.roundToPixelGrid(s);
     }
     return TextLayout.of(words, f, s, maxWidth);
+  }
+
+  /** Width, height and padding of the box around a layout, in this text's style. */
+  private double[] boxSize(TextLayout layout) {
+    if (this.style == TextStyle.PLAIN) {
+      return new double[] {layout.width(), layout.height(), 0};
+    }
+    double boxWidth = layout.width() + 2 * PADDING;
+    if (this.style != TextStyle.BOX) {
+      boxWidth = Math.max(BUBBLE_MIN_WIDTH, boxWidth);
+    }
+    if (this.bandWidth > 0) {
+      boxWidth = this.bandWidth;
+    }
+    return new double[] {boxWidth, layout.height() + 2 * PADDING, PADDING};
+  }
+
+  /** The wrapping width of the words inside, as {@link #layout()} uses it. */
+  private double innerWrap() {
+    boolean bubble = this.style == TextStyle.SPEAK || this.style == TextStyle.THINK;
+    double wrap = bubble && (this.sprite != null || this.width <= 0) ? BUBBLE_MAX_WIDTH
+        : this.bandWidth > 0 ? this.bandWidth : this.width;
+    double inner = this.style == TextStyle.PLAIN ? wrap : wrap - 2 * PADDING;
+    return wrap > 0 ? Math.max(1, inner) : 0;
+  }
+
+  private TextMetrics metrics(TextLayout layout) {
+    double[] box = this.boxSize(layout);
+    java.util.List<String> lines = new java.util.ArrayList<>();
+    for (TextLayout.Line line : layout.lines()) {
+      lines.add(line.text());
+    }
+    return new TextMetrics(java.util.List.copyOf(lines), layout.width(), layout.height(),
+        layout.font().lineHeight(layout.size()), layout.font().ascent(layout.size()), box[0], box[1], box[2]);
+  }
+
+  /**
+   * Measures the text as it would be drawn now: with its font, size, style and width, wrapped and
+   * with the fallback font for characters its font lacks, exactly as the stage draws it. The text
+   * need not be on a stage.
+   *
+   * @return its lines and sizes
+   *
+   * @example.files TextMeasure.java
+   */
+  public TextMetrics measure() {
+    return this.metrics(this.layout());
+  }
+
+  /**
+   * Measures other words as this text would draw them, without showing them: to pick the longest
+   * label that fits, or the size a box needs before it is made.
+   *
+   * @param words the words to measure
+   * @return their lines and sizes in this text's font, size, style and width
+   *
+   * @example.files TextMeasure.java
+   */
+  public TextMetrics measure(String words) {
+    return this.metrics(this.layoutOf(words == null ? "" : words, this.innerWrap()));
   }
 
   /** The draw-list entry, or null when nothing is shown. */
@@ -659,22 +716,8 @@ public class Text {
       case SPEAK -> TextDraw.Box.SPEECH;
       case THINK -> TextDraw.Box.THOUGHT;
     };
-    double boxWidth, boxHeight, padding;
-    if (box == TextDraw.Box.NONE) {
-      padding = 0;
-      boxWidth = layout.width();
-      boxHeight = layout.height();
-    } else {
-      padding = PADDING;
-      boxWidth = layout.width() + 2 * PADDING;
-      if (box != TextDraw.Box.PLAIN) {
-        boxWidth = Math.max(BUBBLE_MIN_WIDTH, boxWidth);
-      }
-      boxHeight = layout.height() + 2 * PADDING;
-      if (this.bandWidth > 0) {
-        boxWidth = this.bandWidth;
-      }
-    }
+    double[] size = this.boxSize(layout);
+    double boxWidth = size[0], boxHeight = size[1], padding = size[2];
     // horizontally: the anchor is the left edge, the centre or the right edge of the box
     double left = switch (alignCode) {
       case 1 -> anchorX - boxWidth / 2;

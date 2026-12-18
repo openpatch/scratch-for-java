@@ -158,8 +158,8 @@ final class Gpu {
    * buffer upload per flush.
    */
   static final class Batch {
-    // position 2, texture coordinates 2, colour 4, effect tint 4, colour effect + ghost 2
-    static final int FLOATS = 14;
+    // position 2, texture coordinates 2, colour 4, effect tint 4, colour effect + ghost + brightness 3
+    static final int FLOATS = 15;
     private final int vao, vbo;
     private float[] data = new float[FLOATS * 6 * 1024];
     private int size; // floats in data
@@ -178,15 +178,19 @@ final class Gpu {
       glEnableVertexAttribArray(2);
       glVertexAttribPointer(3, 4, GL_FLOAT, false, FLOATS * Float.BYTES, 8L * Float.BYTES);
       glEnableVertexAttribArray(3);
-      glVertexAttribPointer(4, 2, GL_FLOAT, false, FLOATS * Float.BYTES, 12L * Float.BYTES);
+      glVertexAttribPointer(4, 3, GL_FLOAT, false, FLOATS * Float.BYTES, 12L * Float.BYTES);
       glEnableVertexAttribArray(4);
     }
 
     // the effects written into every vertex from now on (programs without effects ignore them)
-    private float effectTurns, effectR = 1, effectG = 1, effectB = 1, effectA = 1, effectGhost = 1;
+    private float effectTurns, effectR = 1, effectG = 1, effectB = 1, effectA = 1, effectGhost = 1, effectBrightness;
 
-    /** The graphic effects of the quads that follow: the colour effect in turns, tint, ghost. */
-    void effects(float turns, float r, float g, float b, float a, float ghost) {
+    /**
+     * The graphic effects of the quads that follow: the colour effect in turns, tint, ghost,
+     * brightness (-1..1).
+     */
+    void effects(float turns, float r, float g, float b, float a, float ghost, float brightness) {
+      this.effectBrightness = brightness;
       this.effectTurns = turns;
       this.effectR = r;
       this.effectG = g;
@@ -215,6 +219,7 @@ final class Gpu {
       d[i + 11] = this.effectA;
       d[i + 12] = this.effectTurns;
       d[i + 13] = this.effectGhost;
+      d[i + 14] = this.effectBrightness;
       this.size += FLOATS;
       this.vertices++;
     }

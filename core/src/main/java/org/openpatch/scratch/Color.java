@@ -20,6 +20,7 @@ package org.openpatch.scratch;
  * Color lighter = orange.withBrightness(100).withSaturation(50);
  * Color next = orange.withHue(orange.getHue() + 10);
  * }</pre>
+ * @level beginner
  */
 public final class Color {
 
@@ -101,6 +102,7 @@ public final class Color {
    *
    * @param argb alpha, red, green and blue in one int
    * @return the colour
+   * @level expert
    */
   public static Color fromARGB(int argb) {
     return new Color((argb >> 16) & 0xff, (argb >> 8) & 0xff, argb & 0xff, argb >>> 24);
@@ -110,6 +112,7 @@ public final class Color {
    * @return red from 0 to 255
    *
    * @example.files ColorGetRed.java
+   * @level beginner Components
    */
   public double getRed() {
     return this.red;
@@ -119,6 +122,7 @@ public final class Color {
    * @return green from 0 to 255
    *
    * @example.files ColorGetGreen.java
+   * @level beginner Components
    */
   public double getGreen() {
     return this.green;
@@ -128,6 +132,7 @@ public final class Color {
    * @return blue from 0 to 255
    *
    * @example.files ColorGetBlue.java
+   * @level beginner Components
    */
   public double getBlue() {
     return this.blue;
@@ -233,6 +238,7 @@ public final class Color {
    * pixels are stored.
    *
    * @return the packed colour
+   * @level expert
    */
   public int toARGB() {
     return (int) Math.round(this.alpha) << 24 | (int) Math.round(this.red) << 16

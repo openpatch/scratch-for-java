@@ -34,6 +34,8 @@ public abstract class Widget extends DrawingSprite {
   private Color background = new Color(32, 36, 52, 230);
   private Color focusColor = new Color(255, 196, 64);
   private Color textColor = new Color(255, 255, 255);
+  private String panel, focusedPanel;
+  private double panelInset;
 
   /**
    * @param text the label
@@ -81,6 +83,58 @@ public abstract class Widget extends DrawingSprite {
   public void setTextColor(Color color) {
     this.textColor = color;
     this.label.setTextColor(color);
+  }
+
+  /**
+   * Draws the widget's panel from an image instead of the rounded rectangle: nine-sliced, so the
+   * corners keep their size whatever the widget's size. Focused, it is drawn a little lighter.
+   *
+   * @param image an image file or a built-in sprite name; null for the rounded rectangle
+   * @param inset how far its corners reach in from every edge, in the image's logical pixels
+   *
+   * @example.files UiCustomWidget.java
+   */
+  public void setPanel(String image, double inset) {
+    this.setPanel(image, image, inset);
+  }
+
+  /**
+   * Draws the widget's panel from images: one as it is, one while it has the focus (the mouse
+   * over it, or chosen with the keyboard), both nine-sliced.
+   *
+   * @param image the panel; null for the rounded rectangle
+   * @param focusedImage the panel while focused
+   * @param inset how far the corners reach in from every edge, in the images' logical pixels
+   *
+   * @example.files UiCustomWidget.java
+   */
+  public void setPanel(String image, String focusedImage, double inset) {
+    this.panel = image;
+    this.focusedPanel = focusedImage == null ? image : focusedImage;
+    this.panelInset = Math.max(0, inset);
+  }
+
+  /**
+   * @param path the label's font file (TrueType), or null for the default font
+   *
+   * @example.files UiCustomWidget.java
+   */
+  public void setFont(String path) {
+    this.label.setFont(path);
+  }
+
+  /**
+   * @param size the label's text size
+   *
+   * @example.files UiCustomWidget.java
+   */
+  public void setTextSize(double size) {
+    this.label.setTextSize(size);
+  }
+
+  /** The label, for measuring what fits. */
+  Text label() {
+    return this.label;
   }
 
   // ---- focus and state -------------------------------------------------------------------
@@ -155,6 +209,17 @@ public abstract class Widget extends DrawingSprite {
   /** The mouse moved to {@code x} while pressed on this widget. */
   void dragTo(double x) {}
 
+  /** The mouse button that pressed this widget was let go of. */
+  void released() {}
+
+  /** Whether the widget takes the keyboard for itself now: the focus does not move. */
+  boolean holdsKeyboard() {
+    return false;
+  }
+
+  /** The mouse pressed somewhere else while this widget had the focus. */
+  void pressedElsewhere() {}
+
   /** What the label shows. */
   String labelText() {
     return this.text;
@@ -182,6 +247,16 @@ public abstract class Widget extends DrawingSprite {
     boolean ring = focused && Focus.of(stage).isVisible();
     if (ring) {
       rounded(drawing, 0, 0, w + 8, h + 8, Math.min(12, (h + 8) / 2), this.focusColor);
+    }
+    if (this.panel != null) {
+      drawing.imageNineSlice(focused ? this.focusedPanel : this.panel, 0, 0, w, h, this.panelInset);
+      if (!this.enabled) {
+        rounded(drawing, 0, 0, w, h, Math.min(8, h / 2), new Color(255, 255, 255, 110));
+      } else if (focused && this.focusedPanel.equals(this.panel)) {
+        rounded(drawing, 0, 0, w, h, Math.min(8, h / 2), new Color(255, 255, 255, 50));
+      }
+      this.drawContent(drawing, w, h, this.focusColor);
+      return;
     }
     Color panel = focused ? mix(this.background, this.focusColor, 0.3) : this.background;
     if (!this.enabled) {

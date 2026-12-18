@@ -2,7 +2,10 @@ package org.openpatch.scratch;
 
 import org.openpatch.scratch.internal.geom.Geometry;
 
-/** A circle. */
+/**
+ * A circle.
+ * @level advanced
+ */
 public class Circle extends Shape {
 
   /**

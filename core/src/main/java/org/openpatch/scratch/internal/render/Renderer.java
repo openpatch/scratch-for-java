@@ -14,6 +14,7 @@ import org.openpatch.scratch.internal.draw.AskDraw;
 import org.openpatch.scratch.internal.draw.CameraDraw;
 import org.openpatch.scratch.internal.draw.ClipDraw;
 import org.openpatch.scratch.internal.draw.ImageDraw;
+import org.openpatch.scratch.internal.draw.CanvasDraw;
 import org.openpatch.scratch.internal.draw.CanvasRegion;
 import org.openpatch.scratch.internal.draw.DrawList;
 import org.openpatch.scratch.internal.draw.Effects;
@@ -87,8 +88,24 @@ public final class Renderer {
   private final Map<String, Program> transitionPrograms = new HashMap<>();
   private final Set<String> brokenShaders = new HashSet<>();
   private final Map<Image, Texture> textures = new WeakHashMap<>();
+
+  /** Tells, once an image is gone, which texture to delete: the weak map alone only forgets it. */
+  private static final class TextureRef extends java.lang.ref.WeakReference<Image> {
+    final Texture texture;
+
+    TextureRef(Image image, Texture texture, java.lang.ref.ReferenceQueue<Image> queue) {
+      super(image, queue);
+      this.texture = texture;
+    }
+  }
+
+  private final java.lang.ref.ReferenceQueue<Image> goneImages = new java.lang.ref.ReferenceQueue<>();
+  /** Keeps the references alive until their image is gone. */
+  private final Set<TextureRef> textureRefs = new HashSet<>();
   /** Canvas textures per stage and layer; let go of when their stage has not been seen a while. */
   private final Map<Integer, Texture[]> canvases = new HashMap<>();
+  /** Per stage, the textures of its named canvases by their number. */
+  private final Map<Integer, Map<Integer, Texture>> namedCanvases = new HashMap<>();
   private final Map<Integer, Long> stageLastSeen = new HashMap<>();
   /** Draw lists whose canvas changes were uploaded already (a list may be drawn several times). */
   private final Map<DrawList, Boolean> uploaded = new IdentityHashMap<>();
@@ -160,6 +177,7 @@ public final class Renderer {
       this.smoothHasPrevious = false;
     }
     this.forgetOldStages(list.stageId());
+    this.deleteGoneTextures();
   }
 
   /**
@@ -593,7 +611,8 @@ public final class Renderer {
     double turns = (e.colorEffect() / 200) % 1;
     int t = e.tint();
     this.batch.effects((float) (turns < 0 ? turns + 1 : turns), ((t >> 16) & 0xff) / 255f, ((t >> 8) & 0xff) / 255f,
-        (t & 0xff) / 255f, (t >>> 24) / 255f, (float) (1 - Math.max(0, Math.min(100, e.transparency())) / 100));
+        (t & 0xff) / 255f, (t >>> 24) / 255f, (float) (1 - Math.max(0, Math.min(100, e.transparency())) / 100),
+        (float) (Math.max(-100, Math.min(100, e.brightness())) / 100));
   }
 
   /** Uploads an image now rather than when it is first drawn (the loading screen). */
@@ -610,8 +629,18 @@ public final class Renderer {
       t = new Texture(image.getWidth(), image.getHeight(), Gpu.premultiply(image.getArgb()), !this.pixelArt,
           !this.pixelArt);
       this.textures.put(image, t);
+      this.textureRefs.add(new TextureRef(image, t, this.goneImages));
     }
     return t;
+  }
+
+  /** Deletes the textures of images nothing uses any more; on the window thread. */
+  private void deleteGoneTextures() {
+    for (java.lang.ref.Reference<? extends Image> ref; (ref = this.goneImages.poll()) != null; ) {
+      TextureRef gone = (TextureRef) ref;
+      this.textureRefs.remove(gone);
+      gone.texture.delete();
+    }
   }
 
   // ---- canvases -------------------------------------------------------------------------
@@ -644,20 +673,48 @@ public final class Renderer {
         t.update(region.x(), region.y(), region.width(), region.height(), region.argb());
       }
     }
+    for (LayerDraw layer : list.layers()) {
+      if (layer.namedCanvases().isEmpty()) {
+        continue;
+      }
+      Map<Integer, Texture> named = this.namedCanvases.computeIfAbsent(list.stageId(), id -> new HashMap<>());
+      for (CanvasDraw canvas : layer.namedCanvases()) {
+        Texture t = named.get(canvas.id());
+        if (t == null || t.width != canvas.width() || t.height != canvas.height()) {
+          if (t != null) {
+            t.delete();
+          }
+          t = new Texture(canvas.width(), canvas.height(), null, !this.pixelArt, false);
+          named.put(canvas.id(), t);
+        }
+        for (CanvasRegion region : canvas.changes()) {
+          t.update(region.x(), region.y(), region.width(), region.height(), region.argb());
+        }
+      }
+    }
     this.stageLastSeen.put(list.stageId(), System.nanoTime());
   }
 
   /** A layer's canvas over the area it covers: the screen, or (through the camera) part of the world. */
   private void drawCanvas(int stageId, LayerDraw layer, View view, int targetW, int targetH, boolean flipped) {
-    Texture[] textures = this.canvases.get(stageId);
-    if (textures == null || textures[layer.index()] == null) {
-      return;
-    }
     double w = layer.canvasAreaWidth() > 0 ? layer.canvasAreaWidth() : view.width();
     double h = layer.canvasAreaHeight() > 0 ? layer.canvasAreaHeight() : view.height();
     double x0 = view.px(-w / 2), y0 = view.py(h / 2);
     double x1 = view.px(w / 2), y1 = view.py(-h / 2);
-    this.drawTexture(textures[layer.index()], x0, y0, x1, y1, targetW, targetH, flipped);
+    Texture[] textures = this.canvases.get(stageId);
+    if (textures != null && textures[layer.index()] != null) {
+      this.drawTexture(textures[layer.index()], x0, y0, x1, y1, targetW, targetH, flipped);
+    }
+    // the layer's named canvases on top, oldest first
+    Map<Integer, Texture> named = this.namedCanvases.get(stageId);
+    if (named != null) {
+      for (CanvasDraw canvas : layer.namedCanvases()) {
+        Texture t = named.get(canvas.id());
+        if (t != null) {
+          this.drawTexture(t, x0, y0, x1, y1, targetW, targetH, flipped);
+        }
+      }
+    }
   }
 
   /** Canvas textures of stages not shown for 30 s go (the stage resends them if shown again). */
@@ -668,6 +725,10 @@ public final class Renderer {
     long now = System.nanoTime();
     this.stageLastSeen.entrySet().removeIf(e -> {
       if (e.getKey() != current && now - e.getValue() > 30_000_000_000L) {
+        Map<Integer, Texture> oldNamed = this.namedCanvases.remove(e.getKey());
+        if (oldNamed != null) {
+          oldNamed.values().forEach(Texture::delete);
+        }
         Texture[] old = this.canvases.remove(e.getKey());
         if (old != null) {
           for (Texture t : old) {
@@ -1183,6 +1244,9 @@ public final class Renderer {
           t.delete();
         }
       }
+    }
+    for (Map<Integer, Texture> named : this.namedCanvases.values()) {
+      named.values().forEach(Texture::delete);
     }
     this.glyphs.delete();
     this.white.delete();

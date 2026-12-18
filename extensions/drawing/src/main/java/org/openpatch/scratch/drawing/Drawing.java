@@ -118,6 +118,45 @@ public final class Drawing {
   }
 
   /**
+   * An image stretched to a size by nine-slicing, centred on a point: the corners keep their size,
+   * the edges stretch along, the middle both ways, as a panel or button that fits any size.
+   * Insets are in the image's logical pixels (a {@code name@4x.png} file has a quarter as many as
+   * it has image pixels).
+   *
+   * @param path an image file or a built-in sprite name
+   * @param x x of its centre
+   * @param y y of its centre
+   * @param width the width
+   * @param height the height
+   * @param inset how far the corners reach in from every edge
+   *
+   * @example.files DrawingSpriteExample.java
+   */
+  public void imageNineSlice(String path, double x, double y, double width, double height, double inset) {
+    double density = this.canvas.imageDensity(path);
+    int iw = this.canvas.imageWidth(path), ih = this.canvas.imageHeight(path);
+    // the cuts in image pixels and where they land, left to right and top to bottom
+    double in = Math.max(0, Math.min(inset, Math.min(width, height) / 2));
+    int cut = (int) Math.round(Math.min(inset * density, Math.min(iw, ih) / 2.0));
+    int[] su = {0, cut, iw - cut, iw};
+    int[] sv = {0, cut, ih - cut, ih};
+    double[] dx = {x - width / 2, x - width / 2 + in, x + width / 2 - in, x + width / 2};
+    double[] dy = {y + height / 2, y + height / 2 - in, y - height / 2 + in, y - height / 2};
+    for (int row = 0; row < 3; row++) {
+      for (int col = 0; col < 3; col++) {
+        int sw = su[col + 1] - su[col], sh = sv[row + 1] - sv[row];
+        if (sw <= 0 || sh <= 0 || dx[col + 1] <= dx[col] || dy[row] <= dy[row + 1]) {
+          continue;
+        }
+        double l = dx[col], r = dx[col + 1], t = dy[row], b = dy[row + 1];
+        this.canvas.drawImageQuad(path, su[col], sv[row], sw, sh,
+            new double[] {this.x(l, t), this.y(l, t), this.x(r, t), this.y(r, t), this.x(r, b), this.y(r, b),
+                this.x(l, b), this.y(l, b)});
+      }
+    }
+  }
+
+  /**
    * @param path an image file or a built-in sprite name
    * @return its width in pixels
    *

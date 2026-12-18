@@ -19,6 +19,7 @@ import java.time.temporal.ChronoUnit;
  * @index-in-docs 5
  *
  * @example.files ClockAll.java
+ * @level advanced
  */
 public final class Clock {
 

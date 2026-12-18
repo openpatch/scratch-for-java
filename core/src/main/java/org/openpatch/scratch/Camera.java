@@ -13,6 +13,7 @@ package org.openpatch.scratch;
  * <p>World coordinates are where sprites are; screen coordinates are where something shows on
  * the stage, with (0, 0) in its centre. The mouse is reported in world coordinates by
  * {@code getMouseX()}, so it can be compared with sprite positions directly.
+ * @level advanced
  */
 public final class Camera {
 

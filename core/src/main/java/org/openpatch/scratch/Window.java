@@ -21,6 +21,7 @@ import org.openpatch.scratch.internal.window.WindowHost;
  * <p>The constructor returns at once; the window runs on a thread of its own and the game ticks
  * 60 times a second of game time. {@code main} may carry on, e.g. with
  * {@code stage.waitSeconds(…)} between steps.
+ * @level beginner
  */
 public class Window {
 
@@ -87,6 +88,22 @@ public class Window {
         pixelArt, smoothPixelArt, frameSmoothing, splashLogo, assets, List.copyOf(registered)));
   }
 
+  /** A window without a screen, for {@link HeadlessGame}: replaces any earlier headless one. */
+  Window(Game game) {
+    synchronized (Window.class) {
+      if (instance != null && instance.host != null) {
+        throw new IllegalStateException("A window is already open: a headless game cannot run beside it.");
+      }
+      instance = this;
+    }
+    this.game = game;
+    this.game.setPixelArt(pixelArt);
+    this.game.getExtensions().install(
+        org.openpatch.scratch.internal.Extensions.discover(List.copyOf(registered), Extension.coreVersion()));
+    this.host = null;
+    game.onExit(this::whenExits);
+  }
+
   /** A released game's window shows its name; anything else is "Scratch for Java". */
   private String windowTitle() {
     String name = org.openpatch.scratch.internal.Release.name();
@@ -97,6 +114,7 @@ public class Window {
    * @return the window, or null before it was created
    *
    * @example.files WindowGetInstance.java
+   * @level expert
    */
   public static Window getInstance() {
     return instance;
@@ -155,12 +173,16 @@ public class Window {
    * {@code new Window}; 0 (the default) turns it off.
    *
    * @param percent how much of the previous frame each presented one keeps, 0 to 100
+   * @level expert
    */
   public static void useFrameSmoothing(double percent) {
     frameSmoothing = Math.max(0, Math.min(100, percent));
   }
 
-  /** @return the frame smoothing in percent, 0 when off */
+  /**
+   * @return the frame smoothing in percent, 0 when off
+   * @level expert
+   */
   public static double getFrameSmoothing() {
     return frameSmoothing;
   }
@@ -208,6 +230,7 @@ public class Window {
    * your own project). Call it before {@code new Window}.
    *
    * @param extension the extension
+   * @level expert
    */
   public static void use(Extension extension) {
     registered.add(extension);
@@ -338,6 +361,7 @@ public class Window {
    * @param stage the stage
    *
    * @example.files WindowSetStage.java
+   * @level beginner Scene
    */
   public void setStage(Stage stage) {
     if (this.game.isGameThread()) {
@@ -413,7 +437,9 @@ public class Window {
    * @example.files WindowSetFullScreen.java
    */
   public void setFullScreen(boolean fullScreen) {
-    this.host.setFullScreen(fullScreen);
+    if (this.host != null) {
+      this.host.setFullScreen(fullScreen);
+    }
   }
 
   /**
@@ -423,7 +449,7 @@ public class Window {
    * @example.files WindowSetFullScreen.java
    */
   public boolean isFullScreen() {
-    return this.host.isFullScreen();
+    return this.host != null && this.host.isFullScreen();
   }
 
   // ---- clipboard ------------------------------------------------------------------------
@@ -549,6 +575,10 @@ public class Window {
    * @example.files WindowExit.java
    */
   public void exit() {
+    if (this.host == null) {
+      this.game.stopHeadless();
+      return;
+    }
     this.host.close();
   }
 
@@ -563,6 +593,7 @@ public class Window {
    * @return the version of Scratch for Java, e.g. "7.0.0"
    *
    * @example.files WindowGetLibraryVersion.java
+   * @level expert
    */
   public String getLibraryVersion() {
     return Extension.coreVersion();
@@ -572,6 +603,7 @@ public class Window {
    * @return "Scratch for Java"
    *
    * @example.files WindowGetLibraryTitle.java
+   * @level expert
    */
   public String getLibraryTitle() {
     return "Scratch for Java";

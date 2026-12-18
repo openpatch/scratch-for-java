@@ -30,6 +30,7 @@ import org.openpatch.scratch.internal.OpenSimplex2S;
  * @see OpenSimplex2S
  *
  * @example.files RandomAll.java
+ * @level advanced
  */
 public class Random {
   private static java.util.Random internalRandom;

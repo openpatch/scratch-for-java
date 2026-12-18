@@ -190,6 +190,42 @@ public class Scratch4JDoclet implements Doclet {
         return packageName; // Return original if no custom name found
     }
 
+    // One method page covers every overload. An explicit @level on any overload
+    // places that page once. Only explicitly selected methods enter Beginner.
+    private String level(Element element, DocletEnvironment env, String fallback) {
+        DocCommentTree doc = env.getDocTrees().getDocCommentTree(element);
+        return doc == null ? fallback : extractCustomTags(doc).getOrDefault("level", fallback);
+    }
+
+    private static class Overview {
+        private final Map<String, Map<String, List<String>>> groups = new LinkedHashMap<>();
+
+        Overview() {
+            for (String level : List.of("beginner", "advanced", "expert")) {
+                groups.put(level, new TreeMap<>());
+            }
+        }
+
+        void add(String label, String name) {
+            String[] parts = label.split(" ", 2);
+            var topics = groups.get(parts[0]);
+            if (topics == null) throw new IllegalArgumentException("Invalid @level for " + name + " " + label);
+            topics.computeIfAbsent(parts.length == 2 ? parts[1] : "", k -> new ArrayList<>()).add(name);
+        }
+
+        List<Map<String, Object>> levels() {
+            List<Map<String, Object>> result = new ArrayList<>();
+            groups.forEach((level, topics) -> {
+                if (topics.isEmpty()) return;
+                List<Map<String, Object>> sections = new ArrayList<>();
+                topics.forEach((topic, names) -> sections.add(Map.of("topic", topic, "names", names)));
+                result.add(Map.of("title", Character.toUpperCase(level.charAt(0)) + level.substring(1),
+                        "sections", sections));
+            });
+            return result;
+        }
+    }
+
     private void generatePackageIndex(String packageName, List<TypeElement> classes,
             DocletEnvironment env, Path outputPath) throws IOException {
         Path packagePath = outputPath.resolve(getRelativePackagePath(packageName));
@@ -242,8 +278,26 @@ public class Scratch4JDoclet implements Doclet {
                 .sorted()
                 .collect(Collectors.toList());
         json.put("classes", classList);
+        json.put("path", referencePath(packageName));
+        if (packageName.equals(BASE_PACKAGE)) {
+            json.put("name", "Reference");
+            json.put("index", 60);
+            Overview overview = new Overview();
+            classes.stream().sorted(Comparator.comparing(c -> c.getSimpleName().toString()))
+                    .forEach(c -> overview.add(level(c, env, "expert"), c.getSimpleName().toString()));
+            json.put("levels", overview.levels());
+            json.put("extensions", packageClasses.keySet().stream()
+                    .filter(pkg -> !pkg.equals(BASE_PACKAGE)).sorted()
+                    .map(pkg -> Map.of("name", pkg.equals(BASE_PACKAGE + ".extension")
+                            ? "Extension API" : getCustomPackageName(pkg, env), "path", referencePath(pkg)))
+                    .toList());
+        }
 
         writeJsonToFile(json, packagePath.resolve("index.md.json"));
+    }
+
+    private String referencePath(String packageName) {
+        return "/reference" + packageName.substring(BASE_PACKAGE.length()).replace('.', '/');
     }
 
     private void processClass(TypeElement classElement, DocletEnvironment env, Path outputPath) {
@@ -361,6 +415,7 @@ public class Scratch4JDoclet implements Doclet {
         json.put("template", "class-constructor");
         json.put("related", new ArrayList<>());
         json.put("name", className + "()");
+        json.put("overview", referencePath(currentPackage) + "/" + className);
         json.put("api", apiMetadata(classElement, constructors, env));
 
         // Parse class documentation
@@ -429,6 +484,17 @@ public class Scratch4JDoclet implements Doclet {
         Map<String, Object> index = new LinkedHashMap<>();
         index.put("template", "class");
         index.put("name", className);
+        index.put("path", referencePath(currentPackage) + "/" + className);
+        Overview overview = new Overview();
+        String fallback = level(classElement, env, "expert").startsWith("expert") ? "expert" : "advanced";
+        List<String> names = methodGroups.keySet().stream().sorted().toList();
+        for (String name : names) {
+            String label = methodGroups.get(name).stream().map(m -> level(m, env, null))
+                    .filter(Objects::nonNull).findFirst().orElse(fallback);
+            overview.add(label, name);
+        }
+        index.put("levels", overview.levels());
+        index.put("methods", names);
         if (indexInDocs != null) {
             index.put("index", indexInDocs);
         }
@@ -510,6 +576,7 @@ public class Scratch4JDoclet implements Doclet {
         }
         json.put("scratchblock", customTags.getOrDefault("scratchblock", ""));
         json.put("class", className);
+        json.put("overview", referencePath(currentPackage) + "/" + className);
         json.put("description", finalDescription.trim());
         if (indexInDocs != null) {
             json.put("index", indexInDocs);

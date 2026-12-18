@@ -2,7 +2,10 @@ package org.openpatch.scratch;
 
 import org.openpatch.scratch.internal.geom.Geometry;
 
-/** An ellipse inside a rectangle along the axes. */
+/**
+ * An ellipse inside a rectangle along the axes.
+ * @level advanced
+ */
 public class Ellipse extends Shape {
 
   /**

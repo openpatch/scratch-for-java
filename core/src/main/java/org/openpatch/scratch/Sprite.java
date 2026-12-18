@@ -33,6 +33,7 @@ import org.openpatch.scratch.internal.image.Images;
  * upwards. Directions are Scratch's too: 0 points up, 90 to the right (the start direction), 180
  * down, 270 to the left. Everything a sprite does happens in ticks of 1/60 s of game time, so
  * {@code move(5)} in {@code run()} moves 5 steps per tick on every computer.
+ * @level beginner
  */
 public class Sprite implements Cloneable {
 
@@ -57,6 +58,7 @@ public class Sprite implements Cloneable {
   private Layer layer = Layer.MAIN;
   private double colorEffect;
   private double transparency;
+  private double brightness;
   private Color tint;
   private Shape hitbox;
   // the last world hitbox and what it was made from (shapes cannot change, so it can be shared)
@@ -100,6 +102,7 @@ public class Sprite implements Cloneable {
    * @param factory makes it
    * @param <T> the state
    * @return the sprite's one instance
+   * @level expert
    */
   public <T> T extension(Class<T> type, java.util.function.Supplier<T> factory) {
     return this.attachments.get(type, factory);
@@ -221,6 +224,21 @@ public class Sprite implements Cloneable {
   // ---- costumes --------------------------------------------------------------
 
   /**
+   * Adds a costume made from pixels: a drawing the player made, a {@link Snapshot} of the level,
+   * a picture computed by the game. No file is read or written, and the picture lives as long as
+   * the sprite keeps the costume, so a game can make a new one every round.
+   *
+   * @param name the costume's name
+   * @param pixels the picture
+   *
+   * @example.files SpriteAddCostumePixels.java
+   * @level beginner Looks
+   */
+  public void addCostume(String name, Pixels pixels) {
+    this.costumes.add(new Costume(name, pixels.toImage(), 1));
+  }
+
+  /**
    * Adds a costume from an image file. The first costume added is the one the sprite wears.
    *
    * <p>A file named with {@code @2x} (or {@code @3x}, {@code @4x}) before its extension, such as
@@ -299,6 +317,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock switch costume to [name v]
    * @example.files SpriteSwitchCostume.java
+   * @level beginner Looks
    */
   public void switchCostume(String name) {
     for (int i = 0; i < this.costumes.size(); i++) {
@@ -328,6 +347,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock next costume
    * @example.files SpriteNextCostume.java
+   * @level beginner Looks
    */
   public void nextCostume() {
     this.switchCostume(this.currentCostume + 1);
@@ -568,6 +588,7 @@ public class Sprite implements Cloneable {
    * @param y pixels from the top edge
    *
    * @example.files SpriteSetRotationCenter.java
+   * @level expert
    */
   public void setRotationCenter(double x, double y) {
     this.rotationCenter = new double[] {x, y};
@@ -582,6 +603,7 @@ public class Sprite implements Cloneable {
    * @param soundPath the sound file
    *
    * @example.files SpriteAddSound.java
+   * @level beginner Sound
    */
   public void addSound(String name, String soundPath) {
     this.sounds.add(name, soundPath);
@@ -608,6 +630,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock start sound [name v]
    * @example.files SpritePlaySound.java
+   * @level beginner Sound
    */
   public void playSound(String name) {
     this.sounds.play(name);
@@ -692,6 +715,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock show
    * @example.files SpriteShow.java
+   * @level beginner Looks
    */
   public void show() {
     this.visible = true;
@@ -702,6 +726,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock hide
    * @example.files SpriteHide.java
+   * @level beginner Looks
    */
   public void hide() {
     this.visible = false;
@@ -731,6 +756,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock set size to (percentage) %
    * @example.files SpriteSetSize.java
+   * @level beginner Looks
    */
   public void setSize(double percent) {
     this.size = Math.max(0, percent);
@@ -818,6 +844,7 @@ public class Sprite implements Cloneable {
    * @param left costume pixels at the left that keep their width
    *
    * @example.files UISpriteSetNineSlice.java
+   * @level expert
    */
   public void setNineSlice(int top, int right, int bottom, int left) {
     this.nineSlice = new int[] {left, top, right, bottom};
@@ -827,6 +854,7 @@ public class Sprite implements Cloneable {
    * Stretches the whole costume again.
    *
    * @example.files UISpriteDisableNineSlice.java
+   * @level expert
    */
   public void disableNineSlice() {
     this.nineSlice = null;
@@ -859,6 +887,34 @@ public class Sprite implements Cloneable {
   /** @return the colour effect */
   public double getColorEffect() {
     return this.colorEffect;
+  }
+
+  /**
+   * Scratch's brightness effect: -100 turns the costume black, 100 turns it white, 0 leaves it as
+   * it is. Its outline stays, so 100 makes a white silhouette, as for a hit flash.
+   *
+   * @param value the effect, from -100 to 100
+   *
+   * @example.files SpriteSetBrightnessEffect.java
+   * @scratchblock set [brightness v] effect to (value)
+   */
+  public void setBrightnessEffect(double value) {
+    this.brightness = Math.max(-100, Math.min(100, value));
+  }
+
+  /**
+   * @param by how much to change the brightness effect
+   *
+   * @example.files SpriteChangeBrightnessEffect.java
+   * @scratchblock change [brightness v] effect by (by)
+   */
+  public void changeBrightnessEffect(double by) {
+    this.setBrightnessEffect(this.brightness + by);
+  }
+
+  /** @return the brightness effect, from -100 to 100 */
+  public double getBrightnessEffect() {
+    return this.brightness;
   }
 
   /**
@@ -925,7 +981,8 @@ public class Sprite implements Cloneable {
   }
 
   Effects effects() {
-    return new Effects(this.colorEffect, this.transparency, this.tint == null ? 0xffffffff : this.tint.toARGB());
+    return new Effects(this.colorEffect, this.transparency, this.tint == null ? 0xffffffff : this.tint.toARGB(),
+        this.brightness);
   }
 
   // ---- layers ------------------------------------------------------------------
@@ -1007,6 +1064,7 @@ public class Sprite implements Cloneable {
    *
    * @example.files SpriteGetX.java
    * @scratchblock (x position)
+   * @level beginner Motion
    */
   public double getX() {
     return this.x;
@@ -1017,6 +1075,7 @@ public class Sprite implements Cloneable {
    *
    * @example.files SpriteGetY.java
    * @scratchblock (y position)
+   * @level beginner Motion
    */
   public double getY() {
     return this.y;
@@ -1039,6 +1098,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock go to x: (x) y: (y)
    * @example.files SpriteSetPosition.java
+   * @level beginner Motion
    */
   public void setPosition(double x, double y) {
     this.x = x;
@@ -1061,6 +1121,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock set x to (x)
    * @example.files SpriteSetX.java
+   * @level beginner Motion
    */
   public void setX(double x) {
     this.setPosition(x, this.y);
@@ -1071,6 +1132,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock set y to (y)
    * @example.files SpriteSetY.java
+   * @level beginner Motion
    */
   public void setY(double y) {
     this.setPosition(this.x, y);
@@ -1081,6 +1143,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock change x by (x)
    * @example.files SpriteChangeX.java
+   * @level beginner Motion
    */
   public void changeX(double dx) {
     this.setPosition(this.x + dx, this.y);
@@ -1091,6 +1154,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock change y by (y)
    * @example.files SpriteChangeY.java
+   * @level beginner Motion
    */
   public void changeY(double dy) {
     this.setPosition(this.x, this.y + dy);
@@ -1122,6 +1186,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock move (steps) steps
    * @example.files SpriteMove.java
+   * @level beginner Motion
    */
   public void move(double steps) {
     double[] d = heading(this.direction);
@@ -1164,6 +1229,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock point in direction (degrees)
    * @example.files SpriteSetDirection.java
+   * @level beginner Motion
    */
   public void setDirection(double degrees) {
     double d = degrees % 360;
@@ -1175,6 +1241,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock turn right (degrees) degrees
    * @example.files SpriteTurnRight.java
+   * @level beginner Motion
    */
   public void turnRight(double degrees) {
     this.setDirection(this.direction + degrees);
@@ -1185,6 +1252,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock turn left (degrees) degrees
    * @example.files SpriteTurnLeft.java
+   * @level beginner Motion
    */
   public void turnLeft(double degrees) {
     this.setDirection(this.direction - degrees);
@@ -1274,6 +1342,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock glide (seconds) secs to x: (x) y: (y)
    * @example.files SpriteGlide.java
+   * @level beginner Motion
    */
   public void glide(double seconds, double x, double y) {
     this.glideFromX = this.x;
@@ -1312,6 +1381,7 @@ public class Sprite implements Cloneable {
    *
    * @example.files SpriteIfOnEdgeBounce.java
    * @scratchblock if on edge, bounce
+   * @level beginner Motion
    */
   public void ifOnEdgeBounce() {
     Stage stage = this.stage;
@@ -1415,6 +1485,7 @@ public class Sprite implements Cloneable {
    * @return the sprite's shaders
    *
    * @example.files SpriteGetShaders.java
+   * @level expert
    */
   public Shaders getShaders() {
     return this.shaders;
@@ -1559,6 +1630,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock &lt;touching [sprite v]?&gt;
    * @example.files SpriteIsTouchingSprite.java
+   * @level beginner Sensing
    */
   public boolean isTouchingSprite(Sprite sprite) {
     Shape mine = this.touchHitbox();
@@ -1654,24 +1726,34 @@ public class Sprite implements Cloneable {
    * @param withGhost false for the sensing sprite itself: its own ghost effect does not hide it
    */
   Compositor.Picture picture(boolean withGhost) {
+    return this.picture(withGhost, false);
+  }
+
+  /** As {@link #picture(boolean)}; {@code inWorld}: in world coordinates, without the camera. */
+  Compositor.Picture picture(boolean withGhost, boolean inWorld) {
     Costume c = this.costume();
     if (!this.visible || c == null || this.stage == null || this.layer == Layer.UI) {
       return null;
     }
     Effects e = this.effects();
     if (!withGhost) {
-      e = new Effects(e.colorEffect(), 0, e.tint());
+      e = new Effects(e.colorEffect(), 0, e.tint(), e.brightness());
     }
     int[] slice = this.width > 0 || this.height > 0 ? this.nineSlice : null;
     if (slice == null) {
-      return new Compositor.Picture(c.image(), this.stage.toScreen(this.costumeToWorld(c)), e);
+      return new Compositor.Picture(c.image(), this.placed(this.costumeToWorld(c), inWorld), e);
     }
     // the renderer's cuts (SpriteDraw.slices), in evenly stretched costume pixels
     int iw = c.image().getWidth(), ih = c.image().getHeight();
     double[] scale = this.scale(c);
-    return new Compositor.Picture(c.image(), this.stage.toScreen(this.costumeToWorld(c)), e,
+    return new Compositor.Picture(c.image(), this.placed(this.costumeToWorld(c), inWorld), e,
         cuts(SpriteDraw.slices(iw, slice[0], slice[2], iw * scale[0], this.size / 100), scale[0], iw),
         cuts(SpriteDraw.slices(ih, slice[1], slice[3], ih * scale[1], this.size / 100), scale[1], ih));
+  }
+
+  /** A costume → world map as the compositor needs it: through the camera, or as it is. */
+  private double[] placed(double[] costumeToWorld, boolean inWorld) {
+    return inWorld ? costumeToWorld : this.stage.toScreen(costumeToWorld);
   }
 
   private static double[][] cuts(double[][] slices, double scale, int size) {
@@ -1734,6 +1816,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock &lt;touching [mouse-pointer v]?&gt;
    * @example.files SpriteIsTouchingMousePointer.java
+   * @level beginner Sensing
    */
   public boolean isTouchingMousePointer() {
     Shape h = this.touchHitbox();
@@ -1746,6 +1829,7 @@ public class Sprite implements Cloneable {
    *
    * @example.files SpriteIsTouchingEdge.java
    * @scratchblock &lt;touching [edge v]?&gt;
+   * @level beginner Sensing
    */
   public boolean isTouchingEdge() {
     Shape h = this.touchHitbox();
@@ -1859,6 +1943,7 @@ public class Sprite implements Cloneable {
    *
    * @example.files SpriteIsKeyPressed.java
    * @scratchblock &lt;key [space v] pressed?&gt;
+   * @level beginner Sensing
    */
   public boolean isKeyPressed(KeyCode key) {
     Game game = Game.currentOrNull();
@@ -1872,6 +1957,7 @@ public class Sprite implements Cloneable {
    *
    * @example.files SpriteWhenKeyPressed.java
    * @scratchblock when [space v] key pressed
+   * @level beginner Events
    */
   public void whenKeyPressed(KeyCode key) {}
 
@@ -1920,8 +2006,22 @@ public class Sprite implements Cloneable {
    *
    * @example.files SpriteWhenClicked.java
    * @scratchblock when this sprite clicked
+   * @level beginner Events
    */
   public void whenClicked() {}
+
+  /**
+   * Called when this sprite is clicked, with the button that clicked it: the same moments as
+   * {@link #whenClicked()}, which this calls unless you override it. Override this one to react
+   * only to some buttons, for example to open a menu with the right one.
+   *
+   * @param button the button that was pressed over the sprite
+   *
+   * @example.files SpriteWhenClickedButton.java
+   */
+  public void whenClicked(MouseCode button) {
+    this.whenClicked();
+  }
 
   /**
    * Called when a mouse button is released anywhere on the stage, once per press. During the
@@ -1941,6 +2041,19 @@ public class Sprite implements Cloneable {
    * @example.files SpriteWhenReleased.java
    */
   public void whenReleased() {}
+
+  /**
+   * Called when the button that clicked this sprite is released, with that button: the same
+   * moments as {@link #whenReleased()}, which this calls unless you override it. Each button that
+   * clicked the sprite is released on its own, also while another one is held.
+   *
+   * @param button the button that clicked the sprite and was released now
+   *
+   * @example.files SpriteWhenClickedButton.java
+   */
+  public void whenReleased(MouseCode button) {
+    this.whenReleased();
+  }
 
   /**
    * Lets the player drag the sprite with the left mouse button, as Scratch's "set drag mode"
@@ -1984,6 +2097,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock broadcast [message v]
    * @example.files SpriteBroadcast.java
+   * @level beginner Events
    */
   public void broadcast(String message) {
     if (this.stage != null) {
@@ -1998,6 +2112,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock when I receive [message v]
    * @example.files SpriteWhenIReceive.java
+   * @level beginner Events
    */
   public void whenIReceive(String message) {}
 
@@ -2020,6 +2135,7 @@ public class Sprite implements Cloneable {
    *
    * @example.files SpritePickRandom.java
    * @scratchblock (pick random (from) to (to))
+   * @level beginner Sensing
    */
   public int pickRandom(int from, int to) {
     return Random.randomInt(from, to);
@@ -2029,6 +2145,7 @@ public class Sprite implements Cloneable {
    * Runs every tick, 60 times a second of game time. Override it with the sprite's code.
    *
    * @example.files SpriteRun.java
+   * @level beginner Events
    */
   public void run() {}
 
@@ -2050,6 +2167,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock say [text]
    * @example.files SpriteSay.java
+   * @level beginner Looks
    */
   public void say(String text) {
     this.text.setStyle(TextStyle.SPEAK);
@@ -2076,6 +2194,7 @@ public class Sprite implements Cloneable {
    *
    * @scratchblock think [text]
    * @example.files SpriteThink.java
+   * @level beginner Looks
    */
   public void think(String text) {
     this.text.setStyle(TextStyle.THINK);
@@ -2228,6 +2347,7 @@ public class Sprite implements Cloneable {
    * @return the sprite's pen, which follows it
    *
    * @example.files SpriteGetPen.java
+   * @level beginner Drawing
    */
   public Pen getPen() {
     return this.pen;
@@ -2235,13 +2355,14 @@ public class Sprite implements Cloneable {
 
   /**
    * Stamps the costume onto the canvas of the sprite's pen layer (behind the sprites unless the
-   * pen was moved): a picture of the sprite as it looks now, effects included, that stays.
+   * pen was moved), or onto the pen's own canvas if it has one: a picture of the sprite as it looks now, effects included, that stays.
    *
    * @example.files SpriteStamp.java
    * @scratchblock stamp
+   * @level beginner Drawing
    */
   public void stamp() {
-    this.stamp(this.pen.getLayer());
+    this.stamp(this.pen.getLayer(), this.pen.getCanvas());
   }
 
   /**
@@ -2253,9 +2374,14 @@ public class Sprite implements Cloneable {
    * @scratchblock stamp
    */
   public void stamp(Layer layer) {
+    this.stamp(layer, null);
+  }
+
+  /** A stamp onto a named canvas, or onto the layer's canvas when {@code canvas} is null. */
+  void stamp(Layer layer, String canvas) {
     Costume c = this.costume();
     if (c != null && this.stage != null) {
-      this.stage.stamp(layer, c.image(), this.costumeToWorld(c), this.effects(), this.layer == Layer.UI);
+      this.stage.stamp(layer, canvas, c.image(), this.costumeToWorld(c), this.effects(), this.layer == Layer.UI);
     }
   }
 

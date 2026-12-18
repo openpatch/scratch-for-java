@@ -201,6 +201,14 @@ public final class Canvas {
     return Images.load(path).getHeight();
   }
 
+  /**
+   * @param path an image or a built-in sprite name
+   * @return its image pixels per logical pixel: N for a file named {@code name@Nx.png}, else 1
+   */
+  public double imageDensity(String path) {
+    return org.openpatch.scratch.internal.Costume.densityOf(path);
+  }
+
   private int withOpacity(Color c) {
     return c.withAlpha(c.getAlpha() * this.opacity).toARGB();
   }

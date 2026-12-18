@@ -13,12 +13,22 @@ library was created. Therefore, the core elements of Scratch are remodeled.
 ## Documentation
 
 If you want to work on the documentation, run the
-development server and edit the files in the website folder.
+development server and edit the pages in `docs/book`.
 
 ```
 cd docs
 npx hyperbook@latest dev
 ```
+
+The Tutorials, Guides and Live Examples sections each have one sidebar link.
+Add new pages to both `index.md` and `index.de.md` in the corresponding folder.
+
+Run `./scripts/reference-docs.sh` to rebuild the reference from Javadoc.
+Use `@level beginner`, `@level advanced` or `@level expert` on a class or method.
+An optional topic groups related methods, for example `@level beginner Motion`.
+One tag covers all overloads on a method page. Untagged classes appear under
+Expert. Untagged methods appear under Advanced for Beginner and Advanced
+classes, and under Expert for Expert classes. All methods remain searchable.
 
 ## Library
 

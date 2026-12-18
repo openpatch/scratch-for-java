@@ -8,7 +8,7 @@
 #   ./scripts/reference-docs.sh
 #
 # The doclet reads @example.files (a reference example under examples/src/main/java/reference),
-# @scratchblock, @index-in-docs, @name-in-docs and @ignore-in-docs. Pages of methods that no
+# @scratchblock, @level, @index-in-docs, @name-in-docs and @ignore-in-docs. Pages of methods that no
 # longer exist are removed: the folder is written afresh.
 set -euo pipefail
 
@@ -48,7 +48,7 @@ echo "reference-docs: writing the HTML Javadoc"
 rm -rf target/apidocs
 javadoc -quiet -public -encoding UTF-8 -charset UTF-8 \
   -tag 'scratchblock:a:Scratch Block:' \
-  -tag 'index-in-docs:X' -tag 'name-in-docs:X' -tag 'ignore-in-docs:X' \
+  -tag 'level:X' -tag 'index-in-docs:X' -tag 'name-in-docs:X' -tag 'ignore-in-docs:X' \
   -tag 'example.files:X' -tag 'example.folder:X' -tag 'desktop-only:X' \
   -d target/apidocs -sourcepath "$WORK/src" -classpath "$(cat "$WORK/classpath")" \
   $PACKAGES

@@ -3,7 +3,9 @@ package org.openpatch.scratch;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.openpatch.scratch.internal.Costume;
 import org.openpatch.scratch.internal.DebugOption;
@@ -14,6 +16,7 @@ import org.openpatch.scratch.internal.canvas.Canvas;
 import org.openpatch.scratch.internal.compose.Compositor;
 import org.openpatch.scratch.internal.draw.AskDraw;
 import org.openpatch.scratch.internal.draw.CameraDraw;
+import org.openpatch.scratch.internal.draw.CanvasDraw;
 import org.openpatch.scratch.internal.draw.DrawList;
 import org.openpatch.scratch.internal.draw.Effects;
 import org.openpatch.scratch.internal.draw.Item;
@@ -41,6 +44,7 @@ import org.openpatch.scratch.internal.text.TextLayout;
  * }</pre>
  *
  * <p>A stage needs the window to exist, since the window sets its size: create the window first.
+ * @level beginner
  */
 public class Stage {
 
@@ -62,6 +66,22 @@ public class Stage {
   private final java.util.Map<String, Monitor> monitors = new java.util.LinkedHashMap<>();
   private final SoundBank sounds = new SoundBank();
   private final Canvas[] canvases = new Canvas[Layer.values().length];
+
+  /** A pen's canvas of its own: drawn above its layer's canvas, in the order they were made. */
+  private static final class NamedCanvas {
+    final String name;
+    final Layer layer;
+    final int id;
+    Canvas canvas;
+
+    NamedCanvas(String name, Layer layer, int id) {
+      this.name = name;
+      this.layer = layer;
+      this.id = id;
+    }
+  }
+
+  private final Map<String, NamedCanvas> namedCanvases = new LinkedHashMap<>();
   /** The world area the pens of the world layers draw on; 0 while they draw on the screen. */
   private int penWorldWidth, penWorldHeight;
   private final List<Costume> backdrops = new ArrayList<>();
@@ -126,6 +146,7 @@ public class Stage {
    * @return the stage's shaders, applied to the picture of its world layers
    *
    * @example.files StageGetShaders.java
+   * @level expert
    */
   public Shaders getShaders() {
     return this.shaders;
@@ -141,6 +162,7 @@ public class Stage {
    * @param factory makes it
    * @param <T> the state
    * @return the stage's one instance
+   * @level expert
    */
   public <T> T extension(Class<T> type, java.util.function.Supplier<T> factory) {
     return this.attachments.get(type, factory);
@@ -210,6 +232,7 @@ public class Stage {
    * @param sprite the sprite
    *
    * @example.files StageAdd.java
+   * @level beginner Scene
    */
   public void add(Sprite sprite) {
     if (sprite.getStage() == this) {
@@ -236,6 +259,7 @@ public class Stage {
     if (!this.pens.contains(pen)) {
       this.pens.add(pen);
       pen.setStage(this);
+      this.claimCanvas(pen.getCanvas(), pen.getLayer());
     }
   }
 
@@ -256,6 +280,37 @@ public class Stage {
     this.texts.add(text);
     text.setStage(this);
     text.whenAddedToStage();
+  }
+
+  /**
+   * Adds a group: every sprite, text and smaller group in it. A group can only be on one stage;
+   * it leaves the old one.
+   *
+   * @param group the group
+   *
+   * @example.files GroupAdd.java
+   */
+  public void add(Group group) {
+    if (group.getStage() == this) {
+      return;
+    }
+    if (group.getStage() != null) {
+      group.getStage().remove(group);
+    }
+    group.setStage(this);
+  }
+
+  /**
+   * Removes a group and everything in it.
+   *
+   * @param group the group
+   *
+   * @example.files GroupAdd.java
+   */
+  public void remove(Group group) {
+    if (group.getStage() == this) {
+      group.setStage(null);
+    }
   }
 
   /**
@@ -475,6 +530,7 @@ public class Stage {
    * Draws and runs the sprites of each layer in the order a comparator gives, back to front.
    *
    * @param comparator the order
+   * @level expert
    */
   public void sortBy(Comparator<? super Sprite> comparator) {
     this.sorting = comparator;
@@ -494,6 +550,7 @@ public class Stage {
    * @param imagePath the image file
    *
    * @example.files StageAddBackdrop.java
+   * @level beginner Scene
    */
   public void addBackdrop(String name, String imagePath) {
     this.addBackdrop(name, imagePath, false);
@@ -576,6 +633,7 @@ public class Stage {
    *
    * @scratchblock switch backdrop to [name v]
    * @example.files StageSwitchBackdrop.java
+   * @level beginner Scene
    */
   public void switchBackdrop(String name) {
     for (int i = 0; i < this.backdrops.size(); i++) {
@@ -591,6 +649,7 @@ public class Stage {
    *
    * @scratchblock next backdrop
    * @example.files StageNextBackdrop.java
+   * @level beginner Scene
    */
   public void nextBackdrop() {
     if (!this.backdrops.isEmpty()) {
@@ -673,7 +732,8 @@ public class Stage {
    * @scratchblock set [color v] effect to (value)
    */
   public void setColorEffect(double value) {
-    this.backdropEffects = new Effects(value, this.backdropEffects.transparency(), this.backdropEffects.tint());
+    this.backdropEffects = new Effects(value, this.backdropEffects.transparency(), this.backdropEffects.tint(),
+        this.backdropEffects.brightness());
   }
 
   /**
@@ -692,6 +752,34 @@ public class Stage {
   }
 
   /**
+   * Scratch's brightness effect on the backdrop: -100 turns it black, 100 white, 0 leaves it as it
+   * is.
+   *
+   * @param value the effect, from -100 to 100
+   *
+   * @example.files StageSetBrightnessEffect.java
+   * @scratchblock set [brightness v] effect to (value)
+   */
+  public void setBrightnessEffect(double value) {
+    this.backdropEffects = this.backdropEffects.withBrightness(value);
+  }
+
+  /**
+   * @param by how much to change the backdrop's brightness effect
+   *
+   * @example.files StageSetBrightnessEffect.java
+   * @scratchblock change [brightness v] effect by (by)
+   */
+  public void changeBrightnessEffect(double by) {
+    this.setBrightnessEffect(this.backdropEffects.brightness() + by);
+  }
+
+  /** @return the backdrop's brightness effect, from -100 to 100 */
+  public double getBrightnessEffect() {
+    return this.backdropEffects.brightness();
+  }
+
+  /**
    * Scratch's ghost effect on the backdrop: the stage colour shows through.
    *
    * @param percent 0 opaque, 100 invisible
@@ -701,7 +789,7 @@ public class Stage {
    */
   public void setTransparency(double percent) {
     this.backdropEffects = new Effects(this.backdropEffects.colorEffect(), Math.max(0, Math.min(100, percent)),
-        this.backdropEffects.tint());
+        this.backdropEffects.tint(), this.backdropEffects.brightness());
   }
 
   /**
@@ -729,7 +817,7 @@ public class Stage {
    */
   public void setTint(Color color) {
     this.backdropEffects = new Effects(this.backdropEffects.colorEffect(), this.backdropEffects.transparency(),
-        color == null ? 0xffffffff : color.toARGB());
+        color == null ? 0xffffffff : color.toARGB(), this.backdropEffects.brightness());
   }
 
   /**
@@ -770,6 +858,7 @@ public class Stage {
    * @param soundPath the sound file
    *
    * @example.files StageAddSound.java
+   * @level beginner Sound
    */
   public void addSound(String name, String soundPath) {
     this.sounds.add(name, soundPath);
@@ -796,6 +885,7 @@ public class Stage {
    *
    * @scratchblock start sound [name v]
    * @example.files StagePlaySound.java
+   * @level beginner Sound
    */
   public void playSound(String name) {
     this.sounds.play(name);
@@ -904,6 +994,11 @@ public class Stage {
         this.canvases[layer.ordinal()] = null;
       }
     }
+    for (NamedCanvas named : this.namedCanvases.values()) {
+      if (named.layer != Layer.UI) {
+        named.canvas = null;
+      }
+    }
   }
 
   /** Whether the pens of this layer draw into the world rather than onto the screen. */
@@ -913,14 +1008,61 @@ public class Stage {
 
   Canvas canvas(Layer layer) {
     Canvas c = this.canvases[layer.ordinal()];
-    if (c == null && this.penInWorld(layer)) {
-      c = new Canvas(this.penWorldWidth, this.penWorldHeight, Window.getPenResolution());
-      this.canvases[layer.ordinal()] = c;
-    } else if (c == null) {
-      c = new Canvas(this.width, this.height, Window.getPenResolution());
+    if (c == null) {
+      c = this.newCanvas(layer);
       this.canvases[layer.ordinal()] = c;
     }
     return c;
+  }
+
+  private Canvas newCanvas(Layer layer) {
+    return this.penInWorld(layer)
+        ? new Canvas(this.penWorldWidth, this.penWorldHeight, Window.getPenResolution())
+        : new Canvas(this.width, this.height, Window.getPenResolution());
+  }
+
+  /**
+   * Takes a canvas name for {@code layer}, placing it above the canvases named before it; its
+   * pixels come with the first line. A name already taken keeps its layer and place.
+   */
+  void claimCanvas(String name, Layer layer) {
+    if (name != null && !this.namedCanvases.containsKey(name)) {
+      this.namedCanvases.put(name, new NamedCanvas(name, layer, this.namedCanvases.size()));
+    }
+  }
+
+  /** A named canvas with its pixels, claimed in {@code layer} if new; null for the layer's own. */
+  private NamedCanvas named(String name, Layer layer) {
+    if (name == null) {
+      return null;
+    }
+    this.claimCanvas(name, layer);
+    NamedCanvas named = this.namedCanvases.get(name);
+    if (named.canvas == null) {
+      named.canvas = this.newCanvas(named.layer);
+    }
+    return named;
+  }
+
+  /** The layer a pen's line lands on: a named canvas keeps the layer it was made in. */
+  Layer layerOf(String canvasName, Layer layer) {
+    NamedCanvas named = canvasName == null ? null : this.namedCanvases.get(canvasName);
+    return named == null ? layer : named.layer;
+  }
+
+  /**
+   * Erases everything drawn on one named canvas (see {@link Pen#setCanvas(String)}), leaving the
+   * other canvases of its layer alone. A name no pen has drawn with yet erases nothing.
+   *
+   * @param name the canvas's name
+   *
+   * @example.files PenSetCanvas.java
+   */
+  public void eraseCanvas(String name) {
+    NamedCanvas named = name == null ? null : this.namedCanvases.get(name);
+    if (named != null && named.canvas != null) {
+      named.canvas.eraseAll();
+    }
   }
 
   /**
@@ -928,6 +1070,16 @@ public class Stage {
    * a canvas in the world takes world points as they are.
    */
   void penLine(Layer layer, double x0, double y0, double x1, double y1, double size, int argb, boolean erasing) {
+    this.penLine(layer, null, x0, y0, x1, y1, size, argb, erasing);
+  }
+
+  /** A pen line onto a named canvas, or onto the layer's canvas when {@code canvasName} is null. */
+  void penLine(Layer layer, String canvasName, double x0, double y0, double x1, double y1, double size, int argb,
+      boolean erasing) {
+    NamedCanvas named = this.named(canvasName, layer);
+    if (named != null) {
+      layer = named.layer;
+    }
     if (layer != Layer.UI && !this.penInWorld(layer)) {
       x0 = this.camera.toScreenX(x0);
       y0 = this.camera.toScreenY(y0);
@@ -935,7 +1087,7 @@ public class Stage {
       y1 = this.camera.toScreenY(y1);
       size *= this.camera.getZoom() / 100;
     }
-    Canvas canvas = this.canvas(layer);
+    Canvas canvas = named != null ? named.canvas : this.canvas(layer);
     if (erasing) {
       canvas.eraseLine(x0, y0, x1, y1, size, argb >>> 24);
     } else {
@@ -944,6 +1096,14 @@ public class Stage {
   }
 
   void stamp(Layer layer, Image costume, double[] costumeToWorld, Effects effects, boolean ui) {
+    this.stamp(layer, null, costume, costumeToWorld, effects, ui);
+  }
+
+  void stamp(Layer layer, String canvasName, Image costume, double[] costumeToWorld, Effects effects, boolean ui) {
+    NamedCanvas named = this.named(canvasName, layer);
+    if (named != null) {
+      layer = named.layer;
+    }
     double[] m = costumeToWorld;
     if (ui && this.penInWorld(layer)) {
       // a UI sprite's screen position, stamped into the world: screen → world through the camera
@@ -954,7 +1114,7 @@ public class Stage {
       double z = this.camera.getZoom() / 100, cx = this.camera.getX(), cy = this.camera.getY();
       m = new double[] {m[0] * z, m[1] * z, m[2] * z, m[3] * z, (m[4] - cx) * z, (m[5] - cy) * z};
     }
-    this.canvas(layer).stamp(costume, m, effects);
+    (named != null ? named.canvas : this.canvas(layer)).stamp(costume, m, effects);
   }
 
   void eraseLayer(Layer layer) {
@@ -973,6 +1133,11 @@ public class Stage {
   public void eraseAll() {
     for (Layer layer : Layer.values()) {
       this.eraseLayer(layer);
+    }
+    for (NamedCanvas named : this.namedCanvases.values()) {
+      if (named.canvas != null) {
+        named.canvas.eraseAll();
+      }
     }
   }
 
@@ -996,8 +1161,7 @@ public class Stage {
           this.backdropEffects));
     }
     for (Layer layer : new Layer[] {Layer.BACKGROUND, Layer.MAIN, Layer.FOREGROUND}) {
-      Canvas canvas = this.canvases[layer.ordinal()];
-      if (canvas != null) {
+      for (Canvas canvas : this.canvasesOf(layer)) {
         parts.add(this.penInWorld(layer)
             ? new Compositor.CanvasPart(canvas, true, this.camera.getX(), this.camera.getY(), this.camera.getZoom() / 100)
             : new Compositor.CanvasPart(canvas));
@@ -1013,6 +1177,72 @@ public class Stage {
       }
     }
     return new Compositor(this.width, this.height, this.color.toARGB(), parts);
+  }
+
+  /**
+   * The pixels of a {@link Snapshot}: an area of the world, without the camera.
+   *
+   * @param only a named canvas alone, or null
+   */
+  int[] snapshot(double left, double bottom, double areaWidth, double areaHeight, int outWidth, int outHeight,
+      Set<Layer> layers, boolean backdrop, boolean sprites, Set<String> without, String only) {
+    List<Compositor.Part> parts = new ArrayList<>();
+    if (only != null) {
+      NamedCanvas named = this.namedCanvases.get(only);
+      if (named != null && named.canvas != null) {
+        parts.add(new Compositor.CanvasPart(named.canvas, true, 0, 0, 1));
+      }
+      return new Compositor(parts).render(left, bottom, areaWidth, areaHeight, outWidth, outHeight);
+    }
+    if (backdrop && !this.backdrops.isEmpty()) {
+      Image image = this.backdrops.get(this.currentBackdrop).image();
+      parts.add(new Compositor.Picture(image, this.backdropToWorld(this.currentBackdrop), this.backdropEffects));
+    }
+    for (Layer layer : new Layer[] {Layer.BACKGROUND, Layer.MAIN, Layer.FOREGROUND}) {
+      if (!layers.contains(layer)) {
+        continue;
+      }
+      // a canvas on the screen is placed as the screen shows it with the camera at its start
+      if (this.canvases[layer.ordinal()] != null) {
+        parts.add(new Compositor.CanvasPart(this.canvases[layer.ordinal()], true, 0, 0, 1));
+      }
+      for (NamedCanvas named : this.namedCanvases.values()) {
+        if (named.layer == layer && named.canvas != null && !without.contains(named.name)) {
+          parts.add(new Compositor.CanvasPart(named.canvas, true, 0, 0, 1));
+        }
+      }
+      if (sprites) {
+        for (Sprite s : this.sprites.get(layer.ordinal())) {
+          Compositor.Picture picture = s.picture(true, true);
+          if (picture != null) {
+            parts.add(picture);
+          }
+        }
+      }
+    }
+    Compositor compositor = backdrop ? new Compositor(1, 1, this.color.toARGB(), parts) : new Compositor(parts);
+    return compositor.render(left, bottom, areaWidth, areaHeight, outWidth, outHeight);
+  }
+
+  /** The area pens draw on: the world area of {@link #usePensInWorld}, or the stage's. */
+  double[] penArea() {
+    return this.penWorldWidth > 0
+        ? new double[] {this.penWorldWidth, this.penWorldHeight}
+        : new double[] {this.width, this.height};
+  }
+
+  /** A layer's canvases that exist, back to front: its own, then its named ones. */
+  private List<Canvas> canvasesOf(Layer layer) {
+    List<Canvas> list = new ArrayList<>();
+    if (this.canvases[layer.ordinal()] != null) {
+      list.add(this.canvases[layer.ordinal()]);
+    }
+    for (NamedCanvas named : this.namedCanvases.values()) {
+      if (named.layer == layer && named.canvas != null) {
+        list.add(named.canvas);
+      }
+    }
+    return list;
   }
 
   /** Whether two boxes overlap or lie within a pixel of each other (sampling rounds to pixels). */
@@ -1060,6 +1290,7 @@ public class Stage {
    *
    * @scratchblock broadcast [message v]
    * @example.files StageBroadcast.java
+   * @level beginner Events
    */
   public void broadcast(String message) {
     for (Sprite s : this.spritesInOrder()) {
@@ -1075,6 +1306,7 @@ public class Stage {
    *
    * @scratchblock when I receive [message v]
    * @example.files StageWhenIReceive.java
+   * @level beginner Events
    */
   public void whenIReceive(String message) {}
 
@@ -1085,6 +1317,7 @@ public class Stage {
    *
    * @example.files StageWhenKeyPressed.java
    * @scratchblock when [space v] key pressed
+   * @level beginner Events
    */
   public void whenKeyPressed(KeyCode key) {}
 
@@ -1143,6 +1376,7 @@ public class Stage {
    *
    * @example.files StageIsKeyPressed.java
    * @scratchblock &lt;key [space v] pressed?&gt;
+   * @level beginner Sensing
    */
   public boolean isKeyPressed(KeyCode key) {
     return Game.current().getInput().isKeyDown(key);
@@ -1210,6 +1444,7 @@ public class Stage {
    *
    * @example.files StagePickRandom.java
    * @scratchblock (pick random (from) to (to))
+   * @level beginner Sensing
    */
   public int pickRandom(int from, int to) {
     return Random.randomInt(from, to);
@@ -1304,6 +1539,7 @@ public class Stage {
    *
    * @scratchblock ask [question] and wait
    * @example.files StageAsk.java
+   * @level beginner Sensing
    */
   public void ask(String question) {
     this.askingSprite = null;
@@ -1334,6 +1570,7 @@ public class Stage {
    *
    * @scratchblock (answer)
    * @example.files StageGetAnswer.java
+   * @level beginner Sensing
    */
   public String getAnswer() {
     return this.answer;
@@ -1347,6 +1584,7 @@ public class Stage {
    * @param text the text to copy
    *
    * @example.files StageClipboard.java
+   * @level expert
    */
   public void setClipboard(String text) {
     Game.current().setClipboard(text);
@@ -1361,6 +1599,7 @@ public class Stage {
    * @return the clipboard's text, "" when it is empty or holds no text
    *
    * @example.files StageClipboard.java
+   * @level expert
    */
   public String getClipboard() {
     return Game.current().getClipboard();
@@ -1400,6 +1639,7 @@ public class Stage {
    * Runs every tick before the sprites' {@code run()}. Override it with the stage's code.
    *
    * @example.files StageRun.java
+   * @level beginner Events
    */
   public void run() {}
 
@@ -1525,7 +1765,7 @@ public class Stage {
           this.dragOffsetY = clicked.getY() - at.getY();
           clicked.goToFrontLayer(); // as in Scratch
         }
-        clicked.whenClicked();
+        clicked.whenClicked(b.button());
       }
     } else if (event instanceof InputEvent.Button b) {
       Sprite dropped = b.button() == MouseCode.LEFT ? this.dragged : null;
@@ -1543,7 +1783,7 @@ public class Stage {
       }
       Sprite released = this.pressedSprites.remove(b.button());
       if (released != null && released.getStage() == this) {
-        released.whenReleased();
+        released.whenReleased(b.button());
       }
       if (dropped != null && dropped.getStage() == this) {
         dropped.whenDropped();
@@ -1622,9 +1862,16 @@ public class Stage {
       }
       Canvas canvas = this.canvases[layer.ordinal()];
       boolean inWorld = this.penInWorld(layer);
+      List<CanvasDraw> named = new ArrayList<>();
+      for (NamedCanvas n : this.namedCanvases.values()) {
+        if (n.layer == layer && n.canvas != null) {
+          named.add(new CanvasDraw(n.id, n.canvas.takeChanges(), n.canvas.getWidth(), n.canvas.getHeight()));
+        }
+      }
       layers.add(new LayerDraw(layer.ordinal(), canvas != null, canvas == null ? List.of() : canvas.takeChanges(),
           items, layer != Layer.UI, canvas == null ? 0 : canvas.getWidth(), canvas == null ? 0 : canvas.getHeight(),
-          inWorld, inWorld ? this.penWorldWidth : this.width, inWorld ? this.penWorldHeight : this.height));
+          inWorld, inWorld ? this.penWorldWidth : this.width, inWorld ? this.penWorldHeight : this.height,
+          List.copyOf(named)));
     }
     SpriteDraw backdrop = null;
     if (!this.backdrops.isEmpty()) {
@@ -1830,6 +2077,11 @@ public class Stage {
         for (Canvas c : stage.canvases) {
           if (c != null) {
             c.resendAll();
+          }
+        }
+        for (NamedCanvas n : stage.namedCanvases.values()) {
+          if (n.canvas != null) {
+            n.canvas.resendAll();
           }
         }
       }

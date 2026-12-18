@@ -80,6 +80,42 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Color/withRed](/reference/Color/withRed) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Color/withSaturation](/reference/Color/withSaturation) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Ellipse/constructor](/reference/Ellipse/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/add](/reference/Group/add) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/changePosition](/reference/Group/changePosition) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/constructor](/reference/Group/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/contains](/reference/Group/contains) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/getSprites](/reference/Group/getSprites) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/getStage](/reference/Group/getStage) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/getTexts](/reference/Group/getTexts) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/getX](/reference/Group/getX) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/getY](/reference/Group/getY) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/goToFrontLayer](/reference/Group/goToFrontLayer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/hide](/reference/Group/hide) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/isVisible](/reference/Group/isVisible) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/remove](/reference/Group/remove) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/setLayer](/reference/Group/setLayer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/setPosition](/reference/Group/setPosition) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/setX](/reference/Group/setX) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/setY](/reference/Group/setY) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Group/show](/reference/Group/show) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [HeadlessGame/click](/reference/HeadlessGame/click) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/constructor](/reference/HeadlessGame/constructor) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/getPixels](/reference/HeadlessGame/getPixels) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/getStage](/reference/HeadlessGame/getStage) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/getTicks](/reference/HeadlessGame/getTicks) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/getWindow](/reference/HeadlessGame/getWindow) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/hasEnded](/reference/HeadlessGame/hasEnded) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/moveMouse](/reference/HeadlessGame/moveMouse) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/pressKey](/reference/HeadlessGame/pressKey) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/pressMouse](/reference/HeadlessGame/pressMouse) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/releaseKey](/reference/HeadlessGame/releaseKey) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/releaseMouse](/reference/HeadlessGame/releaseMouse) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/runSeconds](/reference/HeadlessGame/runSeconds) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/runTicks](/reference/HeadlessGame/runTicks) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/runUntil](/reference/HeadlessGame/runUntil) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/setStage](/reference/HeadlessGame/setStage) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/turnMouseWheel](/reference/HeadlessGame/turnMouseWheel) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [HeadlessGame/typeText](/reference/HeadlessGame/typeText) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
 | [HtmlColor/constructor](/reference/HtmlColor/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [HtmlColor/getRandom](/reference/HtmlColor/getRandom) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Operators/absOf](/reference/Operators/absOf) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -110,6 +146,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Pen/constructor](/reference/Pen/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/down](/reference/Pen/down) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/eraseAll](/reference/Pen/eraseAll) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Pen/getCanvas](/reference/Pen/getCanvas) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/getColor](/reference/Pen/getColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/getLayer](/reference/Pen/getLayer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/getPosition](/reference/Pen/getPosition) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -119,6 +156,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Pen/goToRandomPosition](/reference/Pen/goToRandomPosition) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/isDown](/reference/Pen/isDown) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/isErasing](/reference/Pen/isErasing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Pen/setCanvas](/reference/Pen/setCanvas) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/setColor](/reference/Pen/setColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/setErasing](/reference/Pen/setErasing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Pen/setLayer](/reference/Pen/setLayer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -172,6 +210,16 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Shape/rotate](/reference/Shape/rotate) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Shape/scale](/reference/Shape/scale) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Shape/translate](/reference/Shape/translate) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/area](/reference/Snapshot/area) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/constructor](/reference/Snapshot/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/layers](/reference/Snapshot/layers) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/of](/reference/Snapshot/of) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/onlyCanvas](/reference/Snapshot/onlyCanvas) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/size](/reference/Snapshot/size) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/take](/reference/Snapshot/take) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/withoutBackdrop](/reference/Snapshot/withoutBackdrop) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/withoutCanvas](/reference/Snapshot/withoutCanvas) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Snapshot/withoutSprites](/reference/Snapshot/withoutSprites) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [SoundPlayback/constructor](/reference/SoundPlayback/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [SoundPlayback/isPlaying](/reference/SoundPlayback/isPlaying) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [SoundPlayback/setVolume](/reference/SoundPlayback/setVolume) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -182,6 +230,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Sprite/addSound](/reference/Sprite/addSound) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/ask](/reference/Sprite/ask) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/broadcast](/reference/Sprite/broadcast) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/changeBrightnessEffect](/reference/Sprite/changeBrightnessEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/changeColorEffect](/reference/Sprite/changeColorEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/changeHeight](/reference/Sprite/changeHeight) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/changePosition](/reference/Sprite/changePosition) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -204,6 +253,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Sprite/getAnimationFrame](/reference/Sprite/getAnimationFrame) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/getAnimationInterval](/reference/Sprite/getAnimationInterval) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/getAnswer](/reference/Sprite/getAnswer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/getBrightnessEffect](/reference/Sprite/getBrightnessEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/getColorEffect](/reference/Sprite/getColorEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/getCurrentCostumeIndex](/reference/Sprite/getCurrentCostumeIndex) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/getCurrentCostumeName](/reference/Sprite/getCurrentCostumeName) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -270,6 +320,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Sprite/say](/reference/Sprite/say) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setAnimationFrame](/reference/Sprite/setAnimationFrame) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setAnimationInterval](/reference/Sprite/setAnimationInterval) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Sprite/setBrightnessEffect](/reference/Sprite/setBrightnessEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setColorEffect](/reference/Sprite/setColorEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setDirection](/reference/Sprite/setDirection) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Sprite/setDraggable](/reference/Sprite/setDraggable) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -316,6 +367,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Stage/addSound](/reference/Stage/addSound) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/ask](/reference/Stage/ask) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/broadcast](/reference/Stage/broadcast) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/changeBrightnessEffect](/reference/Stage/changeBrightnessEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/changeColorEffect](/reference/Stage/changeColorEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/changeTransparency](/reference/Stage/changeTransparency) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/changeVolume](/reference/Stage/changeVolume) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -325,10 +377,12 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Stage/debug](/reference/Stage/debug) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/display](/reference/Stage/display) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/eraseAll](/reference/Stage/eraseAll) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/eraseCanvas](/reference/Stage/eraseCanvas) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/extension](/reference/Stage/extension) | desktop-only | For extensions, which run against the desktop's window and render threads. The browser ships its extensions natively and loads no others. |
 | [Stage/find](/reference/Stage/find) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getAll](/reference/Stage/getAll) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getAnswer](/reference/Stage/getAnswer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/getBrightnessEffect](/reference/Stage/getBrightnessEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getCamera](/reference/Stage/getCamera) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getClipboard](/reference/Stage/getClipboard) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/getColor](/reference/Stage/getColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -361,6 +415,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Stage/removeAll](/reference/Stage/removeAll) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/run](/reference/Stage/run) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/saveScreenshot](/reference/Stage/saveScreenshot) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Stage/setBrightnessEffect](/reference/Stage/setBrightnessEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/setClipboard](/reference/Stage/setClipboard) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/setColor](/reference/Stage/setColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Stage/setColorEffect](/reference/Stage/setColorEffect) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -409,6 +464,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [Text/goToFrontLayer](/reference/Text/goToFrontLayer) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Text/hide](/reference/Text/hide) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Text/isVisible](/reference/Text/isVisible) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [Text/measure](/reference/Text/measure) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Text/nextFont](/reference/Text/nextFont) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Text/remove](/reference/Text/remove) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [Text/setAlign](/reference/Text/setAlign) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -540,6 +596,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [drawing/Drawing/constructor](/reference/drawing/Drawing/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [drawing/Drawing/image](/reference/drawing/Drawing/image) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [drawing/Drawing/imageHeight](/reference/drawing/Drawing/imageHeight) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [drawing/Drawing/imageNineSlice](/reference/drawing/Drawing/imageNineSlice) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [drawing/Drawing/imageWidth](/reference/drawing/Drawing/imageWidth) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [drawing/Drawing/noClip](/reference/drawing/Drawing/noClip) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [drawing/Drawing/polygon](/reference/drawing/Drawing/polygon) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -561,6 +618,7 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [extension/Canvas/drawPolygon](/reference/extension/Canvas/drawPolygon) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
 | [extension/Canvas/drawRectangle](/reference/extension/Canvas/drawRectangle) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
 | [extension/Canvas/drawText](/reference/extension/Canvas/drawText) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
+| [extension/Canvas/imageDensity](/reference/extension/Canvas/imageDensity) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
 | [extension/Canvas/imageHeight](/reference/extension/Canvas/imageHeight) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
 | [extension/Canvas/imageWidth](/reference/extension/Canvas/imageWidth) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
 | [extension/Canvas/noClip](/reference/extension/Canvas/noClip) | desktop-only | This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation. |
@@ -693,7 +751,20 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [ui/Slider/getValue](/reference/ui/Slider/getValue) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Slider/setStep](/reference/ui/Slider/setStep) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Slider/setValue](/reference/ui/Slider/setValue) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/Slider/whenChangeFinished](/reference/ui/Slider/whenChangeFinished) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Slider/whenChanged](/reference/ui/Slider/whenChanged) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/constructor](/reference/ui/TextField/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/getMaxLength](/reference/ui/TextField/getMaxLength) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/getValue](/reference/ui/TextField/getValue) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/isEditing](/reference/ui/TextField/isEditing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/setMaxLength](/reference/ui/TextField/setMaxLength) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/setValue](/reference/ui/TextField/setValue) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/startEditing](/reference/ui/TextField/startEditing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/stopEditing](/reference/ui/TextField/stopEditing) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/whenChanged](/reference/ui/TextField/whenChanged) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/whenCharacterTyped](/reference/ui/TextField/whenCharacterTyped) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/whenKeyPressed](/reference/ui/TextField/whenKeyPressed) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/TextField/whenSubmitted](/reference/ui/TextField/whenSubmitted) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Toggle/constructor](/reference/ui/Toggle/constructor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Toggle/isOn](/reference/ui/Toggle/isOn) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Toggle/setOn](/reference/ui/Toggle/setOn) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
@@ -708,6 +779,9 @@ An implemented entry has its documented overloads declared in the browser. The r
 | [ui/Widget/setBackgroundColor](/reference/ui/Widget/setBackgroundColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Widget/setEnabled](/reference/ui/Widget/setEnabled) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Widget/setFocusColor](/reference/ui/Widget/setFocusColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/Widget/setFont](/reference/ui/Widget/setFont) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Widget/setLabel](/reference/ui/Widget/setLabel) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/Widget/setPanel](/reference/ui/Widget/setPanel) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Widget/setTextColor](/reference/ui/Widget/setTextColor) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
+| [ui/Widget/setTextSize](/reference/ui/Widget/setTextSize) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |
 | [ui/Widget/show](/reference/ui/Widget/show) | implemented | Declared by the browser; behavioral limitations and compiler dialect differences still apply. |

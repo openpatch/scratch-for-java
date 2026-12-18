@@ -85,12 +85,16 @@ final class Focus {
           if (this.dragging != null) {
             Widget target = this.dragging;
             learner.accept(() -> target.dragTo(event.x()));
-          } else if (under != null) {
-            this.focused = under;
+          } else if (under != null && (this.focused == null || !this.focused.holdsKeyboard())) {
+            this.focused = under; // pointing moves the focus, but not away from a field typed into
             this.visible = false;
           }
         }
         case PRESS -> {
+          if (this.focused != null && this.focused != under && event.button() == MouseCode.LEFT) {
+            Widget left = this.focused;
+            learner.accept(left::pressedElsewhere);
+          }
           if (under != null && event.button() == MouseCode.LEFT) {
             this.focused = under;
             this.visible = false;
@@ -98,11 +102,23 @@ final class Focus {
             learner.accept(() -> under.pressAt(event.x()));
           }
         }
-        case RELEASE -> this.dragging = null;
+        case RELEASE -> {
+          if (this.dragging != null && event.button() == MouseCode.LEFT) {
+            Widget target = this.dragging;
+            learner.accept(target::released);
+          }
+          this.dragging = null;
+        }
         default -> { }
       }
     }
 
+    // a text field being typed into keeps the keys: WASD, Space and Enter are letters there
+    if (this.focused != null && this.focused.holdsKeyboard()) {
+      java.util.Arrays.fill(this.held, 1);
+      this.acceptHeld = true;
+      return;
+    }
     for (int d = 0; d < DIRECTIONS.length; d++) {
       if (!Actions.isPressed(DIRECTIONS[d])) {
         this.held[d] = 0;

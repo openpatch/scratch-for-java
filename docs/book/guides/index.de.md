@@ -1,6 +1,7 @@
 ---
 name: Anleitungen
-translationOf: 21873a17dc
+translationOf: 4b91c6f97d
+navigation: page
 ---
 
 # Anleitungen
@@ -11,26 +12,40 @@ Seite. Für eigene Dateien oder GIFs brauchst du [Studio oder VS Code](/install)
 Die Grundlagen aus [Dein erstes Programm](/tutorials/getting-started) solltest
 du kennen: eine Bühne, eine Figur und `run()`.
 
+[Einstieg](#einstieg) · [Fortgeschritten](#fortgeschritten) · [Experten](#experten)
+
+## Einstieg
+
 | Anleitung | Du lernst |
 | --- | --- |
 | [Figuren und Kostüme](/guides/sprites) | Kostüme, Animationen, Größe, Richtung, Ebenen, andere Figuren finden |
-| [Eigene Bilder, Klänge und Schriften](/guides/assets) | eine Titelseite mit Dateien aus dem Projektordner |
-| [Bühnen und das Fenster](/guides/stages) | Bühnenbilder, Bühnen wechseln, die Kamera |
-| [Zeit und Ereignisse](/guides/time-and-events) | `run()`, Timer, Nachrichten, Fragen stellen |
-| [Tastatur, Maus und Controller](/guides/input) | Eingaben, Controller, Steuerung, die Spieler ändern können |
 | [Bewegung](/guides/movement) | Geschwindigkeit, Schwerkraft und Springen, Abprallen, sanftes Folgen |
+| [Tastatur, Maus und Controller](/guides/input) | Eingaben, Controller, Steuerung, die Spieler ändern können |
+| [Berühren](/guides/touching) | wenn sich Figuren treffen, Farben, Hitboxen |
 | [Klang und Musik](/guides/sound-and-music) | Klänge, Hintergrundmusik, Lautstärke |
 | [Text](/guides/text) | Sprechblasen, Text auf der Bühne, Variablen anzeigen |
-| [Berühren](/guides/touching) | wenn sich Figuren treffen, Farben, Hitboxen |
+| [Es geht nicht!](/guides/troubleshooting) | die häufigsten Fehler |
+
+## Fortgeschritten
+
+| Anleitung | Du lernst |
+| --- | --- |
+| [Zeit und Ereignisse](/guides/time-and-events) | `run()`, Timer, Nachrichten, Fragen stellen |
+| [Bühnen und das Fenster](/guides/stages) | Bühnenbilder, Bühnen wechseln, die Kamera |
 | [Zeichnen](/guides/drawing) | der Stift, Abdrücke, Figuren, die sich selbst zeichnen |
-| [Effekte](/guides/effects) | Farbe, Durchsichtigkeit, Shader |
+| [Eigene Bilder, Klänge und Schriften](/guides/assets) | eine Titelseite mit Dateien aus dem Projektordner |
 | [Menüs und Pausemenüs](/guides/menus) | Knöpfe, Schieberegler, ein Pausemenü |
 | [Speichern](/guides/saving) | Spielstand und Einstellungen aufheben |
-| [Karten mit Tiled](/guides/tiled) | Level aus einem Karteneditor |
 | [Pixel-Art und Vollbild](/guides/pixel-art) | scharfe Pixel, jede Fenstergröße |
 | [Bildschirmfotos und GIFs](/guides/recording) | die Bühne als PNG speichern, Bewegungen aufnehmen |
 | [Dein Spiel weitergeben](/guides/sharing) | eine App, eine Webseite, Steam |
-| [Es geht nicht!](/guides/troubleshooting) | die häufigsten Fehler |
+
+## Experten
+
+| Anleitung | Du lernst |
+| --- | --- |
+| [Effekte](/guides/effects) | Farbe, Durchsichtigkeit, Shader |
+| [Karten mit Tiled](/guides/tiled) | Level aus einem Karteneditor |
 
 :::alert{info}
 **So benutzt du die Kästen:** Drücke **▶**, um ein Programm zu starten. Klicke

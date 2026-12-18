@@ -18,6 +18,7 @@ package org.openpatch.scratch;
  * }</pre>
  *
  * @example.files Vector2Constructors.java
+ * @level advanced
  */
 public class Vector2 {
   private final double x;

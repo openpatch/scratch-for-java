@@ -51,6 +51,14 @@ class Walker extends Sprite {
 That is a whole program. It needs no picture files: **922 pictures and 266
 sounds are built in**.
 
+## Where would you like to start?
+
+| Learning path | Try it | Look it up |
+| --- | --- | --- |
+| **Beginner** | [Move your first sprite](/tutorials/getting-started) | [Basic classes](/reference#beginner) |
+| **Advanced** | [Explore a platform game](/examples/cat-platformer) | [Advanced guides](/guides#advanced) |
+| **Expert** | [Experiment with shaders](/examples/shader) | [Full reference](/reference) |
+
 ## I want to learn Java
 
 1. **[Your first program](/tutorials/getting-started)**: ten minutes, here in

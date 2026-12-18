@@ -7,12 +7,18 @@ public class UiExample {
     Window window = new Window(480, 360);
     Stage settings = new Stage();
     settings.setColor(new Color(60, 90, 140));
+    settings.addSound("metalClick");
 
     // arrow keys, WASD, a controller or the mouse move the focus; Enter, Space or A press
     Slider music = new Slider("Music", 0, 100, window.getMusicVolume()) {
       @Override
       public void whenChanged(double value) {
         Window.getInstance().setMusicVolume(value);
+      }
+
+      @Override
+      public void whenChangeFinished(double value) {
+        settings.playSound("metalClick"); // once the player lets go, not at every step
       }
     };
     music.setPosition(0, 100);

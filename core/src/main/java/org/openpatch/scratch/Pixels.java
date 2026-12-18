@@ -25,7 +25,7 @@ public final class Pixels {
   private final int width, height;
   private final int[] argb;
 
-  private Pixels(int width, int height, int[] argb) {
+  Pixels(int width, int height, int[] argb) {
     this.width = width;
     this.height = height;
     this.argb = argb;
@@ -50,6 +50,11 @@ public final class Pixels {
   public static Pixels of(String imagePath) {
     Image image = Images.load(imagePath);
     return new Pixels(image.getWidth(), image.getHeight(), image.getArgb().clone());
+  }
+
+  /** An image of these pixels, for a costume; it shares nothing that can change. */
+  Image toImage() {
+    return new Image(this.width, this.height, this.argb.clone());
   }
 
   /** @return the width in pixels */
@@ -78,6 +83,7 @@ public final class Pixels {
    */
   public void save(String imagePath) throws IOException {
     new Image(this.width, this.height, this.argb).writePng(Path.of(imagePath));
+    Images.forget(imagePath); // a costume loaded from it later shows the new picture
   }
 
   /**

@@ -29,7 +29,7 @@
   ],
   "referenceValidation": {
     "flavor": "standard",
-    "examples": 395,
+    "examples": 426,
     "knownUnsupportedExamples": 0
   },
   "members": [
@@ -1447,6 +1447,1087 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Group/add",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "add",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Sprite"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "sprite"
+          ],
+          "parameterDescriptions": [
+            "the sprite"
+          ],
+          "description": "Adds a sprite where it is. If the group is on a stage, the sprite goes onto it too.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "add",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Sprite",
+            "double",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "sprite",
+            "dx",
+            "dy"
+          ],
+          "parameterDescriptions": [
+            "the sprite",
+            "how far right of the group's position",
+            "how far above it"
+          ],
+          "description": "Adds a sprite at an offset from the group's position.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "add",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Text"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the text"
+          ],
+          "description": "Adds a text where it is.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "add",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Text",
+            "double",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text",
+            "dx",
+            "dy"
+          ],
+          "parameterDescriptions": [
+            "the text",
+            "how far right of the group's position",
+            "how far above it"
+          ],
+          "description": "Adds a text at an offset from the group's position.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "add",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Group"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "group"
+          ],
+          "parameterDescriptions": [
+            "the group"
+          ],
+          "description": "Adds a smaller group where it is.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/changePosition",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "changePosition",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "dx",
+            "dy"
+          ],
+          "parameterDescriptions": [
+            "how far to move right",
+            "how far to move up"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/constructor",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "Group",
+          "constructor": true,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Group",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "An empty group at (0, 0).",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "Group",
+          "constructor": true,
+          "static": false,
+          "parameters": [
+            "double",
+            "double"
+          ],
+          "returns": "org.openpatch.scratch.Group",
+          "parameterNames": [
+            "x",
+            "y"
+          ],
+          "parameterDescriptions": [
+            "its x",
+            "its y"
+          ],
+          "description": "An empty group at a position.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/contains",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "contains",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double",
+            "double"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "x",
+            "y"
+          ],
+          "parameterDescriptions": [
+            "stage x",
+            "stage y"
+          ],
+          "description": "",
+          "returnDescription": "whether a visible sprite of the group (or of a smaller group) is at the point",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/getSprites",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "getSprites",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.util.List<org.openpatch.scratch.Sprite>",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the group's sprites, its smaller groups' not included",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/getStage",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "getStage",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Stage",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the stage the group is on, or null",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/getTexts",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "getTexts",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.util.List<org.openpatch.scratch.Text>",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the group's texts, its smaller groups' not included",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/getX",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "getX",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the group's x",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/getY",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "getY",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the group's y",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/goToFrontLayer",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "goToFrontLayer",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Brings every member to the front of its layer, keeping their order.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/hide",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "hide",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Hides every member.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/isVisible",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "isVisible",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the group is shown",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/remove",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "remove",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Sprite"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "sprite"
+          ],
+          "parameterDescriptions": [
+            "the sprite"
+          ],
+          "description": "Takes a sprite out of the group and off the stage.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "remove",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Text"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the text"
+          ],
+          "description": "Takes a text out of the group and off the stage.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "remove",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Takes the group and everything in it off its stage. It can be added again.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/setLayer",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "setLayer",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Layer"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "layer"
+          ],
+          "parameterDescriptions": [
+            "the layer"
+          ],
+          "description": "Puts every member on a layer, keeping their order.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/setPosition",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "setPosition",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "x",
+            "y"
+          ],
+          "parameterDescriptions": [
+            "the new x",
+            "the new y"
+          ],
+          "description": "Moves the group: every member moves by as much.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/setX",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "setX",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "x"
+          ],
+          "parameterDescriptions": [
+            "the new x"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/setY",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "setY",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "y"
+          ],
+          "parameterDescriptions": [
+            "the new y"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Group/show",
+      "owner": "org.openpatch.scratch.Group",
+      "signatures": [
+        {
+          "name": "show",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Shows every member.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/click",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "click",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "x",
+            "y"
+          ],
+          "parameterDescriptions": [
+            "stage x",
+            "stage y"
+          ],
+          "description": "Moves the pointer to a point and clicks there with the left button: pressed and released,\nboth handed out at the next tick.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/constructor",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "HeadlessGame",
+          "constructor": true,
+          "static": false,
+          "parameters": [
+            "int",
+            "int"
+          ],
+          "returns": "org.openpatch.scratch.HeadlessGame",
+          "parameterNames": [
+            "width",
+            "height"
+          ],
+          "parameterDescriptions": [
+            "the stage's width",
+            "the stage's height"
+          ],
+          "description": "A game without a window.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/getPixels",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "getPixels",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Pixels",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "what the stage shows now, as [Pixels.of(Stage)](/reference/Pixels/of)",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/getStage",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "getStage",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Stage",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the stage shown now",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/getTicks",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "getTicks",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "long",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the ticks run so far; 60 make a second",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/getWindow",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "getWindow",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Window",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the window without a screen: the same as [Window.getInstance()](/reference/Window/getInstance)",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/hasEnded",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "hasEnded",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the program ended through [Window.exit()](/reference/Window/exit)",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/moveMouse",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "moveMouse",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "x",
+            "y"
+          ],
+          "parameterDescriptions": [
+            "stage x",
+            "stage y"
+          ],
+          "description": "Moves the mouse pointer.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/pressKey",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "pressKey",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.KeyCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "key"
+          ],
+          "parameterDescriptions": [
+            "the key to press; it stays down until [releaseKey(KeyCode)](releaseKey)"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/pressMouse",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "pressMouse",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button to press where the pointer is"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/releaseKey",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "releaseKey",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.KeyCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "key"
+          ],
+          "parameterDescriptions": [
+            "the key to let go of"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/releaseMouse",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "releaseMouse",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button to let go of where the pointer is"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/runSeconds",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "runSeconds",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "seconds"
+          ],
+          "parameterDescriptions": [
+            "how long, rounded to whole ticks"
+          ],
+          "description": "Runs game time.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/runTicks",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "runTicks",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "int"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "ticks"
+          ],
+          "parameterDescriptions": [
+            "how many"
+          ],
+          "description": "Runs ticks, each 1/60 of a second of game time. The input given before is handed out in the\nfirst of them.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/runUntil",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "runUntil",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.util.function.BooleanSupplier",
+            "int"
+          ],
+          "returns": "boolean",
+          "parameterNames": [
+            "condition",
+            "maxTicks"
+          ],
+          "parameterDescriptions": [
+            "what to wait for",
+            "the most ticks to run"
+          ],
+          "description": "Runs ticks until a condition holds, checked before each tick.",
+          "returnDescription": "whether the condition holds at the end",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/setStage",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "setStage",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Stage"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "stage"
+          ],
+          "parameterDescriptions": [
+            "the stage"
+          ],
+          "description": "Shows a stage at once.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/turnMouseWheel",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "turnMouseWheel",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "steps"
+          ],
+          "parameterDescriptions": [
+            "notches to turn the wheel; positive is towards the player"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "HeadlessGame/typeText",
+      "owner": "org.openpatch.scratch.HeadlessGame",
+      "signatures": [
+        {
+          "name": "typeText",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the characters"
+          ],
+          "description": "Types text, character by character, as `whenCharacterTyped` receives it. It presses no\nkeys: use [pressKey(KeyCode)](pressKey) for Enter or Backspace.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "HtmlColor/constructor",
       "owner": "org.openpatch.scratch.HtmlColor",
       "signatures": [],
@@ -2365,9 +3446,31 @@
           "returns": "void",
           "parameterNames": [],
           "parameterDescriptions": [],
-          "description": "Erases everything drawn on the pen's layer, by any pen or stamp.",
+          "description": "Erases everything drawn on the pen's layer, by any pen or stamp. A pen with a canvas of its\nown (see [setCanvas(String)](setCanvas)) erases only that canvas.",
           "returnDescription": "",
           "scratchblock": "erase all",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Pen/getCanvas",
+      "owner": "org.openpatch.scratch.Pen",
+      "signatures": [
+        {
+          "name": "getCanvas",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.lang.String",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the name of the pen's own canvas, or null when it draws on its layer's shared canvas",
+          "scratchblock": "",
           "since": ""
         }
       ],
@@ -2565,6 +3668,34 @@
           "parameterDescriptions": [],
           "description": "",
           "returnDescription": "whether the pen erases instead of drawing",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Pen/setCanvas",
+      "owner": "org.openpatch.scratch.Pen",
+      "signatures": [
+        {
+          "name": "setCanvas",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "name"
+          ],
+          "parameterDescriptions": [
+            "the canvas's name, or null for the layer's shared canvas"
+          ],
+          "description": "Lets the pen draw on a canvas of its own instead of its layer's shared canvas. The canvas\nbelongs to the pen's layer at the moment the name is first used on a stage (the pen is added\nwith the name set, or gets the name while on the stage). It lies above the layer's shared\ncanvas and the canvases named before it, below the layer's sprites; set the layer first. Pens with the same canvas\nname share it. Erasing with this pen, and [eraseAll()](eraseAll), only touch this canvas, so\npaint can be wiped without wiping the ink drawn above it.\n\n```java\nPen paint = new Pen();\npaint.setLayer(Layer.MAIN);\npaint.setCanvas(\"paint\");\nPen ink = new Pen();\nink.setLayer(Layer.MAIN);\nink.setCanvas(\"ink\"); // made after \"paint\": always drawn on top of it\n```",
+          "returnDescription": "",
           "scratchblock": "",
           "since": ""
         }
@@ -4257,6 +5388,260 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Snapshot/area",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "area",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double",
+            "double",
+            "double",
+            "double"
+          ],
+          "returns": "org.openpatch.scratch.Snapshot",
+          "parameterNames": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "parameterDescriptions": [
+            "the area's left edge",
+            "the area's bottom edge",
+            "its width in world pixels",
+            "its height in world pixels"
+          ],
+          "description": "The area of the world to take. The size of the picture follows it, one pixel per world pixel,\nunless [size(int, int)](size) is called after it.",
+          "returnDescription": "this snapshot",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/constructor",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/layers",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "layers",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Layer[]"
+          ],
+          "returns": "org.openpatch.scratch.Snapshot",
+          "parameterNames": [
+            "layers"
+          ],
+          "parameterDescriptions": [
+            "the layers; `Layer.UI` is never part of a snapshot"
+          ],
+          "description": "Only these world layers take part, with their canvases and sprites.",
+          "returnDescription": "this snapshot",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/of",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "of",
+          "constructor": false,
+          "static": true,
+          "parameters": [
+            "org.openpatch.scratch.Stage"
+          ],
+          "returns": "org.openpatch.scratch.Snapshot",
+          "parameterNames": [
+            "stage"
+          ],
+          "parameterDescriptions": [
+            "the stage"
+          ],
+          "description": "Starts a snapshot of a stage's world.",
+          "returnDescription": "the snapshot, to set up and [take()](take)",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/onlyCanvas",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "onlyCanvas",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "org.openpatch.scratch.Snapshot",
+          "parameterNames": [
+            "name"
+          ],
+          "parameterDescriptions": [
+            "the canvas's name"
+          ],
+          "description": "Takes one named canvas alone, transparent where nothing is drawn on it: no backdrop, no\nsprites, no other canvas.",
+          "returnDescription": "this snapshot",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/size",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "size",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "int",
+            "int"
+          ],
+          "returns": "org.openpatch.scratch.Snapshot",
+          "parameterNames": [
+            "width",
+            "height"
+          ],
+          "parameterDescriptions": [
+            "the picture's width",
+            "the picture's height"
+          ],
+          "description": "The size of the picture in pixels; the area is stretched to it.",
+          "returnDescription": "this snapshot",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/take",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "take",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Pixels",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Takes the picture, as the world is at this moment.",
+          "returnDescription": "its pixels, to read colours from or to [Pixels.save(String) save](/reference/Pixels/save)",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/withoutBackdrop",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "withoutBackdrop",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Snapshot",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Leaves out the backdrop and the stage colour: where nothing is drawn, the picture is\ntransparent.",
+          "returnDescription": "this snapshot",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/withoutCanvas",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "withoutCanvas",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "org.openpatch.scratch.Snapshot",
+          "parameterNames": [
+            "name"
+          ],
+          "parameterDescriptions": [
+            "the canvas's name"
+          ],
+          "description": "Leaves out a named canvas (see [Pen.setCanvas(String)](/reference/Pen/setCanvas)), such as hints drawn for the\nplayer.",
+          "returnDescription": "this snapshot",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Snapshot/withoutSprites",
+      "owner": "org.openpatch.scratch.Snapshot",
+      "signatures": [
+        {
+          "name": "withoutSprites",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.Snapshot",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Leaves out the sprites: only the backdrop and what the pens drew.",
+          "returnDescription": "this snapshot",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "SoundPlayback/constructor",
       "owner": "org.openpatch.scratch.SoundPlayback",
       "signatures": [],
@@ -4433,6 +5818,28 @@
       "id": "Sprite/addCostume",
       "owner": "org.openpatch.scratch.Sprite",
       "signatures": [
+        {
+          "name": "addCostume",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "org.openpatch.scratch.Pixels"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "name",
+            "pixels"
+          ],
+          "parameterDescriptions": [
+            "the costume's name",
+            "the picture"
+          ],
+          "description": "Adds a costume made from pixels: a drawing the player made, a [Snapshot](/reference/Snapshot) of the level,\na picture computed by the game. No file is read or written, and the picture lives as long as\nthe sprite keeps the costume, so a game can make a new one every round.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
         {
           "name": "addCostume",
           "constructor": false,
@@ -4649,6 +6056,34 @@
           "description": "Sends a message to the stage and every sprite on it; their [whenIReceive(String)](whenIReceive)\nruns at once, before this method returns.",
           "returnDescription": "",
           "scratchblock": "broadcast [message v]",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Sprite/changeBrightnessEffect",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "changeBrightnessEffect",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "by"
+          ],
+          "parameterDescriptions": [
+            "how much to change the brightness effect"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "change [brightness v] effect by (by)",
           "since": ""
         }
       ],
@@ -5275,6 +6710,28 @@
           "description": "",
           "returnDescription": "the answer to the last question",
           "scratchblock": "(answer)",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Sprite/getBrightnessEffect",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "getBrightnessEffect",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the brightness effect, from -100 to 100",
+          "scratchblock": "",
           "since": ""
         }
       ],
@@ -7002,6 +8459,34 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Sprite/setBrightnessEffect",
+      "owner": "org.openpatch.scratch.Sprite",
+      "signatures": [
+        {
+          "name": "setBrightnessEffect",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "value"
+          ],
+          "parameterDescriptions": [
+            "the effect, from -100 to 100"
+          ],
+          "description": "Scratch's brightness effect: -100 turns the costume black, 100 turns it white, 0 leaves it as\nit is. Its outline stays, so 100 makes a white silhouette, as for a hit flash.",
+          "returnDescription": "",
+          "scratchblock": "set [brightness v] effect to (value)",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Sprite/setColorEffect",
       "owner": "org.openpatch.scratch.Sprite",
       "signatures": [
@@ -7601,7 +9086,7 @@
           "returns": "void",
           "parameterNames": [],
           "parameterDescriptions": [],
-          "description": "Stamps the costume onto the canvas of the sprite's pen layer (behind the sprites unless the\npen was moved): a picture of the sprite as it looks now, effects included, that stays.",
+          "description": "Stamps the costume onto the canvas of the sprite's pen layer (behind the sprites unless the\npen was moved), or onto the pen's own canvas if it has one: a picture of the sprite as it looks now, effects included, that stays.",
           "returnDescription": "",
           "scratchblock": "stamp",
           "since": ""
@@ -7949,6 +9434,25 @@
           "returnDescription": "",
           "scratchblock": "when this sprite clicked",
           "since": ""
+        },
+        {
+          "name": "whenClicked",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button that was pressed over the sprite"
+          ],
+          "description": "Called when this sprite is clicked, with the button that clicked it: the same moments as\n[whenClicked()](whenClicked), which this calls unless you override it. Override this one to react\nonly to some buttons, for example to open a menu with the right one.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
         }
       ],
       "status": "implemented",
@@ -8164,6 +9668,25 @@
           "returnDescription": "",
           "scratchblock": "",
           "since": ""
+        },
+        {
+          "name": "whenReleased",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.MouseCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "button"
+          ],
+          "parameterDescriptions": [
+            "the button that clicked the sprite and was released now"
+          ],
+          "description": "Called when the button that clicked this sprite is released, with that button: the same\nmoments as [whenReleased()](whenReleased), which this calls unless you override it. Each button that\nclicked the sprite is released on its own, also while another one is held.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
         }
       ],
       "status": "implemented",
@@ -8271,6 +9794,25 @@
             "the text"
           ],
           "description": "Adds a text of its own.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "add",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.Group"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "group"
+          ],
+          "parameterDescriptions": [
+            "the group"
+          ],
+          "description": "Adds a group: every sprite, text and smaller group in it. A group can only be on one stage;\nit leaves the old one.",
           "returnDescription": "",
           "scratchblock": "",
           "since": ""
@@ -8454,6 +9996,34 @@
           "description": "Sends a message to every sprite and then the stage; their `whenIReceive` runs at once.",
           "returnDescription": "",
           "scratchblock": "broadcast [message v]",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Stage/changeBrightnessEffect",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "changeBrightnessEffect",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "by"
+          ],
+          "parameterDescriptions": [
+            "how much to change the backdrop's brightness effect"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "change [brightness v] effect by (by)",
           "since": ""
         }
       ],
@@ -8718,6 +10288,34 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "Stage/eraseCanvas",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "eraseCanvas",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "name"
+          ],
+          "parameterDescriptions": [
+            "the canvas's name"
+          ],
+          "description": "Erases everything drawn on one named canvas (see [Pen.setCanvas(String)](/reference/Pen/setCanvas)), leaving the\nother canvases of its layer alone. A name no pen has drawn with yet erases nothing.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "Stage/extension",
       "owner": "org.openpatch.scratch.Stage",
       "signatures": [
@@ -8836,6 +10434,28 @@
           "description": "",
           "returnDescription": "the answer to the last question, \"\" before the first",
           "scratchblock": "(answer)",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Stage/getBrightnessEffect",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "getBrightnessEffect",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "double",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the backdrop's brightness effect, from -100 to 100",
+          "scratchblock": "",
           "since": ""
         }
       ],
@@ -9535,6 +11155,25 @@
           "constructor": false,
           "static": false,
           "parameters": [
+            "org.openpatch.scratch.Group"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "group"
+          ],
+          "parameterDescriptions": [
+            "the group"
+          ],
+          "description": "Removes a group and everything in it.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "remove",
+          "constructor": false,
+          "static": false,
+          "parameters": [
             "org.openpatch.scratch.Text"
           ],
           "returns": "void",
@@ -9698,6 +11337,34 @@
           "description": "Saves the next frame drawn of this stage as a PNG file, as [saveScreenshot(String)](saveScreenshot)\ndoes, and then runs `done`, e.g. to show the next screen of a tour through the game.",
           "returnDescription": "",
           "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Stage/setBrightnessEffect",
+      "owner": "org.openpatch.scratch.Stage",
+      "signatures": [
+        {
+          "name": "setBrightnessEffect",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "value"
+          ],
+          "parameterDescriptions": [
+            "the effect, from -100 to 100"
+          ],
+          "description": "Scratch's brightness effect on the backdrop: -100 turns it black, 100 white, 0 leaves it as it\nis.",
+          "returnDescription": "",
+          "scratchblock": "set [brightness v] effect to (value)",
           "since": ""
         }
       ],
@@ -11021,6 +12688,47 @@
           "parameterDescriptions": [],
           "description": "",
           "returnDescription": "whether the text is shown",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "Text/measure",
+      "owner": "org.openpatch.scratch.Text",
+      "signatures": [
+        {
+          "name": "measure",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "org.openpatch.scratch.TextMetrics",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Measures the text as it would be drawn now: with its font, size, style and width, wrapped and\nwith the fallback font for characters its font lacks, exactly as the stage draws it. The text\nneed not be on a stage.",
+          "returnDescription": "its lines and sizes",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "measure",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "org.openpatch.scratch.TextMetrics",
+          "parameterNames": [
+            "words"
+          ],
+          "parameterDescriptions": [
+            "the words to measure"
+          ],
+          "description": "Measures other words as this text would draw them, without showing them: to pick the longest\nlabel that fits, or the size a box needs before it is made.",
+          "returnDescription": "their lines and sizes in this text's font, size, style and width",
           "scratchblock": "",
           "since": ""
         }
@@ -14765,6 +16473,49 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "drawing/Drawing/imageNineSlice",
+      "owner": "org.openpatch.scratch.drawing.Drawing",
+      "signatures": [
+        {
+          "name": "imageNineSlice",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "double",
+            "double",
+            "double",
+            "double",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "path",
+            "x",
+            "y",
+            "width",
+            "height",
+            "inset"
+          ],
+          "parameterDescriptions": [
+            "an image file or a built-in sprite name",
+            "x of its centre",
+            "y of its centre",
+            "the width",
+            "the height",
+            "how far the corners reach in from every edge"
+          ],
+          "description": "An image stretched to a size by nine-slicing, centred on a point: the corners keep their size,\nthe edges stretch along, the middle both ways, as a panel or button that fits any size.\nInsets are in the image's logical pixels (a `name@4x.png` file has a quarter as many as\nit has image pixels).",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "drawing/Drawing/imageWidth",
       "owner": "org.openpatch.scratch.drawing.Drawing",
       "signatures": [
@@ -15751,6 +17502,54 @@
           ],
           "description": "A line of text whose first baseline starts at a point, in the default font.",
           "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ]
+    },
+    {
+      "id": "extension/Canvas/imageDensity",
+      "owner": "org.openpatch.scratch.extension.Canvas",
+      "signatures": [
+        {
+          "name": "imageDensity",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "double",
+          "parameterNames": [
+            "path"
+          ],
+          "parameterDescriptions": [
+            "an image or a built-in sprite name"
+          ],
+          "description": "",
+          "returnDescription": "its image pixels per logical pixel: N for a file named `name@Nx.png`, else 1",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "desktop-only",
+      "reason": "This API requires the desktop runtime. Browser declarations may report the limitation without performing the operation.",
+      "missingBrowserSignatures": [
+        {
+          "name": "imageDensity",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "double",
+          "parameterNames": [
+            "path"
+          ],
+          "parameterDescriptions": [
+            "an image or a built-in sprite name"
+          ],
+          "description": "",
+          "returnDescription": "its image pixels per logical pixel: N for a file named `name@Nx.png`, else 1",
           "scratchblock": "",
           "since": ""
         }
@@ -20429,6 +22228,34 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "ui/Slider/whenChangeFinished",
+      "owner": "org.openpatch.scratch.ui.Slider",
+      "signatures": [
+        {
+          "name": "whenChangeFinished",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "value"
+          ],
+          "parameterDescriptions": [
+            "the value the player chose"
+          ],
+          "description": "Called when the player is done changing the value: the mouse button is let go of after\nclicking or dragging, or a step was made with the keyboard. For what should not happen at\nevery small change, such as saving the settings or playing a sound.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "ui/Slider/whenChanged",
       "owner": "org.openpatch.scratch.ui.Slider",
       "signatures": [
@@ -20447,6 +22274,312 @@
             "the new value"
           ],
           "description": "Called when the player changes the value (not by [setValue(double)](setValue)).",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/constructor",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "TextField",
+          "constructor": true,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "org.openpatch.scratch.ui.TextField",
+          "parameterNames": [
+            "placeholder"
+          ],
+          "parameterDescriptions": [
+            "shown faded while the field is empty"
+          ],
+          "description": "A text field of 300 × 40 stage pixels.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/getMaxLength",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "getMaxLength",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "int",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "the most characters the player can type",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/getValue",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "getValue",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "java.lang.String",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "what the field says",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/isEditing",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "isEditing",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "boolean",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "",
+          "returnDescription": "whether the player is typing into the field now",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/setMaxLength",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "setMaxLength",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "int"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "maxLength"
+          ],
+          "parameterDescriptions": [
+            "the most characters the player can type"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/setValue",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "setValue",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "what the field says, cut to the longest text allowed; [whenChanged(String)](whenChanged)\n    is not called"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/startEditing",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "startEditing",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Starts typing into the field, as a click on it does: it gets the focus too.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/stopEditing",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "stopEditing",
+          "constructor": false,
+          "static": false,
+          "parameters": [],
+          "returns": "void",
+          "parameterNames": [],
+          "parameterDescriptions": [],
+          "description": "Ends typing, as Enter does: [whenSubmitted(String)](whenSubmitted) is called.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/whenChanged",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "whenChanged",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "the text"
+          ],
+          "description": "Called for every change the player types, with what the field says now.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/whenCharacterTyped",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "whenCharacterTyped",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "character"
+          ],
+          "parameterDescriptions": [
+            ""
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/whenKeyPressed",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "whenKeyPressed",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "org.openpatch.scratch.KeyCode"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "key"
+          ],
+          "parameterDescriptions": [
+            ""
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/TextField/whenSubmitted",
+      "owner": "org.openpatch.scratch.ui.TextField",
+      "signatures": [
+        {
+          "name": "whenSubmitted",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "text"
+          ],
+          "parameterDescriptions": [
+            "what the field says"
+          ],
+          "description": "Called when the player ends typing with Enter or by clicking somewhere else.",
           "returnDescription": "",
           "scratchblock": "",
           "since": ""
@@ -20796,6 +22929,34 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "ui/Widget/setFont",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "setFont",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "path"
+          ],
+          "parameterDescriptions": [
+            "the label's font file (TrueType), or null for the default font"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "ui/Widget/setLabel",
       "owner": "org.openpatch.scratch.ui.Widget",
       "signatures": [
@@ -20824,6 +22985,62 @@
       "missingBrowserSignatures": []
     },
     {
+      "id": "ui/Widget/setPanel",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "setPanel",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "image",
+            "inset"
+          ],
+          "parameterDescriptions": [
+            "an image file or a built-in sprite name; null for the rounded rectangle",
+            "how far its corners reach in from every edge, in the image's logical pixels"
+          ],
+          "description": "Draws the widget's panel from an image instead of the rounded rectangle: nine-sliced, so the\ncorners keep their size whatever the widget's size. Focused, it is drawn a little lighter.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        },
+        {
+          "name": "setPanel",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "java.lang.String",
+            "java.lang.String",
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "image",
+            "focusedImage",
+            "inset"
+          ],
+          "parameterDescriptions": [
+            "the panel; null for the rounded rectangle",
+            "the panel while focused",
+            "how far the corners reach in from every edge, in the images' logical pixels"
+          ],
+          "description": "Draws the widget's panel from images: one as it is, one while it has the focus (the mouse\nover it, or chosen with the keyboard), both nine-sliced.",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
       "id": "ui/Widget/setTextColor",
       "owner": "org.openpatch.scratch.ui.Widget",
       "signatures": [
@@ -20840,6 +23057,34 @@
           ],
           "parameterDescriptions": [
             "the label's colour"
+          ],
+          "description": "",
+          "returnDescription": "",
+          "scratchblock": "",
+          "since": ""
+        }
+      ],
+      "status": "implemented",
+      "reason": "Declared by the browser; behavioral limitations and compiler dialect differences still apply.",
+      "missingBrowserSignatures": []
+    },
+    {
+      "id": "ui/Widget/setTextSize",
+      "owner": "org.openpatch.scratch.ui.Widget",
+      "signatures": [
+        {
+          "name": "setTextSize",
+          "constructor": false,
+          "static": false,
+          "parameters": [
+            "double"
+          ],
+          "returns": "void",
+          "parameterNames": [
+            "size"
+          ],
+          "parameterDescriptions": [
+            "the label's text size"
           ],
           "description": "",
           "returnDescription": "",

@@ -1,6 +1,6 @@
 ---
 name: Willkommen
-translationOf: accf8c0ac7
+translationOf: 1ebdd1abc4
 ---
 
 # Scratch for Java
@@ -51,6 +51,14 @@ class Walker extends Sprite {
 
 Das ist ein ganzes Programm. Es braucht keine Bilddateien: **922 Bilder und 266
 Klänge sind schon eingebaut**.
+
+## Womit möchtest du anfangen?
+
+| Lernweg | Ausprobieren | Nachschlagen |
+| --- | --- | --- |
+| **Einstieg** | [Die erste Figur bewegen](/tutorials/getting-started) | [Grundlagen](/reference#beginner) |
+| **Fortgeschritten** | [Ein Jump ’n’ Run erkunden](/examples/cat-platformer) | [Anleitungen](/guides#fortgeschritten) |
+| **Experten** | [Mit Shadern experimentieren](/examples/shader) | [Gesamte Referenz](/reference) |
 
 ## Ich will Java lernen
 

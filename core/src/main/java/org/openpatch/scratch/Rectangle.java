@@ -1,6 +1,9 @@
 package org.openpatch.scratch;
 
-/** A rectangle along the axes. */
+/**
+ * A rectangle along the axes.
+ * @level advanced
+ */
 public class Rectangle extends Shape {
 
   /**
