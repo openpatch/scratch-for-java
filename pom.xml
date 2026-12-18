@@ -167,6 +167,7 @@
                             <tag><name>name-in-docs</name><placement>X</placement><head>Name in documentation</head></tag>
                             <tag><name>ignore-in-docs</name><placement>X</placement><head>Ignored in documentation</head></tag>
                             <tag><name>scratchblock</name><placement>a</placement><head>Scratch Block:</head></tag>
+                            <tag><name>level</name><placement>X</placement><head>Level</head></tag>
                             <tag><name>example.preview</name><placement>X</placement><head>Example:</head></tag>
                             <tag><name>example.folder</name><placement>X</placement><head>Example:</head></tag>
                             <tag><name>example.files</name><placement>X</placement><head>Example:</head></tag>
