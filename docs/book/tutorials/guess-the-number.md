@@ -137,9 +137,10 @@ public class GuessStage extends Stage {
 Play it here — type a number into the box at the bottom of the stage and press
 Enter:
 
-:::onlineide{height="540px" libraries="scratch"}
+:::codebude{height="540px"}
 
 ```java GuessStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(500, 300);

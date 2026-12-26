@@ -15,11 +15,12 @@ The robot bounces around the stage. Debug mode is on, so you see its hitbox and
 its position while it moves.
 
 <!-- demo: robot -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="sprites/robot.png" src="/examples/robot/sprites/robot.png"
+::file{path="sprites/robot.png" src="/examples/robot/sprites/robot.png"}
 
 ```java RobotStage.java
+import org.openpatch.scratch.*;
 
 public class RobotStage extends Stage {
 
@@ -43,6 +44,7 @@ public class RobotStage extends Stage {
 ```
 
 ```java RobotSprite.java
+import org.openpatch.scratch.Sprite;
 
 public class RobotSprite extends Sprite {
 
@@ -65,8 +67,8 @@ public class RobotSprite extends Sprite {
 :::
 
 To run it on your own computer, copy the folder `sprites` of the
-[source code](https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/robot) next to the program.
+[source code](https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/robot) next to the program.
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/robot
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/robot

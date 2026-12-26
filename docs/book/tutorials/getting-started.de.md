@@ -1,6 +1,6 @@
 ---
 name: Dein erstes Programm
-translationOf: 4e810df02b
+translationOf: 5209854a0c
 ---
 
 # Dein erstes Programm
@@ -11,13 +11,14 @@ gearbeitet hast, kannst du direkt mit dem ersten Schritt anfangen.
 
 ## 1. Lass den Hasen erscheinen
 
-Drücke **▶** im Editor. Ein Hase erscheint in der Mitte der Bühne. Die Bühne ist
+Drücke **Starten** im Editor. Ein Hase erscheint in der Mitte der Bühne. Die Bühne ist
 die Fläche, auf der das Spiel läuft. Der Hase ist eine **Figur** und sein Bild
 heißt **Kostüm**.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java MyStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(480, 360);
@@ -41,8 +42,8 @@ der Code in `public MyStage() { … }` einmal. Er erstellt die Figur, gibt ihr e
 Kostüm und fügt sie mit `this.add(bunny)` zur Bühne hinzu. `this` bezeichnet
 hier die Bühne, die gerade eingerichtet wird.
 
-**Probier es aus.** Stoppe das Programm mit **■**. Ersetze `bunny1_stand` durch `alienGreen_stand` und drücke
-erneut **▶**. Jetzt sollte ein grünes Alien erscheinen. Beide Bilder sind
+**Probier es aus.** Stoppe das Programm mit **Stopp**. Ersetze `bunny1_stand` durch `alienGreen_stand` und drücke
+erneut **Starten**. Jetzt sollte ein grünes Alien erscheinen. Beide Bilder sind
 eingebaut. In der [Figurensammlung](/sprites) kannst du weitere Kostüme finden.
 
 ## 2. Bewege den Hasen
@@ -51,9 +52,10 @@ Starte das nächste Beispiel. Klicke einmal auf die Bühne und halte die rechte
 Pfeiltaste gedrückt. Der Hase läuft nach rechts. Lass die Taste los. Der Hase
 bleibt stehen.
 
-:::onlineide{height="520px" libraries="scratch"}
+:::codebude{height="520px"}
 
 ```java MyStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(480, 360);
@@ -122,18 +124,17 @@ Schritte pro Aufruf von `run()`.
 ## 3. Finde einen Fehler
 
 Stoppe das zweite Beispiel und entferne das Semikolon am Ende von
-`this.add(new Bunny());`. Drücke **▶** und sieh dir die erste Fehlermeldung
-unter dem Editor an. Springe zur markierten Zeile und setze das Semikolon
+`this.add(new Bunny());`. Drücke **Starten** und sieh dir die erste Fehlermeldung
+in der Ausgabe an. Springe zur markierten Zeile und setze das Semikolon
 wieder ein. Der Hase sollte sich wieder bewegen. Weitere Hilfe findest du
 unter [Es geht nicht!](/guides/troubleshooting).
 
 ## 4. Speichere deine Änderung
 
-Deine Änderungen bleiben zunächst in diesem Browser. Speichere das zweite
-Beispiel über **Exportieren** als ZIP, wenn du im Browser weiterarbeiten willst.
-Wähle **Für Studio speichern**, wenn du es in Scratch for Java Studio öffnen
-willst. Unter [Vom Browser zu Studio](/install#vom-browser-zu-studio) siehst
-du, wie du die gespeicherte Datei wieder öffnest.
+Deine Änderungen bleiben zunächst in diesem Browser. Drücke unter dem zweiten
+Beispiel auf **Als ZIP exportieren**, um sie in einer Datei zu speichern. Du kannst
+sie auf einem anderen Computer im Browser oder in Scratch for Java Studio öffnen.
+Unter [Vom Browser zu Studio](/install#vom-browser-zu-studio) steht, wie das geht.
 
 ## In Studio oder VS Code arbeiten
 

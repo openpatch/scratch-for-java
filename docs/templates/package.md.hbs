@@ -36,13 +36,13 @@ and does nothing.
 
 ```java
 {{#if lines}}
-{{{ rfile (concat "/src/examples/java/reference/" src) lines "" }}}
+{{{ rfile (concat "/examples/src/main/java/reference/" src) lines "" }}}
 {{else}}
-{{{ rfile (concat "/src/examples/java/reference" src) }}}
+{{{ rfile (concat "/examples/src/main/java/reference/" src) }}}
 {{/if}}
 ```
 
-[View on GitHub](https://github.com/openpatch/scratch-for-java/blob/main/src/examples/java/reference/{{ src }})
+[View on GitHub](https://github.com/openpatch/scratch-for-java/blob/main/examples/src/main/java/reference/{{ src }})
 {{/each}}
 {{/if}}
 

@@ -14,7 +14,8 @@ public class StageRun {
   }
 
   public StageRun() {
-    Stage myStage = new CustomStage();
+    Window myWindow = new Window(600, 240);
+    myWindow.setStage(new CustomStage());
   }
 
   public static void main(String[] args) {

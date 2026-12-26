@@ -12,9 +12,9 @@ import org.junit.jupiter.api.Test;
 import org.openpatch.scratch.internal.Game;
 
 /**
- * Clone lifecycle, removal, broadcasts and monitors (6.x {@code compatibility/probes/LifecycleProbe},
- * now headless). The online IDE runs the same probe; the keys and expected values are 6.x's
- * {@code lifecycle-expected.txt}. Its last checks went through copy constructors 6.x used for
+ * Clone lifecycle, removal, broadcasts and monitors (6.x's LifecycleProbe,
+ * now headless; {@code scripts/lifecycle-parity.sh} runs it in a window). The keys and expected
+ * values are 6.x's {@code lifecycle-expected.txt}. Its last checks went through copy constructors 6.x used for
  * cloning (Pen, Text, Shaders) and a Sorting class; 7.0 has none of them, so those keys check what
  * they guarded through the public API instead: a clone's own pen and shaders, equal colours with
  * equal hashes, sorting off by default.

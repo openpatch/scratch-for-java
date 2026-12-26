@@ -1,26 +1,25 @@
 package doclets;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javax.tools.DiagnosticCollector;
-import javax.tools.JavaCompiler;
-import javax.tools.JavaFileObject;
-import javax.tools.StandardJavaFileManager;
-import javax.tools.ToolProvider;
-
 import org.junit.jupiter.api.Test;
+
+import docs.HeadlessProgram;
 
 /**
  * Compiles the interactive version of every reference example.
@@ -34,9 +33,11 @@ import org.junit.jupiter.api.Test;
  * pressed the run button and got a wall of errors.
  *
  * <p>
- * Compiling proves the rewrite kept the example a valid program. It cannot prove
- * the program still does something worth watching; that is what reading the page
- * is for.
+ * Compiling proves the rewrite kept the example a valid program, imports
+ * included: what is compiled is what the page shows and what a reader copies.
+ * Starting it without a window ({@link docs.HeadlessProgram}) proves that it does
+ * not end with an exception. Neither can prove the program does something worth
+ * watching; that is what reading the page is for.
  */
 class OnlineExampleTest {
 
@@ -44,10 +45,16 @@ class OnlineExampleTest {
 
   @Test
   void desktopExamplesAreNotOfferedAsBrowserPrograms() {
-    org.junit.jupiter.api.Assertions.assertNull(OnlineExample.of("", List.of("BitmapTextExample.java")));
-    org.junit.jupiter.api.Assertions.assertNull(OnlineExample.of("", List.of("TiledMapData.java")));
-    // the Online IDE has no gamepad classes yet
-    org.junit.jupiter.api.Assertions.assertNull(OnlineExample.of("", List.of("GamepadExample.java")));
+    assertNull(OnlineExample.of("", List.of("HeadlessGameRun.java")));
+  }
+
+  @Test
+  void examplesBringTheirFilesAlong() {
+    assertEquals(List.of("assets/tiled-data.tmx", "assets/bitmap-font/048.png"),
+        OnlineExample.files("", List.of("TiledMapData.java")));
+    var glyphs = OnlineExample.files("", List.of("BitmapTextExample.java"));
+    assertEquals(10, glyphs.size());
+    assertEquals("assets/bitmap-font/048.png", glyphs.get(0));
   }
 
   @Test
@@ -62,107 +69,53 @@ class OnlineExampleTest {
         "the interactive examples are Java 25 programs; this JDK is "
             + Runtime.version().feature());
 
-    var failures = new ArrayList<String>();
-    var checked = 0;
-
     List<Path> entries;
     try (Stream<Path> list = Files.list(REFERENCE)) {
       entries = list.sorted().collect(Collectors.toList());
     }
 
-    for (Path entry : entries) {
-      String folder;
-      List<String> files;
+    var checked = new AtomicInteger();
+    // in parallel: there are hundreds, and each has a class loader of its own
+    List<String> failures = entries.parallelStream()
+        .map(entry -> problemOf(entry, checked)).filter(Objects::nonNull).toList();
 
+    assertTrue(checked.get() > 0, "no reference examples were found to check");
+    assertTrue(failures.isEmpty(),
+        "reference examples do not work the way their page shows them:\n\n"
+            + String.join("\n\n", failures));
+  }
+
+  /** What is wrong with an example, or null; one that is only for the desktop is not counted. */
+  private String problemOf(Path entry, AtomicInteger checked) {
+    try {
+      String folder = "";
+      List<String> files;
+      String name = entry.getFileName().toString();
       if (Files.isDirectory(entry)) {
-        if (entry.getFileName().toString().equals("assets")) {
-          continue;
-        }
-        folder = entry.getFileName().toString();
+        folder = name;
         try (Stream<Path> list = Files.list(entry)) {
           files = list.map(p -> p.getFileName().toString())
-              .filter(name -> name.endsWith(".java"))
+              .filter(file -> file.endsWith(".java"))
               .sorted()
               .collect(Collectors.toList());
         }
-      } else if (entry.toString().endsWith(".java")) {
-        folder = "";
-        files = List.of(entry.getFileName().toString());
       } else {
-        continue;
+        files = name.endsWith(".java") ? List.of(name) : List.of();
       }
 
       String online = OnlineExample.of(folder, files);
       if (online == null) {
-        continue; // needs something only a desktop program has
-      }
-
-      checked++;
-      String name = folder.isEmpty()
-          ? files.get(0).replace(".java", "")
-          : folder;
-      String problem = compile(asCompilationUnit(online));
-      if (problem != null) {
-        failures.add(name + "\n" + problem);
-      }
-    }
-
-    assertTrue(checked > 0, "no reference examples were found to check");
-    assertTrue(failures.isEmpty(),
-        "reference examples do not survive the rewrite for the Online IDE:\n\n"
-            + String.join("\n\n", failures));
-  }
-
-  /**
-   * Puts back the one thing the Online IDE does not need: the imports. What is
-   * left is compiled as it stands, because a {@code void main()} beside the
-   * classes is a whole Java program - the reader can paste the example into a
-   * file and run it, and this is what proves it.
-   */
-  private String asCompilationUnit(String online) {
-    // In the Online IDE every class is in scope without an import, which is
-    // why the rewrite drops them. Putting the extensions back here is what
-    // lets the same program be compiled against the desktop library.
-    // 7.0: camera, sound, text, pixels, shader and sorting are in the core package; the
-    // extension jars have packages of their own (decision log, "package layout")
-    return "import org.openpatch.scratch.*;\n"
-        + "import org.openpatch.scratch.drawing.*;\n"
-        + "import org.openpatch.scratch.recorder.*;\n"
-        + "import org.openpatch.scratch.save.*;\n"
-        + "import org.openpatch.scratch.tiled.*;\n"
-        + "import org.openpatch.scratch.gamepad.*;\n"
-        + "import org.openpatch.scratch.actions.*;\n"
-        + "import org.openpatch.scratch.ui.*;\n"
-        + online;
-  }
-
-  private String compile(String source) throws IOException {
-    JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
-    if (compiler == null) {
-      return null; // no compiler on this JVM, nothing to say
-    }
-
-    Path dir = Files.createTempDirectory("scratch-online-");
-    Path file = dir.resolve("Example.java");
-    Files.writeString(file, source);
-
-    var diagnostics = new DiagnosticCollector<JavaFileObject>();
-    try (StandardJavaFileManager manager =
-        compiler.getStandardFileManager(diagnostics, Locale.ENGLISH, StandardCharsets.UTF_8)) {
-      var options = List.of("-d", dir.toString(), "-nowarn",
-          "-classpath", System.getProperty("java.class.path"));
-      boolean ok = compiler
-          .getTask(null, manager, diagnostics, options, null,
-              manager.getJavaFileObjectsFromFiles(List.of(new File(file.toString()))))
-          .call();
-      if (ok) {
         return null;
       }
+      checked.incrementAndGet();
+      var resources = new LinkedHashMap<String, Path>();
+      for (String file : OnlineExample.files(folder, files)) {
+        resources.put(file, REFERENCE.resolve(file));
+      }
+      String problem = HeadlessProgram.run(Map.of("Example.java", online), resources);
+      return problem == null ? null : name + "\n" + problem;
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
     }
-    return diagnostics.getDiagnostics().stream()
-        .filter(d -> d.getKind() == javax.tools.Diagnostic.Kind.ERROR)
-        .map(d -> "    line " + d.getLineNumber() + " " + d.getMessage(Locale.ENGLISH))
-        .limit(4)
-        .collect(Collectors.joining("\n"));
   }
 }

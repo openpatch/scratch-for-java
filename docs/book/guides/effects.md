@@ -12,9 +12,10 @@ a ghost that fades away, a red tint for an angry enemy.
 
 Move the mouse left and right over the stage:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Ghosts.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -81,11 +82,12 @@ void main(void) {
 `uv` is the position in the costume, from 0 to 1. `costume` is its picture.
 `color` is what the pixel becomes. `pixels` is a value your Java code sets:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
-@file dest="pixelate.frag" src="/examples/shader/pixelate.frag"
+::file{path="pixelate.frag" src="/examples/shader/pixelate.frag"}
 
 ```java Blocks.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

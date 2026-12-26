@@ -21,7 +21,7 @@ This page helps you plan a unit with it.
 | **Studio** | A whole unit on school computers, working offline | Install [Studio](/install#scratch-for-java-studio). Java and the library are included. |
 | **VS Code** | Courses that already use it, or another Java editor | Add the library as described in [Install](/install#vs-code). |
 
-Start in the browser and use the [Studio export](/install#from-the-browser-to-studio)
+Start in the browser and use the [ZIP export](/install#from-the-browser-to-studio)
 when the class is ready to move to desktop projects.
 
 :::alert{warn}

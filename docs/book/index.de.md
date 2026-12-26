@@ -1,6 +1,6 @@
 ---
 name: Willkommen
-translationOf: 1ebdd1abc4
+translationOf: c787cbe9b6
 ---
 
 # Scratch for Java
@@ -11,12 +11,13 @@ schreibst es in Java, statt Blöcke zu ziehen.
 
 [Im Browser anfangen](/tutorials/getting-started) · [Studio herunterladen](/install#scratch-for-java-studio)
 
-Drücke **▶**. Ändere dann eine Zahl oder einen Kostümnamen und drücke noch
-einmal **▶**:
+Drücke **Starten**. Ändere dann eine Zahl oder einen Kostümnamen und drücke noch
+einmal **Starten**:
 
-:::onlineide{height="420px" libraries="scratch"}
+:::codebude{height="420px"}
 
 ```java MyStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(500, 260);

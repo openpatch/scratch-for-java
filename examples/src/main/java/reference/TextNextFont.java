@@ -11,7 +11,7 @@ public class TextNextFont {
     myText.setTextSize(32);
     myStage.add(myText);
 
-    myText.addFont("serif", "serif");
+    myText.addFont("pixel", "Jersey10-Regular.ttf");
     // Round the list of fonts one at a time, back to the first one at the end.
     while (true) {
       myText.nextFont();

@@ -10,12 +10,14 @@ animation to show how a sprite moves. Both capture just the stage.
 
 ## Press S to save a picture
 
-Press **▶**, click the stage and wait until the bunny reaches the edge.
+Press **Run**, click the stage and wait until the bunny reaches the edge.
 Press **S**. Where is the bunny in the picture?
 
-:::onlineide{height="460px" libraries="scratch"}
+:::codebude{height="460px"}
 
 ```java Photo.java
+import org.openpatch.scratch.*;
+
 void main() {
   Window window = new Window(480, 360);
   window.setStage(new PhotoStage());
@@ -49,7 +51,7 @@ class PhotoStage extends Stage {
 [`saveScreenshot`](/reference/Stage/saveScreenshot) captures the next frame
 at stage size, here 480 × 360 pixels. Text and menus appear in the picture too.
 
-- **In the online editor**, look for `bunny.png` in your browser downloads.
+- **In the browser**, look for `bunny.png` in your browser downloads.
   This feature is unavailable on a web page exported from Studio.
 - **In Studio or VS Code**, look in the new `pictures` folder inside the
   folder the game started from. Another photo replaces `bunny.png`. Rename

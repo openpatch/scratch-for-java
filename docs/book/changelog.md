@@ -1,9 +1,407 @@
 ---
 name: Changelog
-index: 100
+index: 93
 lang: en
-translate: false
 ---
+
+## 7.4.0
+
+
+
+`HeadlessGame` runs a game without a window, for tests and bots: `runTicks`, `runSeconds`, `runUntil`, keys (`pressKey`, `releaseKey`, `typeText`), the mouse (`moveMouse`, `pressMouse`, `releaseMouse`, `click`, `turnMouseWheel`) in stage coordinates (centre, y up), and `getPixels()`. `Window.getInstance()` returns its window, so stage switches and `exit()` work, and an exception in the game is thrown by the tick that ran it.
+
+
+`Snapshot.of(stage)` takes a picture of an area of the world without the camera, at a size of your choice: `.area(x, y, width, height)`, `.size(w, h)`, `.layers(...)`, `.withoutSprites()`, `.withoutBackdrop()`, `.withoutCanvas(name)`, `.onlyCanvas(name)`, then `.take()` for its `Pixels`. Nothing on the stage changes for it, so a game can save the whole level or one canvas while the camera follows the player.
+
+
+`Sprite.whenClicked(MouseCode)` and `Sprite.whenReleased(MouseCode)` tell the clicked sprite which button clicked it and which one was let go, so a sprite can react to the left button only or open a menu with the right one. When two buttons are held, each is released on its own. By default they call `whenClicked()` and `whenReleased()`, so existing programs behave as before.
+
+
+`Text.measure()` and `Text.measure(String)` return a `TextMetrics`: the lines as they wrap, the size of the words and of the box or bubble around them, the line height and the first baseline. It measures exactly what the stage draws (font, fallback glyphs, wrapping, padding), also for words not shown yet, so a game can pick a label that fits instead of guessing from the number of characters.
+
+
+Scratch's brightness effect for sprites and the backdrop: `setBrightnessEffect`, `changeBrightnessEffect` and `getBrightnessEffect`, from -100 (black) to 100 (white). The outline stays, so 100 gives a white silhouette for a hit flash without a second costume.
+
+
+`Group` keeps sprites, texts and smaller groups together: added with or without an offset from the group's position, they move (`setPosition`, `changePosition`), show, hide, change layer and leave the stage together (`stage.add(group)`, `group.remove()`). A member added to a group on a stage goes onto the stage too, and `contains(x, y)` tells whether a visible member is at a point.
+
+
+`Pen.setCanvas(String)` gives a pen a canvas of its own in its layer, above the layer's shared canvas and the canvases named before it, below the layer's sprites. Erasing with that pen and its `eraseAll()` only touch that canvas, and `Stage.eraseCanvas(String)` erases one canvas: paint can be wiped without wiping the ink drawn above it. A sprite's stamp lands on its pen's canvas.
+
+
+`Sprite.addCostume(name, Pixels)` makes a costume from pixels, such as a `Snapshot` or a drawing, without writing a file. Loaded images are cached up to 24 million pixels and the least recently used go first, so a game that shows a new picture every round no longer keeps all of them; the GPU textures of images nothing uses any more are deleted. `Pixels.save` makes a later costume from the same path show the new picture.
+
+
+The ui extension has a `TextField`: a click or Enter starts typing, Backspace deletes, Ctrl+V pastes, Enter or a click elsewhere ends typing (`whenSubmitted`), Escape gives up; while it is typed into, the keys do not move the focus. Widgets can be drawn from nine-sliced images with `setPanel(image, inset)` or `setPanel(image, focusedImage, inset)`, and their label takes `setFont` and `setTextSize`. `Slider.whenChangeFinished(value)` is called when the player lets go of the slider or makes a keyboard step. `Drawing.imageNineSlice` draws a nine-sliced image.
+
+
+## 7.3.0
+
+
+
+`Pen.setErasing(true)` makes the pen's lines and dots remove paint and stamps from its layer,
+revealing the backdrop underneath. The pen's size controls the eraser width, and its transparency
+controls how much opacity remains. Use `isErasing()` to check the current mode.
+
+
+`isMouseDown(MouseCode button)` on stages and sprites says whether one mouse button is held down,
+so a game can do one thing while the left button is held and another while the right one is.
+`isMouseDown()` still says whether any button is.
+
+
+Costumes and backdrops can come in high resolution: a file named `hero@2x.png` (or `@3x`, `@4x`)
+holds that many pixels per costume pixel. The sprite is just as big as with a plain `hero.png`, but
+it stays sharp on screens bigger than the stage. Sizes, rotation centres, hitboxes, nine-slice
+insets and sprite-sheet frames stay in costume pixels.
+
+
+`Stage.usePensInWorld(width, height)` lets pens and stamps draw into the world instead of onto the
+screen. What they draw stays in place when the camera moves or zooms, and the area can be bigger
+than the stage. That makes a trail, a painted floor or a drawn map possible in a world the camera
+travels through. Colour sensing and `Pixels` see the drawing where the camera shows it. By default
+pens still draw on the screen, as in Scratch.
+
+
+`RotationStyle.ALL_AROUND_UPRIGHT` turns a sprite all around like `ALL_AROUND`, but it never
+shows upside down: pointing left, the costume is mirrored top to bottom. For things that aim, such
+as a weapon or a tool floating beside a character, drawn pointing right.
+
+
+`Stage.saveScreenshot(path)` saves the next frame drawn of the stage as a PNG, at the stage's size
+and with everything the window shows of it, also while the window is covered or minimised.
+`saveScreenshot(path, done)` runs `done` once the file is written, for a tour that saves a picture
+of every screen. `-Dscratch4j.capture.after=<ticks>` takes the capture of each stage that many
+ticks after it is first shown, for screens whose sprites fly in.
+
+
+`whenCharacterTyped(String character)` on stages and sprites is called for every character typed,
+as the keyboard layout makes it ("a", "A", "ö", "€"). It makes a field to type a name into
+possible, drawn in the game's own style; Backspace and Enter still come to `whenKeyPressed`. While
+a question from `ask` is open, typing goes to its answer as before.
+
+
+A clipboard: `setClipboard(text)` and `getClipboard()` on the window and on stages copy and paste
+text, such as a level code, a seed or a score, without `java.awt`. Players can also paste into the
+answer of `ask` with Ctrl+V (Cmd+V on a Mac). In a browser, a game reads the text pasted into the
+page last, and copies only right after a click or key press.
+
+
+Pen lines draw faster, diagonal and thick ones most: only the pixels near a line are visited, and
+only its anti-aliased rim is measured exactly. The pixels drawn are the same as before.
+
+
+`Window.usePenResolution(2)` keeps pen drawings and stamps at two pixels per stage pixel (up to 4),
+so games that paint much of their picture with pens stay sharp on big screens. Colour sensing still
+looks at one point per stage pixel. `Window.getPenResolution()` tells the setting; pixel art keeps 1.
+
+
+The browser runs erasing pens (`Pen.setErasing`), `Pixels.save` and `RotationStyle.ALL_AROUND_UPRIGHT`
+as the desktop does. In the browser, `Pixels.save` downloads the PNG, and the path reads back the
+saved picture until the program ends.
+
+
+Mouse releases come to the game, for drag and drop: `whenMouseReleased(MouseCode button)` on
+stages and sprites is called for every release, with `getMouseX()` and `getMouseY()` where it
+happened, and `whenReleased()` on the sprite that was clicked, even if the pointer has left it.
+`setDraggable(true)` lets the player drag a sprite, as Scratch's "set drag mode", and
+`whenDropped()` is called where it is let go. In the browser, a release now has its own position.
+
+
+`Pixels.save(path)` writes the pixels as a PNG file, creating missing folders: together with
+`Pixels.of(stage)` a game can keep what the stage shows, such as a drawing the player made. Desktop
+only; in a web page it throws an `IOException`.
+
+
+The world is now drawn at the screen's resolution. Sprites, shapes, the backdrop and pen drawings
+used to be drawn at the stage's size and then stretched to the window, so on a big or high-density
+screen they looked soft next to the sharp texts and UI. Now they are scaled once, from their own
+pixels. Pixel art keeps its crisp stage pixels, and a stage with shaders keeps stage resolution,
+because shaders are written for stage pixels. Captures (`Pixels.of`, previews, recordings) keep
+the stage's size.
+
+
+## 7.2.1
+
+
+
+Web page export supports input actions, UI widgets and pause menus, including
+the bundled Pause Menu demo. Exported games can use controllers that the browser
+reports with a standard layout. Key bindings saved by the game use browser
+storage.
+
+
+## 7.2.0
+
+
+
+Background music and volume settings for options menus. `Window.playMusic(path)` plays a
+track on a loop that keeps playing across stages; asking again for the track that plays lets it
+play on, and `playMusic(path, seconds)` crossfades to a new one. `stopMusic()` and
+`isMusicPlaying()` go with it. `Window.setMusicVolume` and `Window.setSoundVolume` (0 to 100) set
+the volume of the music and of every sound sprites and stages play, on top of their own volumes.
+
+Long sounds stream: an Ogg file longer than 20 seconds keeps only its encoded file in memory and
+is decoded while it plays, for music and for sounds of sprites and stages alike. A 3-minute song
+takes about 1 MB instead of 32 MB. Nothing changes for programs.
+
+`Window.setFullScreen(boolean)` and `Window.isFullScreen()` switch between full screen and a
+window while the game runs, e.g. from an options menu (F11 and Alt+Enter still work). In the
+browser, full screen stays the output panel's button.
+
+A released game (`-Dscratch4j.release`, set by Studio's export) shows its name in the title bar
+instead of "Scratch for Java", names its window after the game for Linux desktops (X11 class,
+Wayland app id) and, with `-Dscratch4j.icon=<png>`, shows the game's icon in the title bar and
+taskbar on Windows and Linux (X11).
+
+
+Input actions: the new extension `scratch-actions` (in the `-all` jar and the online IDE) gives
+what players do a name and binds keys, mouse buttons and controller buttons or sticks to it.
+`Actions.bind("jump", KeyCode.SPACE)` and `Actions.bind("jump", GamepadButton.A)` add to an
+action; `Actions.isPressed("jump")`, `Actions.getValue(...)` and `Actions.getAxis("left", "right")`
+ask for it, the latter two analog on a stick. Stages and sprites that implement `ActionListener`
+are told when an action starts and ends. A stick counts as pressed from half-way and lets go
+below 40 %, so it does not flicker; a key tapped faster than a tick still presses its action.
+
+Players can choose their own keys: `Actions.rebind("jump")` takes the next key or button for that
+device (Escape cancels; no action reacts while it waits), `Actions.getBindingName("jump")` says
+what to press for the device in use ("Space" or "A", see `Actions.isUsingGamepad()`), and
+`Actions.saveBindings(gameId)` / `Actions.loadBindings(gameId)` keep the choices next to the
+game's `SaveData`. Every game has the menu actions `ui_up`, `ui_down`, `ui_left`, `ui_right`,
+`ui_accept` and `ui_back` with keyboard and controller defaults.
+
+`GamepadAxis` (in `scratch-gamepad`) names one direction of a stick or a trigger, for binding.
+
+
+Menus and pause menus.
+
+`Stage.pauseWith(menu)` pauses the stage on screen under a menu stage: only the menu runs and
+hears input, drawn over the paused stage, which stands still and shows through darkened (a
+backdrop of the menu's covers it). `menu.close()` lets the paused stage run on where it stopped,
+`menu.getPausedStage()` names it, and switching to another stage ends both.
+
+The new extension `scratch-ui` (in the `-all` jar and the online IDE) has widgets for menus:
+`Button` (`whenPressed()`), `Toggle` (`whenChanged(boolean)`), `Slider` (`whenChanged(double)`,
+in steps) and `Choice` (`whenChanged(String)`). They are sprites on the UI layer that players use
+with the mouse, the keyboard or a controller: the arrow keys, WASD, the D-pad or the left stick
+move the focus to the nearest widget in that direction (wrapping around, repeating while held),
+Enter, Space or A press, and left and right change a slider or choice. Navigation uses the menu
+actions `ui_*` of `scratch-actions`, so players can rebind it. `focus()` chooses where the focus
+starts; `setLabel`, `setEnabled` and the colour setters change a widget.
+
+In the online IDE, `Drawing.polygon` now draws a colour's alpha, as on the desktop.
+
+
+## 7.1.1
+
+
+
+Fixed file paths with `..` segments in the web export. The page's virtual file
+system now resolves `.` and `..` like a real file system does, so files that a
+game opens through a path that reaches out of a folder — a Tiled tileset whose
+image lies outside the map's folder (`maps/../../assets/…`) — are found. Before,
+every such file load failed with "Image not found" on the web page only, which
+switched the tiled extension's map drawing off.
+
+
+## 7.1.0
+
+
+
+Games can run in a web page. The core (`scratch`) no longer depends on LWJGL: the window,
+OpenGL, sound and image decoding come from a platform module. `scratch-desktop` is the desktop
+one (LWJGL, as before) and `scratch-web` the browser one: `org.openpatch.scratch.web.export.WebExport`
+compiles a game and the library to WebAssembly with TeaVM and writes a page that runs it.
+The fat jar (`scratch-<version>-all.jar`) contains the core and `scratch-desktop`, so programs that
+use it change nothing. Maven projects that depend on `scratch` alone now also need `scratch-desktop`.
+Text is drawn by a Java port of stb_truetype, pixel for pixel as before, on every platform.
+Tiled maps work in a web page too: `scratch-tiled` reads .tmx and .tsx files itself and no longer
+depends on Jackson (maps load exactly as before; checked on 78 maps and tilesets). `TiledMap.spawn`
+takes the sprite classes it may make, `map.spawn("Objects", Player.class, Wall.class)`, instead of
+looking classes up by the type names in the map, which a web page cannot do. NRW projects get
+their own web jar, `scratch-<version>-nrw-web.jar`.
+Saving needs no Jackson either: `SaveData` and `File` read and write JSON themselves (the same
+rules as before: public fields, unknown or mistyped values are refused by `SaveData`). In a web
+page, saves are kept in the browser's storage for that page. `File.saveXML`, `File.loadXML` and
+`File.loadXMLOrCreate` are gone: use `File.save` and `File.load` (JSON). The web jar contains every
+extension but gamepad.
+
+
+## 7.0.0
+
+
+
+Add the `scratch-gamepad` extension: controller support for up to four gamepads. `Gamepad` asks
+anywhere for buttons, sticks (y up, as on the stage, with a dead zone), triggers and connections;
+stages and sprites implementing `GamepadListener` are told about button presses, releases and
+controllers connecting, at the same point of the tick as key events. Buttons are named in Xbox
+positions (A, B, X, Y); controllers without a known layout are skipped and there is no rumble.
+
+
+Smooth pixel art scales the window's letterbox to fit, like its camera zoom, instead of whole
+numbers: with `Window.useSmoothPixelArt()` the stage fills the window at any size, while plain
+`usePixelArt()` keeps stepping whole pixels.
+
+
+Scratch for Java no longer runs on Processing. It draws with its own renderer on LWJGL (OpenGL 3.3, 4.1 on macOS), plays sound through OpenAL and needs no `java.desktop`. `run()` is called exactly 60 times per second of game time on every computer, and what a program sees (collisions, colour sensing, text layout) no longer depends on the graphics card or the screen.
+
+The extensions are jars of their own: `scratch-tiled`, `scratch-save`, `scratch-recorder` and `scratch-drawing`, with short packages (`org.openpatch.scratch.tiled`, …). Camera, shaders, sound, pixels and sorting are part of `org.openpatch.scratch`. The `-all` jar still contains everything, and a public extension API lets others write extensions.
+
+The API was cleaned up for learners, and programs written for 6.x need changes: time is in seconds everywhere (`say("Hi", 2)`, `waitSeconds(0.5)`, `timer.every(0.5)`), animations and nine-slicing are on every sprite (`AnimatedSprite` and `UISprite` are gone), `createClone()` replaces `clone()`, layers replace the UI flags, `Color` cannot be changed, the colour effect and the tint are separate, and shaders have a new, shorter format. The page "Moving from 6.x to 7.0" lists every change, and `scripts/migrate-7.py` makes the mechanical ones.
+
+BlueJ is no longer supported; Scratch for Java Studio is the IDE.
+
+
+## 6.5.0
+
+
+
+A window loads a folder named `assets` while its loading screen shows, without the folder being passed to its constructor: `new Window(480, 360)` is enough. An assets folder that is passed but does not exist now gets a warning instead of being skipped in silence.
+
+The images, sounds and fonts loaded in advance are now also found again when a sprite uses them. When the assets folder was on the classpath, they were stored under a different path than the one a sprite asks for, so each was loaded a second time on first use, in the middle of the game.
+
+An assets folder inside a jar is now loaded in advance too, so a project that was packaged and shared starts with its assets ready.
+
+In debug mode, each image, sound or font that is loaded only once the project is running is printed, together with the folder to put it in, so it can be loaded while the loading screen shows instead of in the middle of the game.
+
+
+## 6.4.0
+
+A stage can draw with several shaders at once, like Scratch's graphic effects. `getShaders().activate(name)` adds a shader to those already active and `deactivate(name)` removes one; `isActive(name)` and `getActive()` tell which are on. Active shaders take turns in the order they were added, each working on what the one before it drew, so a stage can be tinted and wobble at the same time.
+
+`switchTo`, `next` and `reset` work as before and leave exactly one shader active (or none), and `getCurrent()` returns the first active one. A sprite draws with the first of its active shaders. The browser version behaves the same.
+
+Draw large worlds faster. Stamps on the background and foreground and sprites that lie entirely outside the camera's view are no longer drawn, since they would not show anyway. A Tiled map stamped every frame now costs about as much as the part on screen instead of the whole map.
+
+`isTouchingSprite(Class)`, `getTouchingSprite(Class)` and `Stage.find` check the stage's sprites with a plain loop, which is much cheaper on stages with hundreds of sprites. Sprites without variable monitors no longer create a list for them in every frame.
+
+Update the documentation's pinned Online IDE to v2.2.1-hyperbook.37, matching the released desktop API and behavior.
+
+## 6.3.0
+
+Add optional drawing and bitmap text extensions: `DrawingSprite` draws cached images, filled polygons and rectangles with clipping in Scratch coordinates, and `BitmapText` displays and measures image glyphs without creating a sprite per letter.
+
+Expose Tiled map properties, dimensions, tile IDs and tileset collision shapes, including positioned shapes with tile flips. Map data can be read without creating a window. Tiled object-layer spawning also works in the browser, with the same constructor choices and stage hooks.
+
+Add `Sprite.playSoundCopy(name, volume)` and `Stage.playSoundCopy(name, volume)` for overlapping plays. Each returns a `SoundPlayback` with independent volume and stop controls; the owner's sound stop methods also stop its copies.
+
+Allow discarded stages to be garbage collected while keeping retained stages reusable. The applet now keeps weak references to stage hooks, which otherwise retained their owning stages through the weak-key registry.
+
+Clear all four Tiled tile-ID flags, including the hexagonal rotation flag that can remain after a map is changed to orthogonal orientation. Tile lookup, collision outlines, and stamping now resolve those IDs consistently with the browser runtime.
+
+Redraw UI sprites, text and speech bubbles each frame so moving, changing or hiding them leaves no old pixels. UI pen marks and stamps remain until erased.
+
+Add `Window.transitionToStage(Supplier<? extends Stage>, int)` to create the destination stage when the screen is black. Requests during an existing transition never invoke the supplier, so a warp can safely move its player and build the next room inside the supplier. `Window.isTransitioning()` reports both fade phases and destination construction. Update the Tiled example to use the lazy overload.
+
+Update the documentation's pinned Online IDE to v2.2.1-hyperbook.36, matching the released desktop API and behavior.
+
+## 6.2.1
+
+
+
+Fix native audio streams accumulating when stages or sprites repeatedly add the same sounds. Prewarm one shared clip per sound file, open additional clips only for simultaneous playback, and close surplus clips when playback ends. Keep each sprite's playback and volume independent, return cancelled playback resources, and close partially opened clips after audio-device failures.
+
+Update the documentation's embedded Online IDE to v2.2.1-hyperbook.33, which includes the matching browser audio fix and Scratch for Java 6.2.1 compatibility metadata.
+
+
+## 6.2.0
+
+
+
+Add `SaveData<T>` for game progress and named save slots. Desktop games store
+public data fields as JSON in their user-data directory; the online IDE uses
+IndexedDB through the same Java API. Missing slots use caller-supplied defaults,
+while corrupt data and failed writes report errors without silently resetting
+progress. Writes commit before the game continues.
+
+The Coin Quest demo uses built-in assets and three slots, with controls to save,
+load and start a fresh round. Its score and sprite positions survive a desktop
+restart or browser reload.
+
+The demo launcher checks compilation before running an example, so newly added
+demos work even when older compiled classes are already present.
+
+
+## 6.1.3
+
+
+
+Recordings show the stage when the window is bigger than it, for example after
+maximizing it: `GifRecorder`, `FrameRecorder` and `FFmpegRecorder` save the stage
+at its own size, without the bars around it. A GIF that was started before the
+window was maximized no longer shows only the window's top-left corner after it,
+and recording a maximized window slows the program down far less, because the
+frames are encoded at the stage's size.
+
+
+## 6.1.2
+
+
+
+Jackson 3.2.3, which fixes the denial-of-service and validation issues in
+jackson-core and jackson-databind 3.2.1 that Scratch for Java used to read Tiled
+maps and JSON files.
+
+
+## 6.1.1
+
+
+
+Polygon objects of a Tiled map keep their shape: `MapObject.getShape()` and
+`TiledMap.spawn` used to see them as an empty rectangle, because the polygon
+was never read from the map file. A wall drawn as a polygon now blocks, and a
+spawned sprite without a costume no longer shows the missing-costume marker.
+Polylines are read as well.
+
+
+## 6.1.0
+
+
+
+Editors can capture the stages of a running program: with
+`-Dscratch4j.capture=<folder>` each stage is saved as
+`<folder>/<Stage>/frame.png` and `stage.json` the first time it has run on
+screen, and the program goes on as usual. `-Dscratch4j.capture.omit=Stage:a,b`
+leaves the sprites of those fields out of the picture, not out of the window.
+
+
+## 6.0.0
+
+
+
+`TiledMap.spawn("Objects")` creates a sprite for each object of a layer whose
+type (Tiled's "class") is the name of a sprite class, puts it where the object
+is and adds it to the stage. Objects drawn as areas give their sprite that area
+as its hitbox. The sprite class needs a constructor taking the `MapObject`, one
+taking `(double x, double y)`, or one without parameters.
+
+
+A sprite that only draws with its pen no longer shows the red "?" marker for a
+missing costume. The marker (and its warning) now appears only for a sprite that
+stays without a costume, a hitbox and a used pen for a second.
+
+
+Editors can show a preview of a stage: started with
+`-Dscratch4j.preview=<folder>`, a program draws the first frame of its stage,
+saves it as `frame.png` with the sprites described in `stage.json`, and ends.
+`-Dscratch4j.preview.stage=<Class>` previews another stage, and
+`-Dscratch4j.preview.omit=<fields>` leaves the sprites in those fields out of
+the picture.
+
+
+💥 BREAKING CHANGE: A stage no longer opens the window itself. Create the window
+first and put the stage into it:
+
+```java
+Window myWindow = new Window(480, 360);
+myWindow.setStage(new MyStage());
+```
+
+`new Stage(width, height)` and `new Stage(width, height, assets)` are gone: a
+stage is always as big as the window it is shown in, so the size (and the assets
+folder) go to `new Window(...)`. Remove `super(width, height)` from your stages.
+A stage made before there is a window says how to fix it, and a window nobody
+put a stage into says so too.
+
 
 ## 5.8.0
 

@@ -25,7 +25,6 @@ import java.nio.charset.StandardCharsets;
  * <p>
  * For save games, {@link SaveData} is safer: it keeps the last save when writing fails and
  * stores in the player's own folder.
- * @desktop-only
  */
 public class File {
 
@@ -40,6 +39,9 @@ public class File {
    * @param <T>  the type of the object to be saved
    * @param path the path where the object should be saved
    * @param obj  the object to be saved
+   *
+   * @example.folder FileSave
+   * @example.files FileSave.java
    */
   public static <T> void save(String path, T obj) {
     write(path, obj);
@@ -70,6 +72,9 @@ public class File {
    * @param path the path to the file from which the object is to be loaded
    * @param cls  the class of the object to be loaded
    * @return the loaded object of the specified class
+   *
+   * @example.folder FileSave
+   * @example.files FileSave.java
    */
   public static <T> T load(String path, Class<T> cls) {
     return load(path, cls, false);
@@ -84,6 +89,9 @@ public class File {
    * @param cls  the class of the object to be loaded
    * @return the loaded object of the specified class, or a new instance if the
    *         file does not exist
+   *
+   * @example.folder FileSave
+   * @example.files FileSave.java
    */
   public static <T> T loadOrCreate(String path, Class<T> cls) {
     return load(path, cls, true);

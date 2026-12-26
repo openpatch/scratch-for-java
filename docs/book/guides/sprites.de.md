@@ -1,6 +1,6 @@
 ---
 name: Figuren und Kostüme
-translationOf: b62bd6e48e
+translationOf: 42b8086003
 ---
 
 # Figuren und Kostüme
@@ -14,9 +14,10 @@ ihre eigene Klasse.
 Diese Klasse beschreibt einen Hasen. Der Konstruktor läuft einmal, wenn ein Hase
 erzeugt wird. `run()` läuft immer wieder, etwa 60-mal pro Sekunde.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Meadow.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -73,9 +74,10 @@ nach oben.
 Eine Figur kann viele Kostüme haben. Gib jedem einen Namen und wechsle dann über
 den Namen:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Jumper.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -136,9 +138,10 @@ Eine Animation ist eine Reihe von Kostümen, die von selbst wechseln. Eingebaute
 Bilder, die zusammengehören, sind nummeriert, zum Beispiel `alienGreen_walk1`
 und `alienGreen_walk2`. `%d` steht für die Nummer:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Walker.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -182,9 +185,10 @@ class Walker extends Sprite {
 
 Bewege die Maus über die Bühne:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Ship.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -254,9 +258,10 @@ Klone gibt es auch, siehe [Klone](/coming-from-scratch/differences#klone).
 
 Die Bühne kennt jede Figur auf ihr. Frag sie mit einer Klasse:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Pond.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -345,9 +350,10 @@ besten, wenn viele Figuren reagieren sollen und es dem Absender egal ist, wer.
 
 Die ersten beiden in einem Programm. Bewege den Hasen mit der Maus:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Garden.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

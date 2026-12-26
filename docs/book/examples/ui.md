@@ -13,14 +13,19 @@ corners, and the mouse pointer is a crosshair. Click the stage and hold the left
 right arrow key to shrink or grow the green bar.
 
 <!-- demo: ui -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="bar_round_gloss_large.png" src="/examples/ui/bar_round_gloss_large.png"
-@file dest="bar_round_gloss_large_gray.png" src="/examples/ui/bar_round_gloss_large_gray.png"
-@file dest="crosshair_color_c.png" src="/examples/ui/crosshair_color_c.png"
-@file dest="metalPanel_greenCorner.png" src="/examples/ui/metalPanel_greenCorner.png"
+::file{path="bar_round_gloss_large.png" src="/examples/ui/bar_round_gloss_large.png"}
+::file{path="bar_round_gloss_large_gray.png" src="/examples/ui/bar_round_gloss_large_gray.png"}
+::file{path="crosshair_color_c.png" src="/examples/ui/crosshair_color_c.png"}
+::file{path="metalPanel_greenCorner.png" src="/examples/ui/metalPanel_greenCorner.png"}
 
 ```java UI.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Layer;
+import org.openpatch.scratch.Sprite;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Window;
 
 public class UI extends Stage {
 
@@ -101,9 +106,9 @@ class Bar extends Sprite {
 :::
 
 To run it on your own computer, put the pictures of the
-[source code](https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/ui) next to the program.
+[source code](https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/ui) next to the program.
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/ui
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/ui
 

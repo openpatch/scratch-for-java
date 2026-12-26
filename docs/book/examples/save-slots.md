@@ -13,18 +13,18 @@ round; a damaged save reports an error and leaves the current round intact.
 Save different scores to all three slots, reload this page, then load them again.
 
 `SaveData` stores public data fields as JSON. On desktop the files are in your
-user-data folder, independently of the game installation. In the browser,
-IndexedDB keeps one record per game ID and slot, scoped to this site's origin
-and your browser profile. Browser storage can be cleared or evicted, and these
-saves are not automatically synchronized between computers or with desktop saves.
+user-data folder, independently of the game installation. In the browser they are
+in the browser's storage for this site and your browser profile. That storage can
+be cleared, and saves are not synchronized between computers or with desktop saves.
 
 Save after a checkpoint or an explicit player action. The game pauses movement
 during saving and loading, and reports success after the write has committed.
 
 <!-- demo: saveSlots -->
-:::onlineide{height="640px" libraries="scratch"}
+:::codebude{height="640px"}
 
 ```java SaveSlotGame.java
+import org.openpatch.scratch.Window;
 
 /** An ordinary Java entry point; the same stage runs in the browser. */
 public class SaveSlotGame {
@@ -36,6 +36,9 @@ public class SaveSlotGame {
 ```
 
 ```java SaveSlotStage.java
+import java.io.IOException;
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.save.SaveData;
 
 /** Collect coins, then save and restore the score and both sprite positions. */
 public class SaveSlotStage extends Stage {
@@ -186,7 +189,6 @@ public class SaveSlotStage extends Stage {
 ```
 
 ```java SaveSlotProgress.java
-
 /** Only game state belongs in a save: sprites, windows and sounds stay in the game. */
 public class SaveSlotProgress {
   public int version = 1;

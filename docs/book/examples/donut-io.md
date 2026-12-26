@@ -16,12 +16,13 @@ smaller donuts and stay away from the bigger ones; 0 and 1 zoom out and in, R
 resets the zoom.
 
 <!-- demo: donutIO -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="assets/donut.png" src="/examples/donut-io/assets/donut.png"
-@file dest="assets/grid.png" src="/examples/donut-io/assets/grid.png"
+::file{path="assets/donut.png" src="/examples/donut-io/assets/donut.png"}
+::file{path="assets/grid.png" src="/examples/donut-io/assets/grid.png"}
 
 ```java Game.java
+import org.openpatch.scratch.Window;
 
 public class Game extends Window {
 
@@ -44,6 +45,10 @@ public class Game extends Window {
 ```
 
 ```java StartStage.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Text;
+import org.openpatch.scratch.Window;
 
 public class StartStage extends Stage {
 
@@ -91,6 +96,11 @@ public class StartStage extends Stage {
 ```
 
 ```java WorldStage.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Random;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Vector2;
+import org.openpatch.scratch.Window;
 
 public class WorldStage extends Stage {
 
@@ -176,6 +186,10 @@ public class WorldStage extends Stage {
 ```
 
 ```java WinStage.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Text;
+import org.openpatch.scratch.Window;
 
 public class WinStage extends Stage {
 
@@ -215,6 +229,10 @@ public class WinStage extends Stage {
 ```
 
 ```java GameOverStage.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Text;
+import org.openpatch.scratch.Window;
 
 public class GameOverStage extends Stage {
 
@@ -254,6 +272,7 @@ public class GameOverStage extends Stage {
 ```
 
 ```java Background.java
+import org.openpatch.scratch.Sprite;
 
 public class Background extends Sprite {
 
@@ -273,6 +292,9 @@ public class Background extends Sprite {
 ```
 
 ```java Donut.java
+import org.openpatch.scratch.Ellipse;
+import org.openpatch.scratch.Random;
+import org.openpatch.scratch.Sprite;
 
 public class Donut extends Sprite {
 
@@ -316,7 +338,6 @@ public class Donut extends Sprite {
 ```
 
 ```java PlayerDonut.java
-
 public class PlayerDonut extends Donut {
 
   public PlayerDonut() {
@@ -337,7 +358,6 @@ public class PlayerDonut extends Donut {
 ```
 
 ```java FollowDonut.java
-
 public class FollowDonut extends Donut {
 
   private PlayerDonut player;
@@ -360,8 +380,8 @@ public class FollowDonut extends Donut {
 :::
 
 To run it on your own computer, copy the folder `assets` of the
-[source code](https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/donutIO) next to the program.
+[source code](https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/donutIO) next to the program.
 
 ## Source Code
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/donutIO
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/donutIO

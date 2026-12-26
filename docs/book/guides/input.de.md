@@ -1,6 +1,6 @@
 ---
 name: Tastatur, Maus und Controller
-translationOf: 973d086e3b
+translationOf: 6b161da155
 ---
 
 # Tastatur, Maus und Controller
@@ -17,9 +17,10 @@ Es gibt zwei Arten, nach Tasten zu fragen:
 - `whenKeyPressed(KeyCode key)` wird **einmal** pro Tastendruck aufgerufen. Das
   brauchst du zum Springen, Schießen oder um ein Menü zu öffnen.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Keys.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -74,9 +75,10 @@ Namen der Tasten: `KeyCode.A` bis `KeyCode.Z`, `KeyCode.DIGIT_0` bis `DIGIT_9`,
 `whenMouseClicked(MouseCode button)` wird bei einem Klick irgendwo auf der Bühne
 aufgerufen. `button` ist `MouseCode.LEFT` oder `MouseCode.RIGHT`.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Catch.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -196,9 +198,12 @@ Eine Aktion gibt etwas, das der Spieler tut, einen Namen, zum Beispiel
 `"jump"`. Du ordnest ihr einmal Tasten und Controllerknöpfe zu. Danach fragt das
 Spiel nur noch nach dem Namen:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Jumper.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.actions.*;
+import org.openpatch.scratch.gamepad.*;
 
 void main() {
   Actions.bind("left", KeyCode.LEFT, KeyCode.A);

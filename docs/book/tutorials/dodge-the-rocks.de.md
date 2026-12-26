@@ -1,6 +1,6 @@
 ---
 name: Weich den Felsen aus
-translationOf: 808ab4c624
+translationOf: 48b8dfca89
 ---
 
 # Weich den Felsen aus
@@ -224,9 +224,11 @@ Alle vier Klassen zusammen. Leertaste zum Starten, Pfeiltasten zum Ausweichen.
 Wenn dich ein Felsen erwischt, wieder die Leertaste, auf einer Bühne, die
 wirklich neu ist:
 
-:::onlineide{height="600px" libraries="scratch"}
+:::codebude{height="600px"}
 
 ```java DodgeWindow.java
+import org.openpatch.scratch.*;
+
 void main() {
   new DodgeWindow();
 }

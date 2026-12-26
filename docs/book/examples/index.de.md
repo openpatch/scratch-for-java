@@ -1,13 +1,13 @@
 ---
 name: Live-Beispiele
-translationOf: f80b6f8ec3
+translationOf: 41e9aa3ba0
 navigation: page
 ---
 
 # Live-Beispiele
 
 Fertige Projekte zum Ausprobieren, Lesen und Auseinandernehmen. Fast alle laufen
-hier im Browser: Öffne eines, drücke ▶, ändere dann etwas und schau, was
+hier im Browser: Öffne eines, drücke **Starten**, ändere dann etwas und schau, was
 passiert. Jede Seite hat den ganzen Quelltext.
 
 Die Beispiele selbst sind auf Englisch.

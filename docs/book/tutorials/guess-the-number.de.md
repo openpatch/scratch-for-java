@@ -1,6 +1,6 @@
 ---
 name: Zahlenraten
-translationOf: 85672f0bfd
+translationOf: 90cb9b8cef
 ---
 
 # Zahlenraten
@@ -137,9 +137,10 @@ public class GuessStage extends Stage {
 
 Spiel es hier: Tippe eine Zahl in das Feld unten auf der Bühne und drücke Enter:
 
-:::onlineide{height="540px" libraries="scratch"}
+:::codebude{height="540px"}
 
 ```java GuessStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(500, 300);

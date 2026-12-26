@@ -1,6 +1,6 @@
 ---
 name: Zeichnen
-translationOf: 0c5e9c9f12
+translationOf: fc92f57094
 ---
 
 # Zeichnen
@@ -15,9 +15,10 @@ zeichnen.
 Jede Figur hat einen Stift, der ihr folgt. Setz ihn ab, und die Figur zeichnet,
 während sie sich bewegt:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Spiral.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -68,9 +69,10 @@ Die Linien liegen hinter den Figuren.
 der Block „hinterlasse Abdruck“ in Scratch. Klicke, um einen Stern an der Maus
 abzudrücken:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Stamps.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -106,9 +108,11 @@ die sich 100-mal abdrückt.
 Eine `DrawingSprite` hat statt Kostümen eine Methode `draw`. Sie wird in jedem
 Bild aufgerufen und zeichnet Formen und Bilder um die Position der Figur:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Bars.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.drawing.*;
 
 void main() {
   Window window = new Window(480, 360);

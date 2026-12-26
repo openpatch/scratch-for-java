@@ -14,9 +14,10 @@ and with **drawing sprites**, which draw themselves again in every frame.
 Every sprite has a pen that follows it. Put it down, and the sprite draws while
 it moves:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Spiral.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -66,9 +67,10 @@ The lines are drawn behind the sprites.
 `stamp()` leaves a copy of the sprite's picture where it is now, like Scratch's
 stamp block. Click to stamp a star at the mouse:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Stamps.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -104,9 +106,11 @@ times.
 A `DrawingSprite` has a `draw` method instead of costumes. It is called in every
 frame, and draws shapes and pictures around the sprite's position:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Bars.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.drawing.*;
 
 void main() {
   Window window = new Window(480, 360);

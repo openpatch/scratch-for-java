@@ -1,6 +1,6 @@
 ---
 name: Bühnen und das Fenster
-translationOf: b55851dae9
+translationOf: 4995478528
 ---
 
 # Bühnen und das Fenster
@@ -38,9 +38,10 @@ wie in Scratch.
 Jede Bühne ist eine eigene Klasse. `setStage` wechselt sofort zu einer anderen.
 `transitionToStage` blendet über oder schiebt die neue Bühne herein:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Game.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -100,9 +101,10 @@ Punktestand.
 Ein Level kann größer als das Fenster sein. Die Kamera bestimmt, welchen Teil du
 siehst. Benutze die Pfeiltasten:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Space.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

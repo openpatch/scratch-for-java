@@ -16,12 +16,19 @@ touches another hero. Point at a hero and it changes its costume. 0 and 1 zoom
 out and in.
 
 <!-- demo: sensing -->
-:::onlineide{height="640px" libraries="scratch" speed="-1"}
+:::codebude{height="640px"}
 
-@file dest="sprites/hero.png" src="/examples/sensing/sprites/hero.png"
-@file dest="sprites/hero2.png" src="/examples/sensing/sprites/hero2.png"
+::file{path="sprites/hero.png" src="/examples/sensing/sprites/hero.png"}
+::file{path="sprites/hero2.png" src="/examples/sensing/sprites/hero2.png"}
 
 ```java Sensing.java
+import org.openpatch.scratch.Ellipse;
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Layer;
+import org.openpatch.scratch.Polygon;
+import org.openpatch.scratch.Sprite;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Window;
 
 public class Sensing extends Stage {
 
@@ -129,8 +136,8 @@ class UIHero extends Hero {
 :::
 
 To run it on your own computer, copy the folder `sprites` of the
-[source code](https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/sensing) next to the program.
+[source code](https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/sensing) next to the program.
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/sensing
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/sensing

@@ -32,8 +32,5 @@ jobs:
       - name: Run tests
         run: mvn -B verify
 
-      # The online IDE gets its 7.0 branch in Phase 8; until then the
-      # 7.0 library cannot be checked against it.
-      - name: Check browser compatibility and generated references
-        if: github.ref_name != 'v7' && github.head_ref != 'v7'
-        uses: ./.github/actions/check-browser
+      - name: Check generated files
+        uses: ./.github/actions/check-generated

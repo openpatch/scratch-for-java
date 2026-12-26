@@ -15,9 +15,13 @@ called `TimerStage` rather than `Timer`, because the library has a `Timer` of it
 own. The stage is 1800 pixels wide, so it is scaled down to fit.
 
 <!-- demo: timer -->
-:::onlineide{height="520px" libraries="scratch"}
+:::codebude{height="520px"}
 
 ```java TimerStage.java
+import org.openpatch.scratch.Sprite;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Timer;
+import org.openpatch.scratch.Window;
 
 public class TimerStage extends Stage {
 
@@ -112,5 +116,5 @@ class TimerSprite extends Sprite {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/timer
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/timer
 

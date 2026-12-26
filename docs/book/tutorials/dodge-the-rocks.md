@@ -218,9 +218,11 @@ public class GameStage extends Stage {
 All four classes together. Press SPACE to start, arrow keys to dodge — and when
 a rock gets you, SPACE again, on a stage that is genuinely new:
 
-:::onlineide{height="600px" libraries="scratch"}
+:::codebude{height="600px"}
 
 ```java DodgeWindow.java
+import org.openpatch.scratch.*;
+
 void main() {
   new DodgeWindow();
 }

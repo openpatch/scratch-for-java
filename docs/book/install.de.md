@@ -1,6 +1,6 @@
 ---
 name: Installieren
-translationOf: b10256fe57
+translationOf: a7e0ed41e5
 ---
 
 # Installieren
@@ -16,7 +16,7 @@ Die Tabelle hilft dir bei der Wahl für die erste Stunde.
 
 ## Was funktioniert wo?
 
-| Aufgabe | Online-Editor | Studio | VS Code mit Java | Exportierte Webseite |
+| Aufgabe | [Codebude](https://codebude.openpatch.org/) im Browser | Studio | VS Code mit Java | Exportierte Webseite |
 | --- | --- | --- | --- | --- |
 | Code ändern | Direkt auf der Seite | Im Projekt | Im Projekt | Projekt ändern und neu exportieren |
 | [Rekord speichern](/guides/saving) | Im Browserprofil | Im Datenordner | Im Datenordner | Im Browser für diese Seite |
@@ -57,26 +57,28 @@ Studio ist in der Alpha-Phase. Funktionen und Feedback findest du im
 
 ## Im Browser
 
-Jeder Codekasten mit einem **▶** auf dieser Seite ist ein echter Editor. Fang
-mit [Dein erstes Programm](/tutorials/getting-started) an.
+Die Codekästen auf dieser Seite sind echte Editoren. Sie sind mit
+[Codebude](https://codebude.openpatch.org/) gemacht, unserer Programmierumgebung
+für den Browser. Fang mit [Dein erstes Programm](/tutorials/getting-started) an.
+Dort kannst du auch [ein eigenes Projekt anlegen](https://codebude.openpatch.org/),
+mit Ordnern, Klassendiagramm und mehr Platz als auf einer Seite.
 
 ### Vom Browser zu Studio
 
-1. Starte dein Programm mit **▶**. Klicke ins Spielfeld, wenn du es mit der
-   Tastatur steuern willst. Fehlermeldungen stehen unter dem Editor.
-2. Wähle **Exportieren**, dann **Für Studio speichern**. Du erhältst eine
-   Datei mit der Endung `.scratch4j`.
-3. Öffne die Datei per Doppelklick. Starte das importierte Projekt in Studio
-   mit **▶** und speichere Änderungen mit **Strg+S** oder **Cmd+S**. Wenn der
-   Doppelklick auf einem Schulcomputer nicht klappt, speichere im Browser eine
-   ZIP-Datei und importiere diese über das Menü **Projekt** in Studio.
+1. Starte dein Programm mit **Starten**. Klicke auf die Bühne, wenn du es mit
+   der Tastatur steuern willst. Fehlermeldungen stehen in der Ausgabe.
+2. Drücke unter dem Code auf **Als ZIP exportieren**. Du bekommst eine
+   ZIP-Datei mit allem, was zum Projekt gehört.
+3. Wähle in Studio **Projekt → Projekt importieren (ZIP / Workspace-JSON)...** und
+   öffne die Datei. Starte das Projekt mit **▶** und speichere Änderungen mit
+   **Strg+S** oder **Cmd+S**.
 
-Wenn du im Browser weitermachen willst, wähle unter **Exportieren** stattdessen
-**Als ZIP speichern**. Auf dem anderen Computer kannst du die ZIP-Datei mit
-**Öffnen** im Editor laden. Der Browser speichert deine Änderungen lokal.
-Die exportierte Datei kannst du mitnehmen oder abgeben.
+Wenn du auf einem anderen Computer im Browser weitermachen willst, drücke dort
+unter dem Code auf **Projekt öffnen (ZIP)** und wähle dieselbe Datei. Der Browser
+speichert deine Änderungen lokal. Die exportierte Datei kannst du mitnehmen oder
+abgeben.
 
-![Der Exportdialog mit dem Dateinamen und der Schaltfläche Für Studio speichern](/assets/browser-export-studio-de.png)
+![Die Leiste unter dem Code mit den Schaltflächen zum Öffnen und Exportieren einer ZIP-Datei](/assets/codebude-export-de.png)
 
 ## VS Code
 
@@ -117,8 +119,8 @@ void main() {
 
 | Umgebung | Was du brauchst |
 | --- | --- |
-| Browser | Den Editor auf der Seite. Er stellt die Scratch-for-Java-Klassen bereit. |
-| Studio | Java ist dabei. Studio öffnet den Export aus dem Browser. |
+| Browser | Den Editor auf der Seite. Die Bibliothek ist dabei. |
+| Studio | Java ist dabei. Studio importiert die ZIP-Datei aus dem Browser. |
 | Anderer Editor mit Java 25 oder neuer | Die Bibliothek und die passenden `import`-Zeilen. Du kannst die kurze Form `void main()` in einer einfachen Quelldatei verwenden. |
 | Anderer Editor mit Java 17 bis 24 | Die Bibliothek und die passenden `import`-Zeilen. Verwende die lange Form unten. |
 
@@ -147,11 +149,11 @@ public class MyStage extends Stage {
 
 ## Imports
 
-Der Online-Editor kennt die Klassen schon. Wenn du Code in VS Code kopierst,
-schreib in jede Java-Datei, die `Stage`, `Window` oder `Sprite` benutzt,
-oben `import org.openpatch.scratch.*;`. Das Sternchen gilt nur für dieses
-Paket. Ergänze für jede verwendete Erweiterung die passende Zeile vor der
-ersten Klasse oder vor `void main()`.
+In jede Java-Datei, die `Stage`, `Window` oder `Sprite` benutzt, gehört oben
+`import org.openpatch.scratch.*;`. Das Sternchen gilt nur für dieses Paket.
+Ergänze für jede verwendete Erweiterung die passende Zeile vor der ersten Klasse
+oder vor `void main()`. Im Browser und in Studio bietet dir der Editor an, einen
+fehlenden Import zu ergänzen.
 
 | Aufgabe | Import |
 | --- | --- |

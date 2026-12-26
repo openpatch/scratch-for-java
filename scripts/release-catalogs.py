@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate versioned release catalogs; --check never writes.
 
-Run after scripts/reference-docs.sh and browser-compatibility.py. Consumers may use
-the committed artifacts without a sibling checkout. Explicit --studio and
---online-ide paths synchronize or check their offline snapshots.
+Run after scripts/reference-docs.sh. Consumers may use the committed artifacts
+without a sibling checkout. An explicit --studio path synchronizes or checks
+Studio's offline snapshot.
 """
 import argparse
 from collections import Counter
@@ -43,50 +43,9 @@ def identity(group, parameters):
     return group + "(" + ",".join(erase(p) for p in parameters) + ")"
 
 
-def browser_descriptions(checkout):
-    """Seed overrides once from existing translations, keyed by public identity."""
-    folder = checkout / "src/compiler/java/runtime/graphics/scratch"
-    comments = (folder / "ScratchLibraryComments.ts").read_text()
-    german = {}
-    for name, body in re.findall(r"static\s+(\w+)\s*=\s*\(\)\s*=>\s*lm\(\{(.*?)\}\)", comments, re.S):
-        match = re.search(r'"de":\s*("(?:[^"\\]|\\.)*")', body)
-        if match:
-            german[name] = json.loads(match[1])
-    out = {}
-    for source in sorted(folder.glob("*.ts")):
-        text = source.read_text()
-        owner = ""
-        for match in re.finditer(r'\{[^{}]*?\bsignature:\s*(["\'])(.*?)\1[^{}]*?\bcomment:\s*SRC\.(\w+)[^{}]*?\}', text, re.S):
-            signature, comment = match.group(2), match.group(3)
-            declaration = re.search(r"\b(?:class|enum|interface)\s+(\w+)", signature)
-            if declaration:
-                owner = declaration[1]
-                continue
-            method = re.search(r"(\w+)\s*\((.*?)\)", signature)
-            if not owner or not method or comment not in german:
-                continue
-            parameters = []
-            # Types may contain generics; commas at depth zero separate parameters.
-            depth, part = 0, ""
-            for char in method[2] + ",":
-                depth += (char == "<") - (char == ">")
-                if char == "," and depth == 0:
-                    if part.strip():
-                        parameters.append(part.strip().rsplit(" ", 1)[0])
-                    part = ""
-                else:
-                    part += char
-            name = "constructor" if method[1] == owner else method[1]
-            out[identity(owner + "/" + name, parameters)] = {"de": {"description": german[comment]}}
-    return out
-
-
 def generate(translations):
-    contract = json.loads((ROOT / "compatibility/contract.json").read_text())
-    version = contract["desktopVersion"]
-    header = {"schemaVersion": 1, "libraryVersion": version,
-              "browserVersion": contract["browser"]["version"]}
-    availability = {member["id"]: member for member in contract["members"]}
+    version = ET.parse(ROOT / "pom.xml").findtext("{http://maven.apache.org/POM/4.0.0}version")
+    header = {"schemaVersion": 1, "libraryVersion": version}
     methods = []
     for path in sorted((ROOT / "docs/book/reference").rglob("*.md.json")):
         page = json.loads(path.read_text())
@@ -110,8 +69,8 @@ def generate(translations):
                 "paramDocs": [n + ": " + d for n, d in zip(signature["parameterNames"], signature["parameterDescriptions"])],
                 "returns": signature.get("returnDescription") or None, "since": signature["since"],
                 "docsUrl": "https://scratch4j.openpatch.org/reference/" + group,
-                "availability": availability[group]["status"],
-                "availabilityReason": availability[group]["reason"],
+                # what is tagged @desktop-only does not work in Codebude, the IDE in the browser
+                "availability": "desktop-only" if page.get("desktopOnly") else "implemented",
                 "translations": translations.get(identifier, {}),
             })
     identifiers = {m["id"] for m in methods}
@@ -177,20 +136,10 @@ def required_sheets(files, images):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--online-ide", type=Path)
     parser.add_argument("--studio", type=Path)
-    parser.add_argument("--seed-translations", action="store_true")
     parser.add_argument("--archive", type=Path, help="Write a versioned release artifact including ordinary example files")
     args = parser.parse_args()
     translations_path = CATALOGS / "translations.json"
-    if args.seed_translations:
-        if args.check or not args.online_ide:
-            raise ValueError("Seeding requires --online-ide and cannot be used with --check")
-        contract = json.loads((ROOT / "compatibility/contract.json").read_text())
-        known = {identity(m["id"], s["parameters"]) for m in contract["members"] for s in m["signatures"]}
-        translations = {key: value for key, value in browser_descriptions(args.online_ide).items() if key in known}
-        CATALOGS.mkdir(exist_ok=True)
-        translations_path.write_text(encoded(translations))
     translations = json.loads(translations_path.read_text())
     catalogs = generate(translations)
     outputs = {}
@@ -201,32 +150,9 @@ def main():
             if not (args.studio / "core/pom.xml").is_file():
                 raise ValueError("Studio checkout is missing: " + str(args.studio))
             outputs[args.studio / "core/src/main/resources/catalogs" / name] = encoded(content)
-        if args.online_ide:
-            if not (args.online_ide / "package.json").is_file():
-                raise ValueError("Browser checkout is missing: " + str(args.online_ide))
-            outputs[args.online_ide / "src/compiler/java/runtime/graphics/scratch/catalogs" / name] = encoded(content)
-            outputs[args.online_ide / "public/catalogs" / name] = encoded(content)
-    checks = (ROOT / "compatibility/checks/PortableBehaviorChecks.java").read_text()
-    outputs[ROOT / "examples/src/test/java/portable/PortableBehaviorChecks.java"] = "package portable;\n\n" + checks
-    if args.online_ide:
-        outputs[args.online_ide / "src/test/browser/PortableBehaviorChecks.java"] = checks
-        # Keep the runnable browser demo derived from the desktop sources, via
-        # GenerateDemoPages, instead of maintaining a second copy of the game.
-        # The page shows one block per file; the browser copy is one file to
-        # paste, so the blocks are joined and their top-level types lose public.
-        demo_page = (ROOT / "docs/book/examples/save-slots.md").read_text()
-        directive = re.search(r"<!-- demo: saveSlots -->\n:::onlineide\b.*?\n(.*?)\n:::", demo_page, re.S)
-        files = re.findall(r"```java \S+\.java\n(.*?)\n```", directive[1], re.S) if directive else []
-        if not files:
-            raise ValueError("Save-slots demo page is missing; regenerate demo pages first")
-        demo = "\n\n".join(re.sub(r"^public (?=(?:abstract |final )*(?:class|interface|enum|record) )", "",
-                                  block.strip(), flags=re.M) for block in files)
-        outputs[args.online_ide / "public/examples/save-slots.java"] = demo + "\n"
     binary_outputs = {}
     for sheet in sheets():
         source = ROOT / "core/src/main/resources/images" / (sheet + ".png")
-        if args.online_ide:
-            binary_outputs[args.online_ide / "assets/graphics/scratch" / source.name] = source.read_bytes()
         if args.studio:
             binary_outputs[args.studio / "core/src/main/resources/images" / source.name] = source.read_bytes()
     stale = []

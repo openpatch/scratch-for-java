@@ -15,9 +15,10 @@ speed in every frame.
 The arrow keys change the ship's **speed**, not its position. Let go, and it
 slowly comes to a stop:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Slide.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -60,9 +61,10 @@ class Ship extends Sprite {
 Gravity is a speed downwards that grows a little in every frame. A jump sets
 the speed upwards once. Use the arrow keys:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Jump.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -143,9 +145,10 @@ Walk off the edge, and it falls off the stage and starts again at the top.
 A speed for x and one for y let a sprite fly in any direction. To bounce, turn a
 speed around: `ySpeed = -ySpeed`.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Bounce.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -194,9 +197,10 @@ the bouncing for you, as in Scratch.
 to another. Do this in every frame, and a sprite glides to its target: fast when
 it is far away, slow when it is close. Move the mouse over the stage:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Follow.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

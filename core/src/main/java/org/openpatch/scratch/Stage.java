@@ -163,6 +163,7 @@ public class Stage {
    * @param <T> the state
    * @return the stage's one instance
    * @level expert
+   * @desktop-only
    */
   public <T> T extension(Class<T> type, java.util.function.Supplier<T> factory) {
     return this.attachments.get(type, factory);
@@ -1258,7 +1259,8 @@ public class Stage {
    * texts, shaders and the UI layer included (unlike {@link Pixels#of(Stage)}), at the stage's
    * size whatever the size of the window. It works while the window is covered or minimised, and
    * it never shows other windows. If this stage is not on screen, the picture is taken once it is.
-   * Missing folders are created. The online editor downloads the PNG under the path's file name. Exported web pages do not support PNG capture.
+   * Missing folders are created. In Codebude, the IDE in the browser, the PNG is downloaded
+   * under the path's file name. Exported web pages do not support PNG capture.
    *
    * @param path where to write the file; it should end in .png
    *

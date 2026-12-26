@@ -1,6 +1,6 @@
 ---
 name: Karten mit Tiled
-translationOf: 3fbfa6aae3
+translationOf: 50d1f1d0d6
 ---
 
 # Karten mit Tiled
@@ -28,14 +28,16 @@ Die Karte unten hat die Kachelebenen `Floor`, `FloorObjects` und `Walls`, eine
 Objektebene `Objects` mit Wänden und Wasser und eine Objektebene `Start` mit
 einem Objekt, wo der Spieler startet. Benutze die Pfeiltasten:
 
-:::onlineide{height="480px" libraries="scratch"}
+:::codebude{height="480px"}
 
-@file dest="Level1.tmx" src="/examples/tiled/Level1.tmx"
-@file dest="assets/TilesetField.png" src="/examples/tiled/assets/TilesetField.png"
-@file dest="assets/TilesetFloor.png" src="/examples/tiled/assets/TilesetFloor.png"
-@file dest="assets/TilesetWater.png" src="/examples/tiled/assets/TilesetWater.png"
+::file{path="Level1.tmx" src="/examples/tiled/Level1.tmx"}
+::file{path="assets/TilesetField.png" src="/examples/tiled/assets/TilesetField.png"}
+::file{path="assets/TilesetFloor.png" src="/examples/tiled/assets/TilesetFloor.png"}
+::file{path="assets/TilesetWater.png" src="/examples/tiled/assets/TilesetWater.png"}
 
 ```java Map.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.tiled.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -65,10 +67,11 @@ class Level extends Stage {
   }
 }
 
-class Wall extends Sprite {
+// static, weil spawn diese Figuren erzeugt
+static class Wall extends Sprite {
 }
 
-class Water extends Sprite {
+static class Water extends Sprite {
 }
 
 class Player extends Sprite {

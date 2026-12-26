@@ -152,12 +152,13 @@ public class WalkStage extends Stage {
 }
 ```
 
-Here it is running. Press **▶**, then use the arrow keys — the code is
+Here it is running. Press **Run**, then use the arrow keys — the code is
 editable, so change `3` to `8` and start it again.
 
-:::onlineide{height="520px" libraries="scratch"}
+:::codebude{height="520px"}
 
 ```java WalkStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(500, 260);

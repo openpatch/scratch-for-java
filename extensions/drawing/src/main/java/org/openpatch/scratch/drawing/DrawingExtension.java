@@ -4,7 +4,11 @@ import org.openpatch.scratch.Layer;
 import org.openpatch.scratch.extension.Extension;
 import org.openpatch.scratch.extension.ExtensionContext;
 
-/** Registers the drawing extension; found through ServiceLoader, learners never see it. */
+/**
+ * Registers the drawing extension; found through ServiceLoader, learners never see it.
+ *
+ * @ignore-in-docs
+ */
 public final class DrawingExtension implements Extension {
 
   @Override

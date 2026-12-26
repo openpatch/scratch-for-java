@@ -11,10 +11,10 @@ public class TextAddFont {
     myText.setTextSize(32);
     myStage.add(myText);
 
-    // A font under a name of its own. It can be a font file next to the
-    // program, or the name of a family the system already has.
-    myText.addFont("serif", "serif");
-    myText.switchFont("serif");
+    // A font under a name of its own. It is a .ttf file of your project; this
+    // pixel font comes with the library.
+    myText.addFont("pixel", "Jersey10-Regular.ttf");
+    myText.switchFont("pixel");
   }
 
   public static void main(String[] args) {

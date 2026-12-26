@@ -1,6 +1,6 @@
 ---
 name: Berühren
-translationOf: ec1675cb16
+translationOf: 8412210c3b
 ---
 
 # Berühren
@@ -13,9 +13,10 @@ eine Münze, ein Schuss und ein Gegner, ein Ball und der Rand.
 Frag mit der Klasse der anderen Figur. Sammle die Edelsteine mit den
 Pfeiltasten ein:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Collect.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -27,8 +28,8 @@ class Field extends Stage {
     this.setColor(30, 60, 40);
     for (int i = 0; i < 5; i++) {
       Gem gem = new Gem();
-      gem.goToRandomPosition();
       this.add(gem);
+      gem.goToRandomPosition();
     }
     this.add(new Collector());
   }
@@ -99,9 +100,10 @@ sichtbaren Pixel ihres Kostüms. Versteckte Figuren berühren nichts.
 Schalte den **Debug-Modus** ein, um die Hitboxen zu sehen: Drücke F12 oder rufe
 `Window.getInstance().setDebug(true)` auf. Probier es hier:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Boxes.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

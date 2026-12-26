@@ -11,9 +11,9 @@ public class TextSetFont {
     myText.setTextSize(32);
     myStage.add(myText);
 
-    myText.addFont("serif", "serif");
-    // setFont() is switchFont() under another name.
-    myText.setFont("serif");
+    // The font file itself. addFont() and switchFont() are for changing between
+    // several fonts by name.
+    myText.setFont("Jersey10-Regular.ttf");
     System.out.println("The text is written in " + myText.getFont() + ".");
   }
 

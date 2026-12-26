@@ -11,13 +11,14 @@ step.
 
 ## 1. Put a bunny on the stage
 
-Press **▶** in the editor. A bunny appears in the middle of the stage, the
+Press **Run** in the editor. A bunny appears in the middle of the stage, the
 area where the game runs. The bunny is a **sprite**, and its picture is called
 a **costume**.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java MyStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(480, 360);
@@ -41,7 +42,7 @@ stage, the code in `public MyStage() { … }` runs once. It creates the sprite,
 gives it a costume, and puts it on the stage with `this.add(bunny)`. Here,
 `this` refers to the stage being set up.
 
-**Try it.** Press **■** to stop the program. Change `bunny1_stand` to `alienGreen_stand` and press **▶** again.
+**Try it.** Press **Stop** to stop the program. Change `bunny1_stand` to `alienGreen_stand` and press **Run** again.
 You should see a green alien. Both pictures are built in. You can find more
 costumes in the [sprite library](/sprites).
 
@@ -50,9 +51,10 @@ costumes in the [sprite library](/sprites).
 Run the next example. Click the stage once and hold the right arrow key. The
 bunny moves right. Release the key and the bunny stops.
 
-:::onlineide{height="520px" libraries="scratch"}
+:::codebude{height="520px"}
 
 ```java MyStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(480, 360);
@@ -118,16 +120,16 @@ for `KeyCode.RIGHT`. Moving left still takes four steps per call to `run()`.
 ## 3. Find and fix an error
 
 Stop the second example and remove the semicolon at the end of
-`this.add(new Bunny());`. Press **▶** and read the first error below the
-editor. Go to the highlighted line and put the semicolon back. Run the program
+`this.add(new Bunny());`. Press **Run** and read the first error in the
+output. Go to the highlighted line and put the semicolon back. Run the program
 again and check that the bunny moves. [It doesn’t work!](/guides/troubleshooting)
 shows how to read more error messages.
 
 ## 4. Save your change
 
-Your edits stay in this browser. Use **Export** in the second example to save
-a ZIP file if you’ll continue in the browser, or choose **Save for Studio**
-if you’ll continue in Scratch for Java Studio.
+Your edits stay in this browser. Press **Export as ZIP** below the second example
+to save them in a file. You can open it in the browser on another computer or in
+Scratch for Java Studio.
 [From the browser to Studio](/install#from-the-browser-to-studio) shows how
 to reopen your saved work.
 

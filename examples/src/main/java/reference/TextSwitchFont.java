@@ -11,11 +11,11 @@ public class TextSwitchFont {
     myText.setTextSize(32);
     myStage.add(myText);
 
-    myText.addFont("serif", "serif");
+    myText.addFont("pixel", "Jersey10-Regular.ttf");
     // Back and forth between the font that was added and the one every text
     // starts with.
     while (true) {
-      myText.switchFont("serif");
+      myText.switchFont("pixel");
       myStage.waitSeconds(1.5);
       myText.switchFont(Text.getDefaultFont());
       myStage.waitSeconds(1.5);

@@ -25,9 +25,10 @@ thought bubble.
 A Java variable has no checkbox, as in Scratch. `showVariable` puts it in the
 top left corner and keeps it up to date. Press space:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Counter.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -58,9 +59,10 @@ why it stays up to date.
 
 A `Text` is placed like a sprite. You choose its size, colour and font:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Title.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

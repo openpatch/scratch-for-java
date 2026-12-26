@@ -13,9 +13,10 @@ playing when the stage changes.
 
 Add a sound first, then play it by name. Click the stage, then press space:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Coins.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -64,9 +65,10 @@ this.addSound("jump", "assets/jump.wav");
 is already playing does nothing, so every stage can ask for its music in its
 constructor. Press 1, 2 and S:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Jukebox.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

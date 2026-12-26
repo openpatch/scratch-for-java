@@ -24,7 +24,7 @@ jobs:
           java-version: 25
           cache: maven
       - run: mvn -B test
-      - uses: ./.github/actions/check-browser
+      - uses: ./.github/actions/check-generated
 
   release:
     needs: validate
@@ -94,7 +94,6 @@ jobs:
       - name: Require current catalogs and assemble offline examples
         run: |
           ./scripts/reference-docs.sh
-          python3 scripts/browser-compatibility.py --check
           python3 scripts/release-catalogs.py --check
           python3 scripts/release-catalogs.py --archive dist/scratch-catalogs.zip
 

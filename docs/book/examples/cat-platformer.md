@@ -86,9 +86,14 @@ private void play(String name, boolean once) {
 Click the stage so it takes the keyboard.
 
 <!-- demo: catPlatformer -->
-:::onlineide{height="640px" libraries="scratch"}
+:::codebude{height="640px"}
 
 ```java CatPlatformer.java
+import java.util.ArrayList;
+import java.util.List;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Text;
+import org.openpatch.scratch.Window;
 
 /**
  * The Scratch for Java cat in a small platformer: collect the coffee beans,
@@ -249,6 +254,7 @@ public class CatPlatformer extends Stage {
 ```
 
 ```java Platform.java
+import org.openpatch.scratch.Sprite;
 
 /** One tile of a platform the cat can stand on. */
 public class Platform extends Sprite {
@@ -279,6 +285,7 @@ public class Platform extends Sprite {
 ```
 
 ```java Heart.java
+import org.openpatch.scratch.Sprite;
 
 /** One of the cat's lives, shown in the top left corner. */
 public class Heart extends Sprite {
@@ -301,6 +308,7 @@ public class Heart extends Sprite {
 ```
 
 ```java Ground.java
+import org.openpatch.scratch.Sprite;
 
 /** One grass tile of the ground. */
 public class Ground extends Sprite {
@@ -316,6 +324,7 @@ public class Ground extends Sprite {
 ```
 
 ```java Ladder.java
+import org.openpatch.scratch.Sprite;
 
 /** One piece of the ladder. Touching it, the cat can climb with the up and down keys. */
 public class Ladder extends Sprite {
@@ -330,6 +339,8 @@ public class Ladder extends Sprite {
 ```
 
 ```java Bug.java
+import org.openpatch.scratch.RotationStyle;
+import org.openpatch.scratch.Sprite;
 
 /** A bug walking to and fro. Jump on it or punch it - but do not walk into it. */
 public class Bug extends Sprite {
@@ -383,6 +394,7 @@ public class Bug extends Sprite {
 ```
 
 ```java Goal.java
+import org.openpatch.scratch.Sprite;
 
 /** The steaming mug at the end of the level. */
 public class Goal extends Sprite {
@@ -402,6 +414,9 @@ public class Goal extends Sprite {
 ```
 
 ```java Cat.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.RotationStyle;
+import org.openpatch.scratch.Sprite;
 
 /** The Scratch for Java cat. Every one of its animations is on the built-in cat sheet. */
 public class Cat extends Sprite {
@@ -657,6 +672,7 @@ public class Cat extends Sprite {
 ```
 
 ```java Bean.java
+import org.openpatch.scratch.Sprite;
 
 /** A spinning coffee bean to collect. */
 public class Bean extends Sprite {

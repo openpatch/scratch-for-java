@@ -26,14 +26,16 @@ The map below has the tile layers `Floor`, `FloorObjects` and `Walls`, an object
 layer `Objects` with walls and water, and an object layer `Start` with one
 object, where the player starts. Use the arrow keys:
 
-:::onlineide{height="480px" libraries="scratch"}
+:::codebude{height="480px"}
 
-@file dest="Level1.tmx" src="/examples/tiled/Level1.tmx"
-@file dest="assets/TilesetField.png" src="/examples/tiled/assets/TilesetField.png"
-@file dest="assets/TilesetFloor.png" src="/examples/tiled/assets/TilesetFloor.png"
-@file dest="assets/TilesetWater.png" src="/examples/tiled/assets/TilesetWater.png"
+::file{path="Level1.tmx" src="/examples/tiled/Level1.tmx"}
+::file{path="assets/TilesetField.png" src="/examples/tiled/assets/TilesetField.png"}
+::file{path="assets/TilesetFloor.png" src="/examples/tiled/assets/TilesetFloor.png"}
+::file{path="assets/TilesetWater.png" src="/examples/tiled/assets/TilesetWater.png"}
 
 ```java Map.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.tiled.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -63,10 +65,11 @@ class Level extends Stage {
   }
 }
 
-class Wall extends Sprite {
+// static, because spawn makes these sprites
+static class Wall extends Sprite {
 }
 
-class Water extends Sprite {
+static class Water extends Sprite {
 }
 
 class Player extends Sprite {

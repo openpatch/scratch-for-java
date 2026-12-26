@@ -1,7 +1,6 @@
 {
   "schemaVersion": 1,
   "libraryVersion": "7.4.0",
-  "browserVersion": "7.4.0-browser.1",
   "examples": [
     {
       "id": "demo/cat",
@@ -364,7 +363,7 @@
       "files": [
         {
           "path": "README.md",
-          "sha256": "562b9edbf75e7441e19a47670df7368a1803f17244fca27628057263f73b8570"
+          "sha256": "69a1da6f5aaf64f1458ac3388a7b4eba10b5f109bc65548251f4498e3a8c54ee"
         },
         {
           "path": "SaveSlotGame.java",

@@ -1,6 +1,6 @@
 ---
 name: Klang und Musik
-translationOf: f9a1f85837
+translationOf: 144b79f3cd
 ---
 
 # Klang und Musik
@@ -14,9 +14,10 @@ in einer Schleife, und sie spielt weiter, wenn die Bühne wechselt.
 Füge einen Klang zuerst hinzu und spiele ihn dann über seinen Namen ab. Klicke
 auf die Bühne und drücke die Leertaste:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Coins.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -66,9 +67,10 @@ this.addSound("jump", "assets/jump.wav");
 Stück schon läuft, passiert nichts. So kann jede Bühne ihre Musik einfach in
 ihrem Konstruktor anfordern. Drücke 1, 2 und S:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Jukebox.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

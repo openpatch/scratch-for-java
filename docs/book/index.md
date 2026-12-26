@@ -11,11 +11,12 @@ Java instead of dragging blocks.
 
 [Start in the browser](/tutorials/getting-started) · [Download Studio](/install#scratch-for-java-studio)
 
-Press **▶**. Then change a number or a costume name, and press **▶** again:
+Press **Run**. Then change a number or a costume name, and press **Run** again:
 
-:::onlineide{height="420px" libraries="scratch"}
+:::codebude{height="420px"}
 
 ```java MyStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(500, 260);

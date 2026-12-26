@@ -31,9 +31,6 @@ jobs:
       - name: Build Java Project
         run: mvn clean package
 
-      - name: Check browser compatibility before publishing
-        uses: ./.github/actions/check-browser
-
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

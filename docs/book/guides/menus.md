@@ -13,9 +13,11 @@ does.
 
 Click the stage. Then use the mouse, or the arrow keys and Enter:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Settings.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.ui.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -84,9 +86,12 @@ A pause menu is a stage of its own. `pauseWith(menu)` shows it over the game.
 The game stands still and shows through, darkened. `close()` on the menu lets
 the game go on where it stopped. Click the stage and press Escape:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Pause.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.actions.*;
+import org.openpatch.scratch.ui.*;
 
 void main() {
   Window window = new Window(480, 360);

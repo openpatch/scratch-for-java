@@ -16,7 +16,7 @@ table to choose where to work for your first lesson.
 
 ## What works where?
 
-| Task | Online editor | Studio | VS Code with Java | Exported web page |
+| Task | [Codebude](https://codebude.openpatch.org/) in the browser | Studio | VS Code with Java | Exported web page |
 | --- | --- | --- | --- | --- |
 | Edit code | On this page | In the project | In the project | Edit the project and export again |
 | [Save a score](/guides/saving) | In the browser profile | In the user data folder | In the user data folder | In the browser for that page |
@@ -55,25 +55,27 @@ for features and feedback.
 
 ## In the browser
 
-Every code box with a **▶** on this site is a real editor. Start with
-[Your first program](/tutorials/getting-started).
+The code boxes on this site are real editors. They are made with
+[Codebude](https://codebude.openpatch.org/), our programming environment for the
+browser. Start with [Your first program](/tutorials/getting-started). You can also
+[make a project of your own](https://codebude.openpatch.org/) there, with
+folders, a class diagram and more room than on a page.
 
 ### From the browser to Studio
 
-1. Press **▶** to run your program. Click the stage if the game uses the
-   keyboard. Error messages appear below the editor.
-2. Choose **Export**, then **Save for Studio**. This saves a `.scratch4j`
-   file.
-3. Double-click the file to open it. In Studio, press **▶** to run the imported
-   project and use **Ctrl+S** or **Cmd+S** to save changes. If double-clicking
-   doesn’t work on a school computer, export a ZIP from the browser and import
-   it through Studio’s **Project** menu.
+1. Press **Run** to start your program. Click the stage if the game uses the
+   keyboard. Error messages appear in the output.
+2. Press **Export as ZIP** below the code. You get a ZIP file with
+   everything that belongs to the project.
+3. In Studio, choose **Project → Import project (ZIP / workspace JSON)...** and
+   open the file. Press **▶** to run the project and use **Ctrl+S** or
+   **Cmd+S** to save changes.
 
-To continue in the browser, choose **Save as ZIP** under **Export** instead. On
-the other computer, use **Open** in the editor to load the ZIP. The browser saves
-your edits locally. You can take the exported file with you or hand it in.
+To continue in the browser on another computer, use **Open a project (ZIP)**
+below the code there and choose the same file. The browser saves your edits
+locally. You can take the exported file with you or hand it in.
 
-![The export dialog with the file name and the Save for Studio button](/assets/browser-export-studio-en.png)
+![The bar below the code with the buttons for opening and exporting a ZIP file](/assets/codebude-export-en.png)
 
 ## VS Code
 
@@ -113,8 +115,8 @@ void main() {
 
 | Where you work | What you need |
 | --- | --- |
-| Browser | The editor on the page. It provides the Scratch for Java classes. |
-| Studio | Java is included. Studio opens the browser export. |
+| Browser | The editor on the page. The library is included. |
+| Studio | Java is included. Studio imports the ZIP file from the browser. |
 | Another editor with Java 25 or newer | The library and the relevant `import` lines. You can use short `void main()` in a compact source file. |
 | Another editor with Java 17 to 24 | The library and the relevant `import` lines. Use the full form below. |
 
@@ -142,10 +144,10 @@ public class MyStage extends Stage {
 
 ## Imports
 
-The online editor knows these classes already. When copying code into VS Code,
-put `import org.openpatch.scratch.*;` at the top of each Java file that uses
-`Stage`, `Window` or `Sprite`. The star covers just that package. Add a line
-for each extension you use before the first class or `void main()`.
+Every Java file that uses `Stage`, `Window` or `Sprite` needs
+`import org.openpatch.scratch.*;` at the top. The star covers just that package.
+Add a line for each extension you use before the first class or `void main()`.
+In the browser and in Studio, the editor offers to add a missing import for you.
 
 | Task | Import |
 | --- | --- |

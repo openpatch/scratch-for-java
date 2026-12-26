@@ -38,7 +38,7 @@ to 180. Check `setPosition` and `setSize`.
 
 ## "Costume not found" or a picture is missing
 
-Look at the output below the editor, or the console of your editor. Scratch for Java
+Look at the output next to the editor, or the console of your editor. Scratch for Java
 tells you which name it could not find and suggests the closest names it knows.
 
 - Names are case-sensitive: `bunny1_stand` works, `Bunny1_Stand` does not.
@@ -88,9 +88,10 @@ out and let `run()` do the repeating. To wait, use a timer:
 The coin and the catcher start in the middle of the stage. One coin should
 give one point. How many points do you expect to see in the output?
 
-:::onlineide{height="480px" libraries="scratch"}
+:::codebude{height="480px"}
 
 ```java DebugScore.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(320, 220);

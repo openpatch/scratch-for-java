@@ -16,11 +16,11 @@ and reasons. Ask students to explain a decision before showing a checkpoint.
 
 At the end of each lesson students save their Java folder or a project ZIP.
 Have them reopen it and run one meaningful check. Browser storage stays on that
-computer; download JSON or ZIP before switching devices. Studio imports both.
+computer; export a ZIP before switching devices. Studio imports it.
 
 Transfer during the movement/collision lessons and record flavor, library and
-browser revision. A compiling project still needs a behavior check. Avoid desktop
-recording, file-system and Tiled APIs in projects intended for the browser.
+browser revision. A compiling project still needs a behavior check. GIF recording
+and files written by the game stay on the desktop.
 
 Keep offline Markdown lessons and asset license notices. Hyperbook-specific
 directives remain in the original lesson files; prepared Java projects and assets

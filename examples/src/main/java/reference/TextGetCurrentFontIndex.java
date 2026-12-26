@@ -11,8 +11,8 @@ public class TextGetCurrentFontIndex {
     myText.setTextSize(32);
     myStage.add(myText);
 
-    myText.addFont("serif", "serif");
-    myText.switchFont("serif");
+    myText.addFont("pixel", "Jersey10-Regular.ttf");
+    myText.switchFont("pixel");
     System.out.println("That is font number " + myText.getCurrentFontIndex() + ".");
   }
 

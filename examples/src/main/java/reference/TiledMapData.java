@@ -3,13 +3,10 @@ package reference;
 import org.openpatch.scratch.Shape;
 import org.openpatch.scratch.tiled.TiledMap;
 
-/**
- * Reading map data does not need a window.
- * @example.online false
- */
 public class TiledMapData {
   public TiledMapData() {
-    TiledMap map = new TiledMap("src/examples/java/reference/assets/tiled-data.tmx");
+    // Reading a map does not need a window.
+    TiledMap map = new TiledMap("assets/tiled-data.tmx");
     System.out.println(map.getProperty("biome", "forest"));
     System.out.println(map.getWidth() + " columns, " + map.getHeight() + " rows");
     System.out.println(map.getTileWidth() + " x " + map.getTileHeight() + " pixel cells");

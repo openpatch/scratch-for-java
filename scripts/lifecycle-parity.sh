@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The identical Java source is run in Chromium by online-ide's test:browser.
+# Runs the lifecycle probe in a real window (Xvfb); core's LifecycleParityTest does it headless.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 probe_dir="$(mktemp -d)"
@@ -28,10 +28,10 @@ public class DesktopLifecycleLauncher {
 }
 JAVA
 probe_cp="core/target/classes:desktop/target/classes:$(cat "$probe_dir/classpath")"
-javac -cp "$probe_cp" -d "$probe_dir" compatibility/probes/LifecycleProbe.java "$probe_dir/DesktopLifecycleLauncher.java"
+javac -cp "$probe_cp" -d "$probe_dir" core/src/test/resources/lifecycle/LifecycleProbe.java "$probe_dir/DesktopLifecycleLauncher.java"
 # the null audio backend, without OpenAL's log: the same output with or without a sound
 # card (CI has none)
 ALSOFT_DRIVERS=null ALSOFT_LOGLEVEL=0 timeout --foreground 60s xvfb-run -a java --enable-native-access=ALL-UNNAMED -Dscratch4j.platform=x11 \
   -cp "$probe_dir:$probe_cp" DesktopLifecycleLauncher > "$probe_dir/output" 2> "$probe_dir/stderr"
-diff -u compatibility/probes/lifecycle-expected.txt "$probe_dir/output"
+diff -u core/src/test/resources/lifecycle/lifecycle-expected.txt "$probe_dir/output"
 echo 'Desktop clone lifecycle, removal, broadcasts and geometry: passed'

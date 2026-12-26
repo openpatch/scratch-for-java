@@ -2,7 +2,11 @@ package org.openpatch.scratch.save;
 
 import org.openpatch.scratch.extension.Extension;
 
-/** Registers the save extension; found through ServiceLoader, learners never see it. */
+/**
+ * Registers the save extension; found through ServiceLoader, learners never see it.
+ *
+ * @ignore-in-docs
+ */
 public final class SaveExtension implements Extension {
 
   @Override

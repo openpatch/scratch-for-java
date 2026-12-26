@@ -1,4 +1,9 @@
 #!/bin/bash
+# Builds the documentation into docs/.hyperbook/out.
+#
+#   ./build.sh                                                  with the newest Hyperbook
+#   HYPERBOOK="node ../../hyperbook/packages/hyperbook/dist/index.js" ./build.sh
+#                                                               with a local one (the path starts at docs/)
 set -e
 
 ROOT=$(cd "$(dirname "$0")" && pwd)
@@ -44,7 +49,6 @@ done
 CP="examples/target/classes:$(ls all/target/scratch-*-all.jar | grep -v nrw | head -1)"
 java -cp "$CP" docs.GenerateDemoPages --write
 java -cp "$CP" docs.GenerateAssetPages
-python3 scripts/browser-compatibility.py
 python3 scripts/release-catalogs.py
 python3 scripts/build-course-pack.py --output docs/public/scratch-to-java-course.zip
 
@@ -65,4 +69,11 @@ if [ "$removed" -gt 0 ]; then
 fi
 
 cd docs
-npx hyperbook@latest build
+${HYPERBOOK:-npx hyperbook@latest} build
+
+# The interactive examples need a Hyperbook with the codebude element. An older one builds the
+# site too, but shows them as plain text.
+if ! grep -q 'class="directive-codebude"' .hyperbook/out/tutorials/getting-started.html; then
+  echo "This Hyperbook does not know :::codebude, so the examples would not run. Use a newer one." >&2
+  exit 1
+fi

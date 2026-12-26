@@ -6,11 +6,6 @@ import org.openpatch.scratch.gamepad.GamepadListener;
 import org.openpatch.scratch.gamepad.GamepadStick;
 
 
-/**
- * A controller is a desktop thing: the Online IDE has no gamepad classes yet.
- *
- * @example.online false
- */
 public class GamepadExample {
   public GamepadExample() {
     Window myWindow = new Window(480, 360);

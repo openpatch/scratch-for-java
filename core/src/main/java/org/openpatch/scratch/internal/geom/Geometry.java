@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * Polygon geometry for shapes and hitboxes, without {@code java.awt.geom}. A polygon is one closed
  * ring of points {@code {x0, y0, x1, y1, …}}, its last point not repeating the first. Plain arrays
- * and plain maths, so the online IDE can port it line by line.
+ * and plain maths.
  *
  * <p>The rule for overlapping is the one 6.x had: shapes that only touch (along an edge or at a
  * point) do not overlap; their overlap has no area.

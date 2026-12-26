@@ -1,6 +1,6 @@
 ---
 name: Münzen fangen
-translationOf: 4448463817
+translationOf: 2209624145
 ---
 
 # Münzen fangen
@@ -48,9 +48,10 @@ public class Basket extends Sprite {
 Er sollte sich am unteren Bühnenrand nach links und rechts bewegen. Münzen
 kommen im nächsten Schritt. Wenn er stehen bleibt, klicke zuerst auf die Bühne.
 
-:::onlineide{height="480px" libraries="scratch"}
+:::codebude{height="480px"}
 
 ```java CatcherCheck.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(600, 400);
@@ -189,9 +190,10 @@ Starte es mit einem Rechtsklick auf `CatchStage` und `void main(String[] args)`.
 Alle drei Klassen zusammen laufen hier. Klicke auf die Bühne und benutze die
 Pfeiltasten:
 
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java CatchStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(600, 400);

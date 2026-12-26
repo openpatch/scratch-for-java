@@ -3,7 +3,9 @@ import org.openpatch.scratch.*;
 
 public class StageWhenBackdropSwitches {
   public StageWhenBackdropSwitches() {
+    Window myWindow = new Window(600, 240);
     Stage myStage = new CustomStage();
+    myWindow.setStage(myStage);
     myStage.waitSeconds(1);
     myStage.nextBackdrop();
     myStage.waitSeconds(1);

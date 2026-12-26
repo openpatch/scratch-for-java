@@ -1,20 +1,19 @@
 # Release catalogs
 
 The doclet supplies public overloads, parameter names and documentation.
-Availability comes from the reviewed compatibility contract. Translation
+Availability comes from the `@desktop-only` tag: what has it does not work in
+Codebude, the IDE in the browser. Translation
 overrides use stable identifiers: documentation group plus erased parameters.
 Do not overwrite translated descriptions when regenerating English Javadoc.
 
-Generate after the doclet and compatibility artifacts. Pass explicit consumer
-paths to synchronize their committed snapshots:
+Generate after the doclet. Pass Studio's path to synchronize its committed snapshot:
 
-    mvn -q -DskipTests prepare-package
-    python3 scripts/browser-compatibility.py --online-ide /path/to/online-ide
-    python3 scripts/release-catalogs.py --online-ide /path/to/online-ide --studio /path/to/studio
-    python3 scripts/release-catalogs.py --check --online-ide /path/to/online-ide --studio /path/to/studio
+    ./scripts/reference-docs.sh
+    python3 scripts/release-catalogs.py --studio /path/to/studio
+    python3 scripts/release-catalogs.py --check --studio /path/to/studio
 
-The same JSON is distributed in the library JAR, documentation, Studio and
-browser assets. Example entries include checksums for source and asset files.
+The same JSON is distributed in the library JAR, documentation and
+Studio. Codebude builds its reference from it. Example entries include checksums for source and asset files.
 The --archive option packages those ordinary files:
 
     python3 scripts/release-catalogs.py --archive target/scratch-catalogs.zip
@@ -27,5 +26,4 @@ Older libraries can use local source JARs. Without source metadata, Studio filte
 the current descriptions against the project's actual public binary signatures.
 No network request or class initialization is needed to select help.
 
-CI checks consumer snapshots against the library's default branch. Coordinated
-changes must merge their generated snapshots together before these gates pass.
+CI checks that the committed catalogs are current.

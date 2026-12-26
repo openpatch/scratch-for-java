@@ -20,9 +20,10 @@ fill a full screen: for example 480 × 270 or 640 × 360.
 Small pixel pictures look blurry when they are scaled up smoothly. Pixel-art
 mode keeps every pixel a sharp square. Call it **before** `new Window`:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Pixels.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window.useSmoothPixelArt();

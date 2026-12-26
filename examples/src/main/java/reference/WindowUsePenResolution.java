@@ -1,7 +1,6 @@
 package reference;
 import org.openpatch.scratch.*;
 
-/** @example.online false */
 public class WindowUsePenResolution {
   public WindowUsePenResolution() {
     // pen lines keep two pixels per stage pixel: sharp on a screen twice the stage's size
@@ -19,7 +18,6 @@ public class WindowUsePenResolution {
     }
     myPen.up();
     myStage.display("Pen pixels per stage pixel: " + Window.getPenResolution());
-    while (true) {}
   }
 
   public static void main(String[] args) {
