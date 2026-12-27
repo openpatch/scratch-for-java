@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.URLConnection;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
@@ -75,9 +76,17 @@ class OnlineExampleTest {
     }
 
     var checked = new AtomicInteger();
-    // in parallel: there are hundreds, and each has a class loader of its own
-    List<String> failures = entries.parallelStream()
-        .map(entry -> problemOf(entry, checked)).filter(Objects::nonNull).toList();
+    // Each example closes its own URLClassLoader. With packaged dependencies,
+    // a cached JarFile could otherwise be closed while another example reads it.
+    boolean cacheJars = URLConnection.getDefaultUseCaches("jar");
+    List<String> failures;
+    try {
+      URLConnection.setDefaultUseCaches("jar", false);
+      failures = entries.parallelStream()
+          .map(entry -> problemOf(entry, checked)).filter(Objects::nonNull).toList();
+    } finally {
+      URLConnection.setDefaultUseCaches("jar", cacheJars);
+    }
 
     assertTrue(checked.get() > 0, "no reference examples were found to check");
     assertTrue(failures.isEmpty(),
