@@ -146,12 +146,12 @@ class DocumentationSnippetsTest {
   // ---------------------------------------------------------------------------
 
   /** A ```java block carrying a file name, which is what a :::codebude block holds. */
-  private static final Pattern ONLINE_BLOCK =
+  private static final Pattern JAVA_FILE_BLOCK =
       Pattern.compile("```java +(\\S+)\\n(.*?)```", Pattern.DOTALL);
   /** A file the page hands the program: where the program finds it, and where it is. */
   private static final Pattern PROJECT_FILE =
       Pattern.compile("::file\\{path=\"([^\"]+)\" src=\"([^\"]+)\"");
-  private static final Pattern ONLINE_DIRECTIVE =
+  private static final Pattern CODEBUDE_DIRECTIVE =
       Pattern.compile(":::codebude\\b.*?\\n(.*?)\\n:::", Pattern.DOTALL);
 
   /** Compilation alone misses data classes that the desktop save reader cannot construct. */
@@ -163,7 +163,7 @@ class DocumentationSnippetsTest {
     for (String page : List.of("saving.md", "saving.de.md")) {
       Path dir = Files.createDirectory(temp.resolve(page));
       String text = Files.readString(guides.resolve(page));
-      Matcher blocks = ONLINE_BLOCK.matcher(text);
+      Matcher blocks = JAVA_FILE_BLOCK.matcher(text);
       var files = new ArrayList<File>();
       while (blocks.find()) {
         String name = blocks.group(1);
@@ -242,11 +242,11 @@ class DocumentationSnippetsTest {
 
     for (Path page : pages) {
       String text = Files.readString(page);
-      Matcher directives = ONLINE_DIRECTIVE.matcher(text);
+      Matcher directives = CODEBUDE_DIRECTIVE.matcher(text);
       int index = 0;
       while (directives.find()) {
         var program = new LinkedHashMap<String, String>();
-        Matcher blocks = ONLINE_BLOCK.matcher(directives.group(1));
+        Matcher blocks = JAVA_FILE_BLOCK.matcher(directives.group(1));
         while (blocks.find()) {
           // one directive, one program: its blocks are the program's files
           program.put(blocks.group(1), blocks.group(2));

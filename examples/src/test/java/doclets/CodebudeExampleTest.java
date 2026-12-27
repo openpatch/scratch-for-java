@@ -23,37 +23,23 @@ import org.junit.jupiter.api.Test;
 import docs.HeadlessProgram;
 
 /**
- * Compiles the interactive version of every reference example.
- *
- * <p>
- * The reference pages no longer show a recording of an example, they embed the
- * example itself, and what they embed is what {@link OnlineExample} makes of the
- * desktop source. That rewrite is text manipulation over a shape, so the way it
- * breaks is by producing a program that no longer compiles - an example rewritten
- * into nonsense would otherwise sit on a documentation page until a reader
- * pressed the run button and got a wall of errors.
- *
- * <p>
- * Compiling proves the rewrite kept the example a valid program, imports
- * included: what is compiled is what the page shows and what a reader copies.
- * Starting it without a window ({@link docs.HeadlessProgram}) proves that it does
- * not end with an exception. Neither can prove the program does something worth
- * watching; that is what reading the page is for.
+ * Compiles the Java source that {@link CodebudeExample} generates for each
+ * reference page and starts it headlessly to catch runtime errors.
  */
-class OnlineExampleTest {
+class CodebudeExampleTest {
 
   private static final Path REFERENCE = docs.Root.ROOT.resolve("examples/src/main/java/reference");
 
   @Test
   void desktopExamplesAreNotOfferedAsBrowserPrograms() {
-    assertNull(OnlineExample.of("", List.of("HeadlessGameRun.java")));
+    assertNull(CodebudeExample.of("", List.of("HeadlessGameRun.java")));
   }
 
   @Test
   void examplesBringTheirFilesAlong() {
     assertEquals(List.of("assets/tiled-data.tmx", "assets/bitmap-font/048.png"),
-        OnlineExample.files("", List.of("TiledMapData.java")));
-    var glyphs = OnlineExample.files("", List.of("BitmapTextExample.java"));
+        CodebudeExample.files("", List.of("TiledMapData.java")));
+    var glyphs = CodebudeExample.files("", List.of("BitmapTextExample.java"));
     assertEquals(10, glyphs.size());
     assertEquals("assets/bitmap-font/048.png", glyphs.get(0));
   }
@@ -112,16 +98,16 @@ class OnlineExampleTest {
         files = name.endsWith(".java") ? List.of(name) : List.of();
       }
 
-      String online = OnlineExample.of(folder, files);
-      if (online == null) {
+      String codebude = CodebudeExample.of(folder, files);
+      if (codebude == null) {
         return null;
       }
       checked.incrementAndGet();
       var resources = new LinkedHashMap<String, Path>();
-      for (String file : OnlineExample.files(folder, files)) {
+      for (String file : CodebudeExample.files(folder, files)) {
         resources.put(file, REFERENCE.resolve(file));
       }
-      String problem = HeadlessProgram.run(Map.of("Example.java", online), resources);
+      String problem = HeadlessProgram.run(Map.of("Example.java", codebude), resources);
       return problem == null ? null : name + "\n" + problem;
     } catch (IOException e) {
       throw new UncheckedIOException(e);

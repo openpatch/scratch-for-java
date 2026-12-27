@@ -29,9 +29,7 @@ or `nrw`. Java runs without the metadata, and Codebude leaves it out. NRW deskto
 projects still need their course's Abiturklassen (`desktopFiles` lists them).
 
 Compact Java 25 source with `void main()` stays a compact file; Studio's launcher
-supports instance and static main methods. Studio also reads the workspace JSON
-and the ZIPs with `sourceEnvironment: "browser"` of the older browser editor, and
-adds the imports that were implicit there.
+supports instance and static main methods.
 
 Studio rejects archives with unsafe paths, conflicting names, invalid metadata,
 unsupported schema versions or too large contents before it changes a project.

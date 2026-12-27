@@ -733,19 +733,19 @@ public class Scratch4JDoclet implements Doclet {
                     // run, so the docs can show it running instead of a recording.
                     // Not for a page about something only a desktop program has.
                     if (!desktopOnly) {
-                        String online =
-                                OnlineExample.of(example.get("folder").toString(), sources);
-                        if (online != null) {
-                            example.put("online", online);
-                            List<String> onlineFiles =
-                                    OnlineExample.files(example.get("folder").toString(), sources);
-                            if (!onlineFiles.isEmpty()) {
+                        String codebude =
+                                CodebudeExample.of(example.get("folder").toString(), sources);
+                        if (codebude != null) {
+                            example.put("codebude", codebude);
+                            List<String> codebudeFiles =
+                                    CodebudeExample.files(example.get("folder").toString(), sources);
+                            if (!codebudeFiles.isEmpty()) {
                                 try {
-                                    OnlineExample.publish(onlineFiles);
+                                    CodebudeExample.publish(codebudeFiles);
                                 } catch (IOException e) {
                                     throw new UncheckedIOException(e);
                                 }
-                                example.put("onlineFiles", onlineFiles);
+                                example.put("codebudeFiles", codebudeFiles);
                             }
                         }
                     }

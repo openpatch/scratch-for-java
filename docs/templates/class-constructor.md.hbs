@@ -25,15 +25,15 @@ you can start in the browser.
 ## Examples
 
 {{#each examples}}
-{{#if online}}
+{{#if codebude}}
 :::codebude{height="460px"}
 
-{{#each onlineFiles}}
+{{#each codebudeFiles}}
 ::file{path="{{{ this }}}" src="/reference/{{{ this }}}"}
 {{/each}}
 
 ```java Example.java
-{{{ online }}}
+{{{ codebude }}}
 ```
 
 :::

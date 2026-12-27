@@ -5,12 +5,9 @@
 checkout. The basic seven-tutorial pack needs only this library repository.
 """
 import argparse
-import base64
-import importlib.util
 import json
 from pathlib import Path
 import re
-import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +20,32 @@ LESSONS = [
     ("bouncy-hedgehog", "A whole game, then your own pictures", "Bounce the hedgehog off the trampoline, then swap in the supplied pictures."),
     ("dodge-the-rocks", "Stages and game over", "Switch stages when a collision ends the game."),
 ]
-SELECTED = ["spielwerkstatt", "spielwerkstatt-ef-02-variablen",
-            "spielwerkstatt-ef-05-felder", "spielwerkstatt-q-07-testen"]
+SELECTED = {
+    "spielwerkstatt": "Spielwerkstatt: Start",
+    "spielwerkstatt-ef-02-variablen": "Spielwerkstatt: nach Variablen und Datentypen",
+    "spielwerkstatt-ef-05-felder": "Spielwerkstatt: nach Feldern",
+    "spielwerkstatt-q-07-testen": "Spielwerkstatt: nach Testen und Laufzeit",
+}
+
+
+def checkpoint_sources(folder, lesson):
+    """Include the Java files, referenced assets and selectable characters."""
+    sources = {p.name: p.read_bytes() for p in sorted(folder.glob("*.java"))}
+    if "Main.java" not in sources:
+        raise ValueError(f"Missing Main.java in {folder}")
+    assets = {lesson / "assets/lizenz.txt"}
+    for source in sources.values():
+        for name in re.findall(r'"(assets/[^"\n]+)"', source.decode("utf-8")):
+            path = lesson / name
+            if ".." in path.parts[len(lesson.parts):]:
+                raise ValueError(f"Invalid asset path: {name}")
+            if path.is_file():
+                assets.add(path)
+            elif path.is_dir():
+                assets.update(path.glob("*/sprite-sheet.png"))
+    for path in sorted(assets):
+        sources[path.relative_to(lesson).as_posix()] = path.read_bytes()
+    return sources
 
 
 def start_class(files):
@@ -52,10 +73,10 @@ def main():
 
     def add(identifier, title, sources, lesson, checkpoint, flavour="standard", metadata=None):
         path = "projects/" + identifier
-        settings = {"version": 1, "portableVersion": 1, "libraryVersion": version,
+        settings = {"version": 1, "portableVersion": 1,
                     "flavour": flavour, "startStage": start_class(sources), "lesson": lesson,
                     "checkpoint": checkpoint, "sourceEnvironment": "studio",
-                    "browserFeatures": [], "externalDependencies": [], **(metadata or {}), "libraryVersion": version}
+                    "externalDependencies": [], **(metadata or {}), "libraryVersion": version}
         for name, content in sources.items():
             files[path + "/" + name] = content
         files[path + "/.scratch4j/project.json"] = (json.dumps(settings, ensure_ascii=False, indent=2) + "\n").encode()
@@ -94,23 +115,19 @@ def main():
         files["lessons/" + lesson + ".md"] = (ROOT / "docs/book/tutorials" / (lesson + ".md")).read_bytes()
 
     if args.curriculum:
-        generator = args.curriculum / "tools/spielwerkstatt/erzeuge_checkpoints.py"
-        spec = importlib.util.spec_from_file_location("course_checkpoints", generator)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        for identifier in SELECTED:
-            workspace = module.workspace(identifier, module.CHECKPOINTS[identifier])
-            sources = {}
-            for entry in workspace["modules"]:
-                text = entry["text"]
-                sources[entry["name"]] = base64.b64decode(text.split(",", 1)[1]) if text.startswith("data:") else text.encode()
+        lesson = args.curriculum / "book/projekte/spielwerkstatt"
+        starter = args.curriculum / "archives/spielwerkstatt"
+        settings = json.loads((starter / ".scratch4j/project.json").read_text())
+        for identifier, title in SELECTED.items():
+            folder = starter if identifier == "spielwerkstatt" else args.curriculum / "quellen/spielwerkstatt" / identifier
+            sources = checkpoint_sources(folder, lesson)
             sources["TASK.md"] = ("# Spielwerkstatt\n\nChoose one mechanic from the chapter or invent your own."
                 "\n\nKeep the Entwicklertagebuch: What changed? How did you test it? Why this approach?"
                 "\n\nThe original reflection questions are retained in lessons/spielwerkstatt.\n").encode()
-            metadata = workspace["settings"]["scratchProject"]
-            metadata = {**metadata, "sourceEnvironment": "studio"}
-            add(identifier, module.CHECKPOINTS[identifier], sources, "spielwerkstatt", identifier, "nrw", metadata)
-        for page in sorted((args.curriculum / "book/projekte/spielwerkstatt").glob("*.md*")):
+            metadata = {key: settings[key] for key in ("startStage", "startFile", "pixelArt")}
+            metadata["desktopFiles"] = [name for name in settings["desktopFiles"] if name in sources]
+            add(identifier, title, sources, "spielwerkstatt", identifier, "nrw", metadata)
+        for page in sorted(lesson.glob("*.md*")):
             files["lessons/spielwerkstatt/" + page.name] = page.read_bytes()
 
     manifest = {"schemaVersion": 1, "id": "scratch-to-java", "libraryVersion": version,

@@ -13,8 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Rewrites a reference example into a program Codebude can run, so that
- * the documentation can embed the example itself rather than a recording of it.
+ * Rewrites a desktop reference example into a Java 25 program for Codebude.
  *
  * <p>
  * The examples under {@code examples/src/main/java/reference} are ordinary desktop
@@ -34,22 +33,15 @@ import java.util.regex.Pattern;
  * </ul>
  *
  * <p>
- * In both cases the recording scaffolding goes: the {@code GifRecorder}, the
- * {@code exit()}, the {@code main}, and the {@code while (...forMillis(3000))}
- * loop that only ran for as long as the GIF needed. Where that loop had a body
- * it becomes the endless loop the example always meant; where it had none it
- * disappears, because in the browser the program keeps running by itself.
- *
- * <p>
  * Nothing here parses Java. The examples all share these two shapes, and a
  * transformation that only understands them fails loudly - by producing
  * something that does not compile - rather than quietly producing a program that
- * does the wrong thing. {@code OnlineExampleTest} compiles what comes out of it
+ * does the wrong thing. {@code CodebudeExampleTest} compiles what comes out of it
  * and starts it.
  */
-final class OnlineExample {
+final class CodebudeExample {
 
-    private OnlineExample() {
+    private CodebudeExample() {
     }
 
     private static final Path REFERENCE = findReference();
@@ -118,7 +110,7 @@ final class OnlineExample {
             return null; // no source, no interactive example
         }
         for (String source : sources) {
-            if (source.contains("@example.online false")) {
+            if (source.contains("@example.codebude false")) {
                 return null;
             }
         }
@@ -127,7 +119,7 @@ final class OnlineExample {
         // put it on screen; the browser builds the stage itself, so that window
         // goes. An example about the Window class subclasses it too, but brings
         // no Stage subclass along - which is what tells the two apart.
-        boolean windowIsAWrapper = sources.stream().anyMatch(OnlineExample::declaresAStage);
+        boolean windowIsAWrapper = sources.stream().anyMatch(CodebudeExample::declaresAStage);
 
         var types = new ArrayList<String>();
         var statements = new ArrayList<String>();
@@ -148,10 +140,6 @@ final class OnlineExample {
             return null;
         }
 
-        // The program goes in a `void main()` beside the classes, which is a
-        // whole program in Java 25 - a compact source file. Copied into a file
-        // of the reader's own it stays one; the loose statements it used to be
-        // were only ever a program in the browser.
         var out = new StringBuilder();
         if (!statements.isEmpty()) {
             out.append("void main() {\n");
@@ -168,10 +156,8 @@ final class OnlineExample {
     }
 
     /**
-     * The import lines on top of the program, with an empty line behind them.
-     * Its files import what they use; of that stays what is still used after the
-     * recording is gone. The library's own package is imported as a whole, the
-     * way the tutorials do it.
+     * Collects imports used by the rewritten program. Import the library's
+     * own package as a whole, as in the tutorials.
      */
     private static String imports(List<String> sources, String program) {
         var names = new TreeMap<String, TreeSet<String>>();
@@ -198,7 +184,7 @@ final class OnlineExample {
     /**
      * The files under {@code reference/assets} the example loads, as the paths
      * it loads them by - {@code assets/waves.frag}. The page hands them to
-     * Codebude with an {@code @file} line each, from where {@link #publish}
+     * Codebude with a {@code ::file} directive each, from where {@link #publish}
      * put them. A Tiled map brings the pictures of its tiles, and a path with a
      * number in it all the files it can stand for.
      */

@@ -1,7 +1,7 @@
 package reference;
 import org.openpatch.scratch.*;
 
-/** @example.online false */
+/** @example.codebude false */
 public class HeadlessGameRun {
   public HeadlessGameRun() {
     // a test of a game without a window: walk right for a second, then click the slime

@@ -74,7 +74,7 @@ and the tests that compile them skip on anything older. CI runs 25.
   match the demos they are generated from (a page opts in with `<!-- demo: <folder> -->` above its
   `:::codebude` block). **After changing a demo, run `./scripts/update-demo-pages.sh`** and commit
   the pages it touches (it also copies the demos' assets to `docs/public/examples`, ignored).
-  `OnlineExampleTest` compiles the reference pages' interactive examples as the page shows them and
+  `CodebudeExampleTest` compiles the reference pages' interactive examples as the page shows them and
   starts them headless.
 
 ## Source layout
