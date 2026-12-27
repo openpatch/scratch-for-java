@@ -6,8 +6,6 @@ name: Timer
 
 An example which makes use of the many methods of the timer.
 
-![timer](/assets/timer.gif)
-
 ## Run it here
 
 One row per timer method, all of them running at the same time. The stage class is

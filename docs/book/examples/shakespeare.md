@@ -6,8 +6,6 @@ name: Shakespeare
 
 An example showing the use of the Text class. 
 
-![shakespeare example](/assets/shakespeare.gif)
-
 ## Run it here
 
 A population of 5000 random phrases evolves, generation by generation, until one

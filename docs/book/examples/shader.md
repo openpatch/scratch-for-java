@@ -8,8 +8,6 @@ Shaders on the stage and on a sprite. A shader is a small program the graphics
 card runs for every pixel, so it can change how something is drawn: blur it,
 turn it into dots, light it up or make it wobble.
 
-![shader example](/assets/shader.gif)
-
 The stage has four shaders and the bouncing cat three, each in a `.frag` file
 of its own. They are added with a name, and some get values to work with:
 

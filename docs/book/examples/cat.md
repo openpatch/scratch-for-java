@@ -6,8 +6,6 @@ name: Cat
 
 An example with a simple one file setup.
 
-![cat example](/assets/cat.gif)
-
 ## Run it here
 
 The cat walks and bounces off the edges. Press space and it leaves a stamp of

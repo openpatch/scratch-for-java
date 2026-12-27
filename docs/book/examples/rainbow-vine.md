@@ -6,8 +6,6 @@ name: Rainbow Vine
 
 An example which makes use of mouse events and timers.
 
-![rainbow vine example](/assets/rainbow_vine.gif)
-
 ## Run it here
 
 Move the mouse across the stage.

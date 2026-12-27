@@ -25,8 +25,6 @@ one line adds a whole animation:
 this.addAnimation("walk", "cat_walk_%d", 6);
 ```
 
-![All animations of the cat](/assets/cat-animations.gif)
-
 | Animation | Frames | Plays           |
 | --------- | ------ | --------------- |
 | `idle`    | 26     | in a loop       |

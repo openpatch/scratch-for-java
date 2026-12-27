@@ -8,8 +8,6 @@ Asks three questions and reacts to the answers, using `ask()` and `getAnswer()`.
 The question box appears at the bottom of the stage, the same place Scratch puts
 it. Type an answer and press Enter.
 
-![a quiz asking questions at the bottom of the stage](/assets/quiz.gif)
-
 There are no image or sound files in this project. The alien and the backdrop
 both come from the [built-in sprites](/sprites).
 

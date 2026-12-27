@@ -6,8 +6,6 @@ name: Pipes
 
 An example with heavy use of the Pen.
 
-![pipes example](/assets/pipes.gif)
-
 ## Run it here
 
 The pens wander over a chalk board and split into new pens as they go. Click the

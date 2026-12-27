@@ -7,8 +7,6 @@ name: Robot
 An example with a stage and a sprite class of its own. In the source code each
 class has a file of its own; here they share one.
 
-![robot example](/assets/robot.gif)
-
 ## Run it here
 
 The robot bounces around the stage. Debug mode is on, so you see its hitbox and

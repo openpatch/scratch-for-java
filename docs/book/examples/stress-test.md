@@ -8,8 +8,6 @@ How many sprites can you display? And how does it effect the frame rate and memo
 
 It also shows how to animate a sprite.
 
-![stress_test](/assets/stress_test.gif)
-
 ## Run it here
 
 Hundreds of animated sprites at once. Point at one and it walks; press space and

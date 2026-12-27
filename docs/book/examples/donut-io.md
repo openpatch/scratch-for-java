@@ -7,8 +7,6 @@ lang: en
 
 This example show the switch of stages and the interaction of multiple sprites.
 
-![donut io example](/assets/donut-io.gif)
-
 ## Run it here
 
 Click the stage and press space to start. Your donut follows the mouse. Eat the

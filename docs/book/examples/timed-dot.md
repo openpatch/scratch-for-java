@@ -6,8 +6,6 @@ name: Timed Dot
 
 An example which makes use of timers.
 
-![timed dot](/assets/timed_dot_60.gif)
-
 ## Run it here
 
 Two timers drawing at different rates, and a third on the stage that wipes

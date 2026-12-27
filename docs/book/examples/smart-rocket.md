@@ -6,8 +6,6 @@ name: Smart Rocket
 
 An example which demonstrates the usage of the math classes Vector2 and Random.
 
-![smart rocket example](/assets/smart-rocket.gif)
-
 ## Run it here
 
 Every rocket flies by its own random genes. After each generation the rockets

@@ -7,8 +7,6 @@ lang: en
 
 This example show the handling of the tiled extension.
 
-![tiled](/assets/tiled.gif)
-
 ## Run it here
 
 <!-- demo: tiled -->

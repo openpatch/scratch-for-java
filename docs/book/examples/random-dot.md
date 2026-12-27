@@ -6,8 +6,6 @@ name: Random Dot
 
 An example which makes use of timers.
 
-![random dot](/assets/random_dot.gif)
-
 ## Run it here
 
 A dot every tenth of a second, in the next colour along, wherever the sprite

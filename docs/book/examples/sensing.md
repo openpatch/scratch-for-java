@@ -6,8 +6,6 @@ name: Sensing
 
 An example which shows the usage of `isTouchingMousePointer` and custom hitboxes.
 
-![sensing](/assets/sensing.gif)
-
 ## Run it here
 
 Click the stage first, so that it gets the keys. Move one of the heroes with W, A,

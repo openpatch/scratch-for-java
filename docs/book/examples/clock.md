@@ -6,8 +6,6 @@ name: Clock
 
 This example demonstrates the usage of the sensing time methods.
 
-![clock](/assets/clock.gif)
-
 ## Run it here
 
 The hands show the time of your computer. Hold space and the second hand sweeps
