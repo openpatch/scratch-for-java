@@ -1,6 +1,6 @@
 ---
 name: Es geht nicht!
-translationOf: 2bf7ca77b2
+translationOf: 7b5b43b572
 ---
 
 # Es geht nicht!
@@ -38,7 +38,7 @@ und y von -180 bis 180. Prüfe `setPosition` und `setSize`.
 
 ## „Costume not found“ oder ein Bild fehlt
 
-Schau in die Ausgabe unter dem Editor oder in die Konsole deines Editors.
+Schau in die Ausgabe neben dem Editor oder in die Konsole deines Editors.
 Scratch for Java sagt dir, welchen Namen es nicht gefunden hat, und schlägt die
 ähnlichsten Namen vor, die es kennt.
 
@@ -90,9 +90,10 @@ zeigt, wie.
 Die Münze und der Fänger starten in der Mitte der Bühne. Eine Münze soll
 einen Punkt geben. Wie viele Punkte erwartest du in der Ausgabe?
 
-:::onlineide{height="480px" libraries="scratch"}
+:::codebude{height="480px"}
 
 ```java DebugScore.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(320, 220);

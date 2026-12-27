@@ -15,11 +15,12 @@ of them is the line it is looking for. The best phrase so far is written in a
 font loaded from a file.
 
 <!-- demo: shakespeare -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="assets/Singkong.ttf" src="/examples/shakespeare/assets/Singkong.ttf"
+::file{path="assets/Singkong.ttf" src="/examples/shakespeare/assets/Singkong.ttf"}
 
 ```java Shakespeare.java
+import org.openpatch.scratch.*;
 
 public class Shakespeare extends Stage {
 
@@ -97,7 +98,6 @@ public class Shakespeare extends Stage {
 ```
 
 ```java Population.java
-
 public class Population {
 
   private int generations;
@@ -215,7 +215,6 @@ public class Population {
 ```
 
 ```java DNA.java
-
 public class DNA {
   private char[] genes;
   private float fit;
@@ -280,8 +279,8 @@ public class DNA {
 :::
 
 To run it on your own computer, copy the folder `assets` of the
-[source code](https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/shakespeare) next to the program.
+[source code](https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/shakespeare) next to the program.
 
 ## Source Code
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/shakespeare
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/shakespeare

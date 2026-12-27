@@ -206,9 +206,10 @@ check.
 
 Here it is running. Click the stage and use the arrow keys.
 
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java BouncyHedgehogStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(480, 360);
@@ -269,9 +270,9 @@ class HedgehogSprite extends Sprite {
 So far every picture was built in. You can use your own just as well: a drawing
 of yours, a photo, or a picture from the internet that you are allowed to use.
 
-This needs Studio or VS Code, because the browser editor cannot load files
-from your computer. Download the project with a hedgehog, a trampoline and a
-playground as picture files:
+In the browser, press **Upload files** next to the file names to add a picture. For this step, download the project with a hedgehog, a trampoline
+and a playground as picture files. You can open it in Studio, in VS Code, or in the
+browser with **Open a project (ZIP)** below the code:
 
 ::archive[Project: Bouncy Hedgehog]{name="bouncy-hedgehog"}
 

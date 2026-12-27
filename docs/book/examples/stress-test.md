@@ -16,99 +16,100 @@ Hundreds of animated sprites at once. Point at one and it walks; press space and
 all of them run. How fast does it still go in your browser?
 
 <!-- demo: stressTest -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="assets/dino/Idle (1).png" src="/examples/stress-test/assets/dino/Idle (1).png"
-@file dest="assets/dino/Idle (2).png" src="/examples/stress-test/assets/dino/Idle (2).png"
-@file dest="assets/dino/Idle (3).png" src="/examples/stress-test/assets/dino/Idle (3).png"
-@file dest="assets/dino/Idle (4).png" src="/examples/stress-test/assets/dino/Idle (4).png"
-@file dest="assets/dino/Idle (5).png" src="/examples/stress-test/assets/dino/Idle (5).png"
-@file dest="assets/dino/Idle (6).png" src="/examples/stress-test/assets/dino/Idle (6).png"
-@file dest="assets/dino/Idle (7).png" src="/examples/stress-test/assets/dino/Idle (7).png"
-@file dest="assets/dino/Idle (8).png" src="/examples/stress-test/assets/dino/Idle (8).png"
-@file dest="assets/dino/Idle (9).png" src="/examples/stress-test/assets/dino/Idle (9).png"
-@file dest="assets/dino/Idle (10).png" src="/examples/stress-test/assets/dino/Idle (10).png"
-@file dest="assets/dino/Run (1).png" src="/examples/stress-test/assets/dino/Run (1).png"
-@file dest="assets/dino/Run (2).png" src="/examples/stress-test/assets/dino/Run (2).png"
-@file dest="assets/dino/Run (3).png" src="/examples/stress-test/assets/dino/Run (3).png"
-@file dest="assets/dino/Run (4).png" src="/examples/stress-test/assets/dino/Run (4).png"
-@file dest="assets/dino/Run (5).png" src="/examples/stress-test/assets/dino/Run (5).png"
-@file dest="assets/dino/Run (6).png" src="/examples/stress-test/assets/dino/Run (6).png"
-@file dest="assets/dino/Run (7).png" src="/examples/stress-test/assets/dino/Run (7).png"
-@file dest="assets/dino/Run (8).png" src="/examples/stress-test/assets/dino/Run (8).png"
-@file dest="assets/dino/Walk (1).png" src="/examples/stress-test/assets/dino/Walk (1).png"
-@file dest="assets/dino/Walk (2).png" src="/examples/stress-test/assets/dino/Walk (2).png"
-@file dest="assets/dino/Walk (3).png" src="/examples/stress-test/assets/dino/Walk (3).png"
-@file dest="assets/dino/Walk (4).png" src="/examples/stress-test/assets/dino/Walk (4).png"
-@file dest="assets/dino/Walk (5).png" src="/examples/stress-test/assets/dino/Walk (5).png"
-@file dest="assets/dino/Walk (6).png" src="/examples/stress-test/assets/dino/Walk (6).png"
-@file dest="assets/dino/Walk (7).png" src="/examples/stress-test/assets/dino/Walk (7).png"
-@file dest="assets/dino/Walk (8).png" src="/examples/stress-test/assets/dino/Walk (8).png"
-@file dest="assets/dino/Walk (9).png" src="/examples/stress-test/assets/dino/Walk (9).png"
-@file dest="assets/dino/Walk (10).png" src="/examples/stress-test/assets/dino/Walk (10).png"
-@file dest="assets/knight/Idle (1).png" src="/examples/stress-test/assets/knight/Idle (1).png"
-@file dest="assets/knight/Idle (2).png" src="/examples/stress-test/assets/knight/Idle (2).png"
-@file dest="assets/knight/Idle (3).png" src="/examples/stress-test/assets/knight/Idle (3).png"
-@file dest="assets/knight/Idle (4).png" src="/examples/stress-test/assets/knight/Idle (4).png"
-@file dest="assets/knight/Idle (5).png" src="/examples/stress-test/assets/knight/Idle (5).png"
-@file dest="assets/knight/Idle (6).png" src="/examples/stress-test/assets/knight/Idle (6).png"
-@file dest="assets/knight/Idle (7).png" src="/examples/stress-test/assets/knight/Idle (7).png"
-@file dest="assets/knight/Idle (8).png" src="/examples/stress-test/assets/knight/Idle (8).png"
-@file dest="assets/knight/Idle (9).png" src="/examples/stress-test/assets/knight/Idle (9).png"
-@file dest="assets/knight/Idle (10).png" src="/examples/stress-test/assets/knight/Idle (10).png"
-@file dest="assets/knight/Run (1).png" src="/examples/stress-test/assets/knight/Run (1).png"
-@file dest="assets/knight/Run (2).png" src="/examples/stress-test/assets/knight/Run (2).png"
-@file dest="assets/knight/Run (3).png" src="/examples/stress-test/assets/knight/Run (3).png"
-@file dest="assets/knight/Run (4).png" src="/examples/stress-test/assets/knight/Run (4).png"
-@file dest="assets/knight/Run (5).png" src="/examples/stress-test/assets/knight/Run (5).png"
-@file dest="assets/knight/Run (6).png" src="/examples/stress-test/assets/knight/Run (6).png"
-@file dest="assets/knight/Run (7).png" src="/examples/stress-test/assets/knight/Run (7).png"
-@file dest="assets/knight/Run (8).png" src="/examples/stress-test/assets/knight/Run (8).png"
-@file dest="assets/knight/Run (9).png" src="/examples/stress-test/assets/knight/Run (9).png"
-@file dest="assets/knight/Run (10).png" src="/examples/stress-test/assets/knight/Run (10).png"
-@file dest="assets/knight/Walk (1).png" src="/examples/stress-test/assets/knight/Walk (1).png"
-@file dest="assets/knight/Walk (2).png" src="/examples/stress-test/assets/knight/Walk (2).png"
-@file dest="assets/knight/Walk (3).png" src="/examples/stress-test/assets/knight/Walk (3).png"
-@file dest="assets/knight/Walk (4).png" src="/examples/stress-test/assets/knight/Walk (4).png"
-@file dest="assets/knight/Walk (5).png" src="/examples/stress-test/assets/knight/Walk (5).png"
-@file dest="assets/knight/Walk (6).png" src="/examples/stress-test/assets/knight/Walk (6).png"
-@file dest="assets/knight/Walk (7).png" src="/examples/stress-test/assets/knight/Walk (7).png"
-@file dest="assets/knight/Walk (8).png" src="/examples/stress-test/assets/knight/Walk (8).png"
-@file dest="assets/knight/Walk (9).png" src="/examples/stress-test/assets/knight/Walk (9).png"
-@file dest="assets/knight/Walk (10).png" src="/examples/stress-test/assets/knight/Walk (10).png"
-@file dest="assets/ninja/Idle (1).png" src="/examples/stress-test/assets/ninja/Idle (1).png"
-@file dest="assets/ninja/Idle (2).png" src="/examples/stress-test/assets/ninja/Idle (2).png"
-@file dest="assets/ninja/Idle (3).png" src="/examples/stress-test/assets/ninja/Idle (3).png"
-@file dest="assets/ninja/Idle (4).png" src="/examples/stress-test/assets/ninja/Idle (4).png"
-@file dest="assets/ninja/Idle (5).png" src="/examples/stress-test/assets/ninja/Idle (5).png"
-@file dest="assets/ninja/Idle (6).png" src="/examples/stress-test/assets/ninja/Idle (6).png"
-@file dest="assets/ninja/Idle (7).png" src="/examples/stress-test/assets/ninja/Idle (7).png"
-@file dest="assets/ninja/Idle (8).png" src="/examples/stress-test/assets/ninja/Idle (8).png"
-@file dest="assets/ninja/Idle (9).png" src="/examples/stress-test/assets/ninja/Idle (9).png"
-@file dest="assets/ninja/Idle (10).png" src="/examples/stress-test/assets/ninja/Idle (10).png"
-@file dest="assets/ninja/Run (1).png" src="/examples/stress-test/assets/ninja/Run (1).png"
-@file dest="assets/ninja/Run (2).png" src="/examples/stress-test/assets/ninja/Run (2).png"
-@file dest="assets/ninja/Run (3).png" src="/examples/stress-test/assets/ninja/Run (3).png"
-@file dest="assets/ninja/Run (4).png" src="/examples/stress-test/assets/ninja/Run (4).png"
-@file dest="assets/ninja/Run (5).png" src="/examples/stress-test/assets/ninja/Run (5).png"
-@file dest="assets/ninja/Run (6).png" src="/examples/stress-test/assets/ninja/Run (6).png"
-@file dest="assets/ninja/Run (7).png" src="/examples/stress-test/assets/ninja/Run (7).png"
-@file dest="assets/ninja/Run (8).png" src="/examples/stress-test/assets/ninja/Run (8).png"
-@file dest="assets/ninja/Run (9).png" src="/examples/stress-test/assets/ninja/Run (9).png"
-@file dest="assets/ninja/Run (10).png" src="/examples/stress-test/assets/ninja/Run (10).png"
-@file dest="assets/ninja/Walk (1).png" src="/examples/stress-test/assets/ninja/Walk (1).png"
-@file dest="assets/ninja/Walk (2).png" src="/examples/stress-test/assets/ninja/Walk (2).png"
-@file dest="assets/ninja/Walk (3).png" src="/examples/stress-test/assets/ninja/Walk (3).png"
-@file dest="assets/ninja/Walk (4).png" src="/examples/stress-test/assets/ninja/Walk (4).png"
-@file dest="assets/ninja/Walk (5).png" src="/examples/stress-test/assets/ninja/Walk (5).png"
-@file dest="assets/ninja/Walk (6).png" src="/examples/stress-test/assets/ninja/Walk (6).png"
-@file dest="assets/ninja/Walk (7).png" src="/examples/stress-test/assets/ninja/Walk (7).png"
-@file dest="assets/ninja/Walk (8).png" src="/examples/stress-test/assets/ninja/Walk (8).png"
-@file dest="assets/ninja/Walk (9).png" src="/examples/stress-test/assets/ninja/Walk (9).png"
-@file dest="assets/ninja/Walk (10).png" src="/examples/stress-test/assets/ninja/Walk (10).png"
-@file dest="assets/outback.png" src="/examples/stress-test/assets/outback.png"
+::file{path="assets/dino/Idle (1).png" src="/examples/stress-test/assets/dino/Idle (1).png"}
+::file{path="assets/dino/Idle (2).png" src="/examples/stress-test/assets/dino/Idle (2).png"}
+::file{path="assets/dino/Idle (3).png" src="/examples/stress-test/assets/dino/Idle (3).png"}
+::file{path="assets/dino/Idle (4).png" src="/examples/stress-test/assets/dino/Idle (4).png"}
+::file{path="assets/dino/Idle (5).png" src="/examples/stress-test/assets/dino/Idle (5).png"}
+::file{path="assets/dino/Idle (6).png" src="/examples/stress-test/assets/dino/Idle (6).png"}
+::file{path="assets/dino/Idle (7).png" src="/examples/stress-test/assets/dino/Idle (7).png"}
+::file{path="assets/dino/Idle (8).png" src="/examples/stress-test/assets/dino/Idle (8).png"}
+::file{path="assets/dino/Idle (9).png" src="/examples/stress-test/assets/dino/Idle (9).png"}
+::file{path="assets/dino/Idle (10).png" src="/examples/stress-test/assets/dino/Idle (10).png"}
+::file{path="assets/dino/Run (1).png" src="/examples/stress-test/assets/dino/Run (1).png"}
+::file{path="assets/dino/Run (2).png" src="/examples/stress-test/assets/dino/Run (2).png"}
+::file{path="assets/dino/Run (3).png" src="/examples/stress-test/assets/dino/Run (3).png"}
+::file{path="assets/dino/Run (4).png" src="/examples/stress-test/assets/dino/Run (4).png"}
+::file{path="assets/dino/Run (5).png" src="/examples/stress-test/assets/dino/Run (5).png"}
+::file{path="assets/dino/Run (6).png" src="/examples/stress-test/assets/dino/Run (6).png"}
+::file{path="assets/dino/Run (7).png" src="/examples/stress-test/assets/dino/Run (7).png"}
+::file{path="assets/dino/Run (8).png" src="/examples/stress-test/assets/dino/Run (8).png"}
+::file{path="assets/dino/Walk (1).png" src="/examples/stress-test/assets/dino/Walk (1).png"}
+::file{path="assets/dino/Walk (2).png" src="/examples/stress-test/assets/dino/Walk (2).png"}
+::file{path="assets/dino/Walk (3).png" src="/examples/stress-test/assets/dino/Walk (3).png"}
+::file{path="assets/dino/Walk (4).png" src="/examples/stress-test/assets/dino/Walk (4).png"}
+::file{path="assets/dino/Walk (5).png" src="/examples/stress-test/assets/dino/Walk (5).png"}
+::file{path="assets/dino/Walk (6).png" src="/examples/stress-test/assets/dino/Walk (6).png"}
+::file{path="assets/dino/Walk (7).png" src="/examples/stress-test/assets/dino/Walk (7).png"}
+::file{path="assets/dino/Walk (8).png" src="/examples/stress-test/assets/dino/Walk (8).png"}
+::file{path="assets/dino/Walk (9).png" src="/examples/stress-test/assets/dino/Walk (9).png"}
+::file{path="assets/dino/Walk (10).png" src="/examples/stress-test/assets/dino/Walk (10).png"}
+::file{path="assets/knight/Idle (1).png" src="/examples/stress-test/assets/knight/Idle (1).png"}
+::file{path="assets/knight/Idle (2).png" src="/examples/stress-test/assets/knight/Idle (2).png"}
+::file{path="assets/knight/Idle (3).png" src="/examples/stress-test/assets/knight/Idle (3).png"}
+::file{path="assets/knight/Idle (4).png" src="/examples/stress-test/assets/knight/Idle (4).png"}
+::file{path="assets/knight/Idle (5).png" src="/examples/stress-test/assets/knight/Idle (5).png"}
+::file{path="assets/knight/Idle (6).png" src="/examples/stress-test/assets/knight/Idle (6).png"}
+::file{path="assets/knight/Idle (7).png" src="/examples/stress-test/assets/knight/Idle (7).png"}
+::file{path="assets/knight/Idle (8).png" src="/examples/stress-test/assets/knight/Idle (8).png"}
+::file{path="assets/knight/Idle (9).png" src="/examples/stress-test/assets/knight/Idle (9).png"}
+::file{path="assets/knight/Idle (10).png" src="/examples/stress-test/assets/knight/Idle (10).png"}
+::file{path="assets/knight/Run (1).png" src="/examples/stress-test/assets/knight/Run (1).png"}
+::file{path="assets/knight/Run (2).png" src="/examples/stress-test/assets/knight/Run (2).png"}
+::file{path="assets/knight/Run (3).png" src="/examples/stress-test/assets/knight/Run (3).png"}
+::file{path="assets/knight/Run (4).png" src="/examples/stress-test/assets/knight/Run (4).png"}
+::file{path="assets/knight/Run (5).png" src="/examples/stress-test/assets/knight/Run (5).png"}
+::file{path="assets/knight/Run (6).png" src="/examples/stress-test/assets/knight/Run (6).png"}
+::file{path="assets/knight/Run (7).png" src="/examples/stress-test/assets/knight/Run (7).png"}
+::file{path="assets/knight/Run (8).png" src="/examples/stress-test/assets/knight/Run (8).png"}
+::file{path="assets/knight/Run (9).png" src="/examples/stress-test/assets/knight/Run (9).png"}
+::file{path="assets/knight/Run (10).png" src="/examples/stress-test/assets/knight/Run (10).png"}
+::file{path="assets/knight/Walk (1).png" src="/examples/stress-test/assets/knight/Walk (1).png"}
+::file{path="assets/knight/Walk (2).png" src="/examples/stress-test/assets/knight/Walk (2).png"}
+::file{path="assets/knight/Walk (3).png" src="/examples/stress-test/assets/knight/Walk (3).png"}
+::file{path="assets/knight/Walk (4).png" src="/examples/stress-test/assets/knight/Walk (4).png"}
+::file{path="assets/knight/Walk (5).png" src="/examples/stress-test/assets/knight/Walk (5).png"}
+::file{path="assets/knight/Walk (6).png" src="/examples/stress-test/assets/knight/Walk (6).png"}
+::file{path="assets/knight/Walk (7).png" src="/examples/stress-test/assets/knight/Walk (7).png"}
+::file{path="assets/knight/Walk (8).png" src="/examples/stress-test/assets/knight/Walk (8).png"}
+::file{path="assets/knight/Walk (9).png" src="/examples/stress-test/assets/knight/Walk (9).png"}
+::file{path="assets/knight/Walk (10).png" src="/examples/stress-test/assets/knight/Walk (10).png"}
+::file{path="assets/ninja/Idle (1).png" src="/examples/stress-test/assets/ninja/Idle (1).png"}
+::file{path="assets/ninja/Idle (2).png" src="/examples/stress-test/assets/ninja/Idle (2).png"}
+::file{path="assets/ninja/Idle (3).png" src="/examples/stress-test/assets/ninja/Idle (3).png"}
+::file{path="assets/ninja/Idle (4).png" src="/examples/stress-test/assets/ninja/Idle (4).png"}
+::file{path="assets/ninja/Idle (5).png" src="/examples/stress-test/assets/ninja/Idle (5).png"}
+::file{path="assets/ninja/Idle (6).png" src="/examples/stress-test/assets/ninja/Idle (6).png"}
+::file{path="assets/ninja/Idle (7).png" src="/examples/stress-test/assets/ninja/Idle (7).png"}
+::file{path="assets/ninja/Idle (8).png" src="/examples/stress-test/assets/ninja/Idle (8).png"}
+::file{path="assets/ninja/Idle (9).png" src="/examples/stress-test/assets/ninja/Idle (9).png"}
+::file{path="assets/ninja/Idle (10).png" src="/examples/stress-test/assets/ninja/Idle (10).png"}
+::file{path="assets/ninja/Run (1).png" src="/examples/stress-test/assets/ninja/Run (1).png"}
+::file{path="assets/ninja/Run (2).png" src="/examples/stress-test/assets/ninja/Run (2).png"}
+::file{path="assets/ninja/Run (3).png" src="/examples/stress-test/assets/ninja/Run (3).png"}
+::file{path="assets/ninja/Run (4).png" src="/examples/stress-test/assets/ninja/Run (4).png"}
+::file{path="assets/ninja/Run (5).png" src="/examples/stress-test/assets/ninja/Run (5).png"}
+::file{path="assets/ninja/Run (6).png" src="/examples/stress-test/assets/ninja/Run (6).png"}
+::file{path="assets/ninja/Run (7).png" src="/examples/stress-test/assets/ninja/Run (7).png"}
+::file{path="assets/ninja/Run (8).png" src="/examples/stress-test/assets/ninja/Run (8).png"}
+::file{path="assets/ninja/Run (9).png" src="/examples/stress-test/assets/ninja/Run (9).png"}
+::file{path="assets/ninja/Run (10).png" src="/examples/stress-test/assets/ninja/Run (10).png"}
+::file{path="assets/ninja/Walk (1).png" src="/examples/stress-test/assets/ninja/Walk (1).png"}
+::file{path="assets/ninja/Walk (2).png" src="/examples/stress-test/assets/ninja/Walk (2).png"}
+::file{path="assets/ninja/Walk (3).png" src="/examples/stress-test/assets/ninja/Walk (3).png"}
+::file{path="assets/ninja/Walk (4).png" src="/examples/stress-test/assets/ninja/Walk (4).png"}
+::file{path="assets/ninja/Walk (5).png" src="/examples/stress-test/assets/ninja/Walk (5).png"}
+::file{path="assets/ninja/Walk (6).png" src="/examples/stress-test/assets/ninja/Walk (6).png"}
+::file{path="assets/ninja/Walk (7).png" src="/examples/stress-test/assets/ninja/Walk (7).png"}
+::file{path="assets/ninja/Walk (8).png" src="/examples/stress-test/assets/ninja/Walk (8).png"}
+::file{path="assets/ninja/Walk (9).png" src="/examples/stress-test/assets/ninja/Walk (9).png"}
+::file{path="assets/ninja/Walk (10).png" src="/examples/stress-test/assets/ninja/Walk (10).png"}
+::file{path="assets/outback.png" src="/examples/stress-test/assets/outback.png"}
 
 ```java StressTest.java
+import org.openpatch.scratch.*;
 
 public class StressTest extends Stage {
 
@@ -152,6 +153,7 @@ public class StressTest extends Stage {
 ```
 
 ```java Figure.java
+import org.openpatch.scratch.*;
 
 public class Figure extends Sprite {
   public FigureState state;
@@ -210,7 +212,6 @@ public class Figure extends Sprite {
 ```
 
 ```java Dino.java
-
 public class Dino extends Figure {
   public Dino() {
     super("assets/dino/", 10, 8, 10);
@@ -222,7 +223,6 @@ public class Dino extends Figure {
 ```
 
 ```java Knight.java
-
 public class Knight extends Figure {
   public Knight() {
     super("assets/knight/", 10, 10, 10);
@@ -234,7 +234,6 @@ public class Knight extends Figure {
 ```
 
 ```java Ninja.java
-
 public class Ninja extends Figure {
 
   public Ninja() {
@@ -247,7 +246,6 @@ public class Ninja extends Figure {
 ```
 
 ```java FigureState.java
-
 public enum FigureState {
   IDLE,
   RUN,
@@ -258,9 +256,9 @@ public enum FigureState {
 :::
 
 To run it on your own computer, copy the folder `assets` of the
-[source code](https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/stressTest) next to the program.
+[source code](https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/stressTest) next to the program.
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/stressTest
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/stressTest
 

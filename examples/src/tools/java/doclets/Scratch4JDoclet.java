@@ -450,7 +450,7 @@ public class Scratch4JDoclet implements Doclet {
         json.put("constructor", constructorList);
 
         // Examples - support multiple examples
-        json.put("examples", buildExamples(customTags));
+        json.put("examples", buildExamples(customTags, isDesktopOnly(classElement, env)));
 
         // --- Add public static fields under "fields" ---
         List<Map<String, Object>> fields = new ArrayList<>();
@@ -597,7 +597,7 @@ public class Scratch4JDoclet implements Doclet {
         json.put("returns", simplifyType(returnType));
 
         // Examples - support multiple examples
-        json.put("examples", buildExamples(customTags));
+        json.put("examples", buildExamples(customTags, isDesktopOnly(primaryMethod, env)));
 
         // Collect parameters from ALL overloaded methods
         Map<String, Map<String, String>> allParameters = new LinkedHashMap<>();
@@ -669,7 +669,7 @@ public class Scratch4JDoclet implements Doclet {
         return api;
     }
 
-    private List<Map<String, Object>> buildExamples(Map<String, String> customTags) {
+    private List<Map<String, Object>> buildExamples(Map<String, String> customTags, boolean desktopOnly) {
         List<Map<String, Object>> examples = new ArrayList<>();
 
         // Look for example.N.preview, example.N.folder, example.N.files tags
@@ -729,11 +729,10 @@ public class Scratch4JDoclet implements Doclet {
                     }
                     example.put("files", files);
 
-                    // The same example, rewritten as a program the Online IDE can
+                    // The same example, rewritten as a program Codebude can
                     // run, so the docs can show it running instead of a recording.
-                    // "false" turns it off for the handful of examples that use
-                    // something only a desktop program has.
-                    if (!"false".equals(exampleData.get("online"))) {
+                    // Not for a page about something only a desktop program has.
+                    if (!desktopOnly) {
                         String online =
                                 OnlineExample.of(example.get("folder").toString(), sources);
                         if (online != null) {

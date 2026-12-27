@@ -38,9 +38,10 @@ Scratch.
 Each stage is a class of its own. `setStage` switches to another one at once.
 `transitionToStage` fades or slides over:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Game.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -98,9 +99,10 @@ that belong to the whole level: a countdown, spawning enemies, the score.
 A level can be larger than the window. The camera decides which part you see.
 Use the arrow keys:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Space.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

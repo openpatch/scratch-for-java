@@ -13,9 +13,10 @@ In Java every kind of sprite gets its own class.
 This class describes a bunny. The constructor runs once, when a bunny is made.
 `run()` runs again and again, about 60 times a second.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Meadow.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -71,9 +72,10 @@ top. As in Scratch, y grows upwards.
 
 A sprite can have many costumes. Give each one a name, then switch by name:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Jumper.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -134,9 +136,10 @@ An animation is a list of costumes that change by themselves. Built-in
 pictures that belong together are numbered, like `alienGreen_walk1` and
 `alienGreen_walk2`. `%d` stands for the number:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Walker.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -180,9 +183,10 @@ class Walker extends Sprite {
 
 Move the mouse over the stage:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Ship.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -252,9 +256,10 @@ Clones work too, see [Clones](/coming-from-scratch/differences#clones).
 
 The stage knows every sprite on it. Ask it with a class:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Pond.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -343,9 +348,10 @@ sprites should react and the sender does not care who.
 
 The first two in one program. Move the bunny with the mouse:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Garden.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

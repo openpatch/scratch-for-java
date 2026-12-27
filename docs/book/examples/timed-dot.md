@@ -14,9 +14,10 @@ Two timers drawing at different rates, and a third on the stage that wipes
 everything every 2.4 seconds.
 
 <!-- demo: timedDot -->
-:::onlineide{height="460px" libraries="scratch"}
+:::codebude{height="460px"}
 
 ```java TimedDot.java
+import org.openpatch.scratch.*;
 
 public class TimedDot extends Stage {
 
@@ -74,4 +75,4 @@ class DotSprite extends Sprite {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/timedDot
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/timedDot

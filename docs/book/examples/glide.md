@@ -29,9 +29,10 @@ Hold the mouse down anywhere and the alien glides to it over one second. The
 coin needs nobody: it patrols between the two corners on its own.
 
 <!-- demo: glide -->
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java Glide.java
+import org.openpatch.scratch.*;
 
 /**
  * Sprites sliding to a new place with glide(), instead of jumping there.
@@ -110,4 +111,4 @@ class Patroller extends Sprite {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/glide
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/glide

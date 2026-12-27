@@ -1,6 +1,6 @@
 ---
 name: Bildschirmfotos und GIFs
-translationOf: 716f3a02d0
+translationOf: d1b83b3659
 ---
 
 # Bildschirmfotos und GIFs
@@ -10,12 +10,14 @@ Bewegung als kurze Animation aufnehmen. Beide Aufnahmen zeigen nur die Bühne.
 
 ## Ein Bild mit S speichern
 
-Drücke **▶**, klicke auf die Bühne und warte, bis der Hase am Rand ist.
+Drücke **Starten**, klicke auf die Bühne und warte, bis der Hase am Rand ist.
 Drücke **S**. Wo ist der Hase auf dem Bild?
 
-:::onlineide{height="460px" libraries="scratch"}
+:::codebude{height="460px"}
 
 ```java Photo.java
+import org.openpatch.scratch.*;
+
 void main() {
   Window window = new Window(480, 360);
   window.setStage(new PhotoStage());
@@ -50,7 +52,7 @@ class PhotoStage extends Stage {
 Bild in der Größe der Bühne, hier 480 × 360 Pixel. Auch Texte und Menüs
 sind zu sehen.
 
-- **Im Online-Editor** findest du `bunny.png` in den Downloads des Browsers.
+- **Im Browser** findest du `bunny.png` in den Downloads des Browsers.
   Auf einer aus Studio exportierten Webseite gibt es diese Funktion nicht.
 - **In Studio oder VS Code** entsteht im Startordner des Spiels der Ordner
   `pictures`. Ein weiteres Foto ersetzt dort `bunny.png`. Benenne die Datei

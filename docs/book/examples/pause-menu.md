@@ -26,9 +26,14 @@ The game uses three things that make a game feel finished; the page
   with keyboard, mouse and controller, and music that loops on its own.
 
 <!-- demo: pauseMenu -->
-:::onlineide{height="640px" libraries="scratch"}
+:::codebude{height="640px"}
 
 ```java GemHunt.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Window;
+import org.openpatch.scratch.actions.Actions;
+import org.openpatch.scratch.gamepad.GamepadAxis;
+import org.openpatch.scratch.gamepad.GamepadButton;
 
 /** The controls first, then the window: keyboard and controller do the same. */
 public class GemHunt {
@@ -60,6 +65,11 @@ public class GemHunt {
 ```
 
 ```java GemStage.java
+import org.openpatch.scratch.Sprite;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Text;
+import org.openpatch.scratch.actions.ActionListener;
+import org.openpatch.scratch.actions.Actions;
 
 /** Collect gems; the menu action pauses the hunt under a menu. */
 public class GemStage extends Stage implements ActionListener {
@@ -129,6 +139,15 @@ public class GemStage extends Stage implements ActionListener {
 ```
 
 ```java GemMenu.java
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Text;
+import org.openpatch.scratch.Window;
+import org.openpatch.scratch.actions.ActionListener;
+import org.openpatch.scratch.actions.Actions;
+import org.openpatch.scratch.ui.Button;
+import org.openpatch.scratch.ui.Choice;
+import org.openpatch.scratch.ui.Slider;
+import org.openpatch.scratch.ui.Widget;
 
 /**
  * The pause menu: arrow keys, a controller or the mouse choose, Enter, Space or

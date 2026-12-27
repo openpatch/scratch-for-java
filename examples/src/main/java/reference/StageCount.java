@@ -7,6 +7,10 @@ public class StageCount {
     class Coin extends Sprite {
       public Coin() {
         this.addCostume("coin", "coinGold");
+      }
+
+      // It needs a stage to know where it can go.
+      public void whenAddedToStage() {
         this.goToRandomPosition();
       }
     }

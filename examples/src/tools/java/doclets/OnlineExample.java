@@ -1,24 +1,27 @@
 package doclets;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Rewrites a reference example into a program the Online IDE can run, so that
+ * Rewrites a reference example into a program Codebude can run, so that
  * the documentation can embed the example itself rather than a recording of it.
  *
  * <p>
- * The examples under {@code src/examples/java/reference} are ordinary desktop
- * programs. The Online IDE has no packages and no imports - every class is in
- * scope - and the program itself is a {@code void main()} beside the classes,
- * the Java 25 form, which is also what a reader can copy into a file and run.
- * Two shapes of example have to be turned into that:
+ * The examples under {@code examples/src/main/java/reference} are ordinary desktop
+ * programs. The interactive one is a {@code void main()} beside the classes, the
+ * Java 25 form, with the imports it needs on top: that is what a reader can copy
+ * into a file and run, and an IDE in the browser that runs standard Java needs
+ * them as well. Two shapes of example have to be turned into that:
  *
  * <ul>
  * <li>A single file whose class extends nothing is a wrapper: it exists only to
@@ -41,8 +44,8 @@ import java.util.regex.Pattern;
  * Nothing here parses Java. The examples all share these two shapes, and a
  * transformation that only understands them fails loudly - by producing
  * something that does not compile - rather than quietly producing a program that
- * does the wrong thing. {@code DocumentationSnippetsTest} compiles what comes
- * out of it.
+ * does the wrong thing. {@code OnlineExampleTest} compiles what comes out of it
+ * and starts it.
  */
 final class OnlineExample {
 
@@ -68,11 +71,16 @@ final class OnlineExample {
     }
 
     /**
-     * Lines the Online IDE has no use for. It has no packages and no imports -
-     * every class is already in scope.
+     * Lines that do not stay where they are: the program is in no package, and
+     * the imports of all its files go on top of it, see {@link #imports}.
      */
     private static final Pattern SCAFFOLDING = Pattern.compile(
             "^\\s*(?:package\\b|import\\b).*");
+
+    private static final Pattern IMPORT = Pattern.compile(
+            "^\\s*import\\s+((?:static\\s+)?[\\w.]+?)\\.(\\w+|\\*)\\s*;", Pattern.MULTILINE);
+
+    private static final String LIBRARY = "org.openpatch.scratch";
 
     private static final Pattern WINDOW_SIZE = Pattern.compile(
             "^\\s*super\\(\\s*(\\d+\\s*,\\s*\\d+)\\s*\\)\\s*;");
@@ -87,20 +95,18 @@ final class OnlineExample {
     /** A file under {@code reference/assets} that an example loads by path. */
     private static final Pattern ASSET = Pattern.compile("\"(assets/[^\"]+)\"");
 
-    /**
-     * Shader sources are text the Online IDE reads from a file of the project,
-     * so an example can bring them along. Other assets - a Tiled map, a cursor
-     * image - belong to things only a desktop program has.
-     */
-    private static final Pattern SHADER = Pattern.compile(".*\\.(?:frag|vert|glsl)");
+    /** The number in the path of a font made of pictures: {@code assets/font/%03d.png}. */
+    private static final Pattern NUMBER = Pattern.compile("%0?\\d*d");
+
+    /** A picture a Tiled map draws, by a path that starts at the map. */
+    private static final Pattern MAP_IMAGE = Pattern.compile("<image\\s[^>]*source=\"([^\"]+)\"");
 
     /** Where the files an example brings along are served from. */
     private static final Path PUBLIC = REFERENCE.resolve("../../../../../docs/public/reference").normalize();
 
     /**
-     * The example as one Online IDE program, or {@code null} when it cannot be
-     * expressed as one - a Tiled map or a mouse cursor needs files the browser
-     * has no way to reach. Shader files it can: see {@link #files}.
+     * The example as one program, or {@code null} when it cannot be expressed as
+     * one. The files it loads come along: see {@link #files}.
      */
     static String of(String folder, List<String> fileNames) {
         if (fileNames.isEmpty()) {
@@ -112,16 +118,8 @@ final class OnlineExample {
             return null; // no source, no interactive example
         }
         for (String source : sources) {
-            // Desktop examples remain downloadable Java programs. Their APIs
-            // need not have declarations in the browser compiler.
             if (source.contains("@example.online false")) {
                 return null;
-            }
-            Matcher asset = ASSET.matcher(source);
-            while (asset.find()) {
-                if (!SHADER.matcher(asset.group(1)).matches()) {
-                    return null; // needs a file the browser cannot load
-                }
             }
         }
 
@@ -165,14 +163,44 @@ final class OnlineExample {
         for (String type : types) {
             out.append("\n").append(type).append("\n");
         }
-        return out.toString().strip() + "\n";
+        String program = out.toString().strip() + "\n";
+        return imports(sources, program) + program;
+    }
+
+    /**
+     * The import lines on top of the program, with an empty line behind them.
+     * Its files import what they use; of that stays what is still used after the
+     * recording is gone. The library's own package is imported as a whole, the
+     * way the tutorials do it.
+     */
+    private static String imports(List<String> sources, String program) {
+        var names = new TreeMap<String, TreeSet<String>>();
+        for (String source : sources) {
+            Matcher line = IMPORT.matcher(source);
+            while (line.find()) {
+                if (!line.group().endsWith("// @ignore") && !line.group(1).equals(LIBRARY + ".recorder")) {
+                    names.computeIfAbsent(line.group(1), p -> new TreeSet<>()).add(line.group(2));
+                }
+            }
+        }
+        names.put(LIBRARY, new TreeSet<>(List.of("*")));
+        var out = new StringBuilder();
+        names.forEach((from, classes) -> {
+            for (String name : classes.contains("*") ? List.of("*") : classes) {
+                if (name.equals("*") || Pattern.compile("\\b" + name + "\\b").matcher(program).find()) {
+                    out.append("import ").append(from).append(".").append(name).append(";\n");
+                }
+            }
+        });
+        return out.append("\n").toString();
     }
 
     /**
      * The files under {@code reference/assets} the example loads, as the paths
-     * it loads them by - {@code assets/waves.frag}. The page hands them to the
-     * Online IDE with an {@code @file} line each, from where {@link #publish}
-     * put them.
+     * it loads them by - {@code assets/waves.frag}. The page hands them to
+     * Codebude with an {@code @file} line each, from where {@link #publish}
+     * put them. A Tiled map brings the pictures of its tiles, and a path with a
+     * number in it all the files it can stand for.
      */
     static List<String> files(String folder, List<String> fileNames) {
         List<String> sources = read(folder, fileNames);
@@ -183,12 +211,37 @@ final class OnlineExample {
         for (String source : sources) {
             Matcher asset = ASSET.matcher(source);
             while (asset.find()) {
-                if (!files.contains(asset.group(1))) {
-                    files.add(asset.group(1));
+                for (String file : filesBehind(asset.group(1))) {
+                    if (!files.contains(file)) {
+                        files.add(file);
+                    }
                 }
             }
         }
         return files;
+    }
+
+    private static List<String> filesBehind(String path) {
+        try {
+            if (NUMBER.matcher(path).find()) {
+                Path pattern = Path.of(path);
+                String name = NUMBER.matcher(pattern.getFileName().toString()).replaceAll("\\\\d+");
+                try (var list = Files.list(REFERENCE.resolve(pattern.getParent()))) {
+                    return list.map(file -> file.getFileName().toString()).filter(file -> file.matches(name)).sorted()
+                            .map(file -> path.substring(0, path.lastIndexOf('/') + 1) + file).toList();
+                }
+            }
+            var files = new ArrayList<>(List.of(path));
+            if (path.endsWith(".tmx")) {
+                Matcher image = MAP_IMAGE.matcher(Files.readString(REFERENCE.resolve(path)));
+                while (image.find()) {
+                    files.add(path.substring(0, path.lastIndexOf('/') + 1) + image.group(1));
+                }
+            }
+            return files;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** Copies the files an example brings along to where its page loads them. */
@@ -342,8 +395,14 @@ final class OnlineExample {
         }
     }
 
+    /**
+     * A class beside the main needs no modifiers, unless it is {@code static}:
+     * then the library makes its objects, as {@code spawn} and {@code load} do,
+     * and to save an object its class has to be public as well.
+     */
     private static String stripModifiers(String line) {
-        return line.replaceFirst("^(\\s*)(?:(?:public|private|protected|static|final)\\s+)+", "$1");
+        return line.matches("\\s*(?:\\w+\\s+)?static\\s.*") ? line
+                : line.replaceFirst("^(\\s*)(?:(?:public|private|protected|final)\\s+)+", "$1");
     }
 
     private static String dedent(String line, int levels) {

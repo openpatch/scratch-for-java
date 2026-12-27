@@ -1,0 +1,20 @@
+name: Check generated files
+description: Require current release catalogs and the same clone lifecycle in a real window
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Regenerate Javadoc metadata
+      shell: bash
+      run: ./scripts/reference-docs.sh
+    - name: Require current catalogs
+      shell: bash
+      run: python3 scripts/release-catalogs.py --check
+    - name: Match the lifecycle in a window
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y xvfb libgl1-mesa-dri
+        bash scripts/lifecycle-parity.sh

@@ -15,12 +15,13 @@ that came closest to the target have the most children, and the swarm learns to
 find it. Hold the mouse down to move the target.
 
 <!-- demo: smartRocket -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="assets/rocket.png" src="/examples/smart-rocket/assets/rocket.png"
-@file dest="assets/target.png" src="/examples/smart-rocket/assets/target.png"
+::file{path="assets/rocket.png" src="/examples/smart-rocket/assets/rocket.png"}
+::file{path="assets/target.png" src="/examples/smart-rocket/assets/target.png"}
 
 ```java SmartRocket.java
+import org.openpatch.scratch.*;
 
 public class SmartRocket extends Window {
   public SmartRocket() {
@@ -40,6 +41,7 @@ public class SmartRocket extends Window {
 ```
 
 ```java Level.java
+import org.openpatch.scratch.*;
 
 public class Level extends Stage {
 
@@ -106,6 +108,7 @@ public class Level extends Stage {
 ```
 
 ```java Ziel.java
+import org.openpatch.scratch.*;
 
 public class Ziel extends Sprite {
 
@@ -119,6 +122,7 @@ public class Ziel extends Sprite {
 ```
 
 ```java Population.java
+import org.openpatch.scratch.*;
 
 public class Population {
   private double mutationsrate;
@@ -220,6 +224,7 @@ public class Population {
 ```
 
 ```java Rocket.java
+import org.openpatch.scratch.*;
 
 public class Rocket extends Sprite {
   private Vector2 geschwindigkeit;
@@ -270,6 +275,7 @@ public class Rocket extends Sprite {
 ```
 
 ```java DNA.java
+import org.openpatch.scratch.*;
 
 public class DNA {
   private Vector2[] gene;
@@ -323,8 +329,8 @@ public class DNA {
 :::
 
 To run it on your own computer, copy the folder `assets` of the
-[source code](https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/smartRocket) next to the program.
+[source code](https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/smartRocket) next to the program.
 
 ## Source Code
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/smartRocket
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/smartRocket

@@ -44,9 +44,10 @@
   ],
   "elements": {
     "bookmarks": false,
-    "onlineide": {
+    "codebude": {
       "bookmarks": false,
-      "cdn": false
+      "cdn": false,
+      "files": "open"
     }
   },
   "license": "CC-BY-NC-SA",

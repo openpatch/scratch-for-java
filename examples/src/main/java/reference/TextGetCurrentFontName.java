@@ -11,8 +11,8 @@ public class TextGetCurrentFontName {
     myText.setTextSize(32);
     myStage.add(myText);
 
-    myText.addFont("serif", "serif");
-    myText.switchFont("serif");
+    myText.addFont("pixel", "Jersey10-Regular.ttf");
+    myText.switchFont("pixel");
     System.out.println("The text is written in " + myText.getCurrentFontName() + ".");
   }
 

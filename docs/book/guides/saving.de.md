@@ -1,6 +1,6 @@
 ---
 name: Speichern
-translationOf: fc3a5dbe5f
+translationOf: f9399ef713
 ---
 
 # Speichern
@@ -12,7 +12,7 @@ du sie.
 ## Einen Rekord speichern
 
 Sammle mit den Pfeiltasten drei Münzen. Stoppe das Spiel und drücke wieder
-**▶**. Die Punkte starten bei 0. Der Rekord bleibt bei mindestens 3.
+**Starten**. Die Punkte starten bei 0. Der Rekord bleibt bei mindestens 3.
 
 Öffne im Beispiel die Datei **Progress.java**. Dort steht nur das, was das
 Spiel behalten soll. Java setzt `highScore` anfangs auf 0. Damit `SaveData`
@@ -20,9 +20,12 @@ die Daten lesen und schreiben kann, sind die Klasse und das Attribut `public`.
 Lass die Klasse in ihrer eigenen Datei. Ohne eigenen Konstruktor kann Java
 automatisch ein leeres `Progress`-Objekt anlegen.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java HighScore.java
+import java.io.IOException;
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.save.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -120,15 +123,7 @@ den alten Spielstand davor, beim nächsten Punkt überschrieben zu werden.
 
 ### In VS Code
 
-Kopiere mit Java 25 beide Dateien in denselben Ordner. Ergänze ganz oben in
-`HighScore.java` diese drei Zeilen. Der [Online-Editor](/install) kennt die
-Klassen schon.
-
-```java
-import org.openpatch.scratch.*;
-import org.openpatch.scratch.save.SaveData;
-import java.io.IOException;
-```
+Kopiere mit Java 25 beide Dateien in denselben Ordner.
 
 ## Wo die Spielstände liegen
 
@@ -142,7 +137,7 @@ System.out.println(this.saves.getLocation());
   Sammle eine Münze, beende das Spiel und öffne die Datei im Texteditor.
   Findest du den Rekord? Benenne zum Zurücksetzen deine Datei in
   `main-backup.json` um. Beim nächsten Start ist der Speicherplatz leer.
-- **Im Online-Editor** siehst du die Kennung im Browserspeicher. Nimm für
+- **Im Browser** liegen die Spielstände im Speicher des Browsers für diese Seite. Nimm für
   eine neue Runde mit eigenem Rekord einen anderen Speicherplatz, etwa
   `"gruppe2"` statt `"main"`. Wechsle zurück, um den alten Rekord zu sehen.
 
@@ -157,9 +152,6 @@ gibt es eine eigene Methode, siehe
 
 ## Eigene Datendateien lesen
 
-In Studio und VS Code brauchst du `import org.openpatch.scratch.save.File;`.
-Im Online-Editor funktioniert dieses Beispiel nicht.
-
 `File.load` liest eine JSON-Datei deines Projekts in ein Objekt, zum Beispiel
 eine Liste von Leveln oder Quizfragen:
 
@@ -167,8 +159,8 @@ eine Liste von Leveln oder Quizfragen:
 Quiz quiz = File.load("assets/quiz.json", Quiz.class);
 ```
 
-`File.save("results.json", quiz)` schreibt eine. Nimm das für Dateien, die du
-selbst anlegst. Für den Spielstand eines Spielers nimm `SaveData`.
+`File.save("results.json", quiz)` schreibt eine. Im Browser ist die Datei weg, wenn
+du die Seite verlässt. Nimm Studio oder VS Code für Dateien, die du behalten willst. Für den Spielstand eines Spielers nimm `SaveData`.
 
 ## Weiter
 

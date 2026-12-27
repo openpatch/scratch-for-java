@@ -7,7 +7,7 @@ navigation: page
 # Live Examples
 
 Finished projects to play with, read and take apart. Almost all of them run right
-here in the browser: open one, press ▶, then change something and see what
+here in the browser: open one, press **Run**, then change something and see what
 happens. Each page has the whole source code.
 
 [Beginner](#beginner) · [Advanced](#advanced) · [Expert](#expert)

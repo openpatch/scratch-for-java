@@ -1,6 +1,6 @@
 ---
 name: Effekte
-translationOf: 4942beb98e
+translationOf: 40a9ee4ef2
 ---
 
 # Effekte
@@ -13,9 +13,10 @@ wütenden Gegner.
 
 Bewege die Maus über die Bühne nach links und rechts:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Ghosts.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -82,11 +83,12 @@ void main(void) {
 `uv` ist die Stelle im Kostüm, von 0 bis 1. `costume` ist sein Bild. `color`
 ist, was aus dem Pixel wird. `pixels` ist ein Wert, den dein Java-Code setzt:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
-@file dest="pixelate.frag" src="/examples/shader/pixelate.frag"
+::file{path="pixelate.frag" src="/examples/shader/pixelate.frag"}
 
 ```java Blocks.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

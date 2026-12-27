@@ -16,7 +16,7 @@ import java.util.function.Supplier;
  * Public fields, including inherited fields, primitives, strings, enums, arrays
  * and nested data classes, form the portable save format. Static and transient
  * fields are excluded. Avoid getters, setters, library objects and object cycles
- * in data intended to move between the desktop and browser implementations.
+ * in data intended to move between versions of a game.
  *
  * Saves live under the operating-system user's data folder, independently of the
  * game installation. Keep the game ID unchanged across releases. Call save at
@@ -26,9 +26,9 @@ import java.util.function.Supplier;
  *
  * <p>On Windows, files live in LOCALAPPDATA; on macOS in Library/Application
  * Support; on Linux in XDG_DATA_HOME or .local/share. Each game has a separate
- * saves directory. The browser implementation uses IndexedDB, scoped to the
- * hosting origin and browser profile, with a separate record per game and slot.
- * Browser storage can be cleared by the user or evicted by the browser.
+ * saves directory. In Codebude, the IDE in the browser, a save is a file in the
+ * project's folder saves; a game exported for the web keeps it in the browser's
+ * storage, which players can clear.
  *
  * <pre>{@code
  * SaveData<Progress> saves = new SaveData<>("org.example.game", "slot1", Progress.class);
@@ -46,7 +46,7 @@ public final class SaveData<T> {
   private final Class<T> type;
 
   /**
-   * Selects a game's save slot without creating a file or opening a database.
+   * Selects a game's save slot without creating a file.
    *
    * @param gameId a stable identifier, for example org.openpatch.coincatcher
    * @param slot a slot name, for example slot1, slot2 or slot3
@@ -74,18 +74,16 @@ public final class SaveData<T> {
   }
 
   /**
-   * Returns the absolute save file path for desktop tools and Steam Auto-Cloud.
+   * Returns the absolute save file path, for example for Steam Auto-Cloud.
    *
-   * @return the desktop file path
-   * @desktop-only
+   * @return the path of the file
    */
   public Path path() {
     return path;
   }
 
   /**
-   * Returns the save's location for diagnostics. On desktop this is a file path;
-   * in the browser it identifies an IndexedDB record rather than a file.
+   * Returns the save's location for diagnostics: the path of its file.
    *
    * @return a description of the save location
    */
@@ -129,7 +127,6 @@ public final class SaveData<T> {
    * not support atomic replacement, saving fails rather than falling back
    * to an unsafe overwrite. Atomic rename is not a backup or an assurance
    * against every possible storage failure.
-   * In the browser, the method waits until the IndexedDB transaction commits.
    *
    * @param data the progress to save; must not be null
    * @throws IOException if serialization or writing fails

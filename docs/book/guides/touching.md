@@ -12,9 +12,10 @@ and an enemy, a ball and the edge.
 
 Ask with the class of the other sprite. Use the arrow keys to collect the gems:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Collect.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -26,8 +27,8 @@ class Field extends Stage {
     this.setColor(30, 60, 40);
     for (int i = 0; i < 5; i++) {
       Gem gem = new Gem();
-      gem.goToRandomPosition();
       this.add(gem);
+      gem.goToRandomPosition();
     }
     this.add(new Collector());
   }
@@ -96,9 +97,10 @@ visible pixels of its costume. Hidden sprites touch nothing.
 Turn on **debug mode** to see the hitboxes. Press F12, or call
 `Window.getInstance().setDebug(true)`. Try it here:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Boxes.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

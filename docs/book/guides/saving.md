@@ -10,7 +10,7 @@ player's settings for next time, save them.
 
 ## Keep a high score
 
-Collect three coins with the arrow keys. Stop the game and press **▶** again.
+Collect three coins with the arrow keys. Stop the game and press **Run** again.
 The score starts at 0. The best score stays at 3 or higher.
 
 Open **Progress.java** in the example. It holds just the value the game should
@@ -19,9 +19,12 @@ remember. Java starts `highScore` at 0. Both the class and its field are
 own file. With no constructor of your own, Java supplies one that takes no
 arguments.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java HighScore.java
+import java.io.IOException;
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.save.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -118,15 +121,7 @@ next point from overwriting the old save.
 
 ### In VS Code
 
-With Java 25, copy both files into the same folder. Add these three lines at
-the top of `HighScore.java`. The [online editor](/install) already knows
-these classes.
-
-```java
-import org.openpatch.scratch.*;
-import org.openpatch.scratch.save.SaveData;
-import java.io.IOException;
-```
+With Java 25, copy both files into the same folder.
 
 ## Where the saves are
 
@@ -140,7 +135,7 @@ System.out.println(this.saves.getLocation());
   folder. Collect a coin, close the game and open the file in a text editor.
   Can you find your best score? To reset it, rename your file to
   `main-backup.json`. The slot will be empty next time you play.
-- **The online editor** shows an identifier in browser storage. To start with
+- **In the browser** the saves are in the browser’s storage for this site. To start with
   a fresh high score, change the slot from `"main"` to `"group2"`. Switch
   back to see the old record.
 
@@ -153,9 +148,6 @@ own and a slot like `"settings"`. Chosen keys have their own method, see
 
 ## Reading your own data files
 
-Use Studio or VS Code with `import org.openpatch.scratch.save.File;`.
-This example requires desktop file access.
-
 `File.load` reads a JSON file of your project into an object, for example a
 list of levels or questions:
 
@@ -163,8 +155,8 @@ list of levels or questions:
 Quiz quiz = File.load("assets/quiz.json", Quiz.class);
 ```
 
-`File.save("results.json", quiz)` writes one. Use it for files you make
-yourself. For a player's progress, use `SaveData`.
+`File.save("results.json", quiz)` writes one. In the browser the file is gone when
+you leave the page, so use Studio or VS Code to make files you want to keep. For a player's progress, use `SaveData`.
 
 ## Next
 

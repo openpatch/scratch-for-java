@@ -95,6 +95,17 @@
 
     <build>
         <plugins>
+            <!-- OnlineExampleTest starts every example: without a sound -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <environmentVariables>
+                        <ALSOFT_DRIVERS>null</ALSOFT_DRIVERS>
+                        <ALSOFT_LOGLEVEL>0</ALSOFT_LOGLEVEL>
+                    </environmentVariables>
+                </configuration>
+            </plugin>
             <!-- the extension starter (templates/extension-starter) compiles and passes its tests
                  with every build, so it cannot rot; its services file is left out on purpose -->
             <plugin>

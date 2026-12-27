@@ -48,7 +48,7 @@ a stage, a sprite and `run()`.
 | [Maps with Tiled](/guides/tiled) | levels made in a map editor |
 
 :::alert{info}
-**How to use the boxes:** press **▶** to start a program. Click the stage
-before you press keys, so that it gets them. Change the code and press **▶**
+**How to use the boxes:** press **Run** to start a program. Click the stage
+before you press keys, so that it gets them. Change the code and press **Run**
 again. Your changes stay in this browser.
 :::

@@ -11,7 +11,7 @@ sound, so there are no external assets to copy. Collect coins with the arrow key
 Try saving different scores to all three slots, close the game or reload the
 browser page, and load each slot again. Saves use the stable game ID
 `org.openpatch.coinquest`. Desktop saves live in your user-data folder; browser
-saves live in IndexedDB for the site's origin and browser profile. They are
+saves live in the browser's storage for the site and browser profile. They are
 independent of project files and are not synchronized between computers.
 
 The game freezes movement while saving or loading. Failed loads retain the

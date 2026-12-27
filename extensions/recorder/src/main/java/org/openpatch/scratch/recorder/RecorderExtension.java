@@ -3,7 +3,11 @@ package org.openpatch.scratch.recorder;
 import org.openpatch.scratch.extension.Extension;
 import org.openpatch.scratch.extension.ExtensionContext;
 
-/** Registers the recorder extension; found through ServiceLoader, learners never see it. */
+/**
+ * Registers the recorder extension; found through ServiceLoader, learners never see it.
+ *
+ * @ignore-in-docs
+ */
 public final class RecorderExtension implements Extension {
 
   @Override

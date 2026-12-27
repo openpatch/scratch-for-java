@@ -16,9 +16,10 @@ There are two ways to ask for keys:
 - `whenKeyPressed(KeyCode key)` is called **once** per press. Use it for jumping,
   shooting, or opening a menu.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Keys.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -73,9 +74,10 @@ the editor to see them all.
 `whenMouseClicked(MouseCode button)` is called for a click anywhere on the stage.
 `button` is `MouseCode.LEFT` or `MouseCode.RIGHT`.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Catch.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -193,9 +195,12 @@ at once.
 An action gives a name to something the player does, like `"jump"`. You bind
 keys and controller buttons to it once. The game then only asks for the name:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Jumper.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.actions.*;
+import org.openpatch.scratch.gamepad.*;
 
 void main() {
   Actions.bind("left", KeyCode.LEFT, KeyCode.A);

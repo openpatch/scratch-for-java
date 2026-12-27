@@ -48,9 +48,10 @@ public class Basket extends Sprite {
 move left and right near the bottom of the stage. Coins come in the next step.
 If it stands still, click the stage first.
 
-:::onlineide{height="480px" libraries="scratch"}
+:::codebude{height="480px"}
 
 ```java CatcherCheck.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(600, 400);
@@ -189,9 +190,10 @@ Run it by right-clicking `CatchStage` and choosing `void main(String[] args)`.
 All three classes together, running here — click the stage and use the arrow
 keys:
 
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java CatchStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(600, 400);

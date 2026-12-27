@@ -27,9 +27,10 @@ Each call does one frame's work and then ends. Never write `while (true)` in
 A sprite cannot wait, because `run()` has to end every frame. Ask a timer
 instead whether enough time has passed. Every sprite and stage has one:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Blink.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -74,9 +75,10 @@ while the game is paused.
 at once. The next line does not wait. To do things one after another, remember
 which step you are at in a variable:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Steps.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -132,9 +134,10 @@ Java tells you when the name is wrong.
 `broadcast("start")` sends a message to the stage and every sprite on it. Their
 `whenIReceive` runs at once:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Party.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -184,9 +187,10 @@ directly, like `this.getStage()`, or a method of a sprite it keeps in a variable
 `ask` shows a box to type in. `isAsking()` is true until the player presses
 Enter, then `getAnswer()` has the text:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Hello.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

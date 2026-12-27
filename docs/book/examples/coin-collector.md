@@ -40,9 +40,13 @@ Click the stage so it takes the keyboard, then walk with the left and right
 arrow keys, jump with space, and collect all six coins.
 
 <!-- demo: coinCollector -->
-:::onlineide{height="640px" libraries="scratch"}
+:::codebude{height="640px"}
 
 ```java CoinCollector.java
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Text;
+import org.openpatch.scratch.TextAlign;
+import org.openpatch.scratch.Window;
 
 /**
  * A small game that only uses assets built into Scratch for Java.
@@ -122,6 +126,9 @@ public class CoinCollector extends Stage {
 ```
 
 ```java Player.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.RotationStyle;
+import org.openpatch.scratch.Sprite;
 
 /** The alien you steer with the arrow keys. */
 public class Player extends Sprite {
@@ -214,6 +221,7 @@ public class Player extends Sprite {
 ```
 
 ```java Ground.java
+import org.openpatch.scratch.Sprite;
 
 /** One grass tile of the ground. */
 public class Ground extends Sprite {
@@ -231,6 +239,7 @@ public class Ground extends Sprite {
 ```
 
 ```java Coin.java
+import org.openpatch.scratch.Sprite;
 
 /** A coin the player can pick up. It bobs up and down a little. */
 public class Coin extends Sprite {
@@ -259,4 +268,4 @@ public class Coin extends Sprite {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/coinCollector
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/coinCollector

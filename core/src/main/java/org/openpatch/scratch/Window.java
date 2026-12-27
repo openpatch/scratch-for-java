@@ -231,6 +231,7 @@ public class Window {
    *
    * @param extension the extension
    * @level expert
+   * @desktop-only
    */
   public static void use(Extension extension) {
     registered.add(extension);

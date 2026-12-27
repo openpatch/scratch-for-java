@@ -30,19 +30,20 @@ Press **A** for the next stage shader and **S** to take the stage shader off.
 the keys.
 
 <!-- demo: shader -->
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
-@file dest="blobby.frag" src="/examples/shader/blobby.frag"
-@file dest="cat.png" src="/examples/shader/cat.png"
-@file dest="glitch.frag" src="/examples/shader/glitch.frag"
-@file dest="halftone.frag" src="/examples/shader/halftone.frag"
-@file dest="light.frag" src="/examples/shader/light.frag"
-@file dest="light.png" src="/examples/shader/light.png"
-@file dest="neon.frag" src="/examples/shader/neon.frag"
-@file dest="pixel.frag" src="/examples/shader/pixel.frag"
-@file dest="pixelate.frag" src="/examples/shader/pixelate.frag"
+::file{path="blobby.frag" src="/examples/shader/blobby.frag"}
+::file{path="cat.png" src="/examples/shader/cat.png"}
+::file{path="glitch.frag" src="/examples/shader/glitch.frag"}
+::file{path="halftone.frag" src="/examples/shader/halftone.frag"}
+::file{path="light.frag" src="/examples/shader/light.frag"}
+::file{path="light.png" src="/examples/shader/light.png"}
+::file{path="neon.frag" src="/examples/shader/neon.frag"}
+::file{path="pixel.frag" src="/examples/shader/pixel.frag"}
+::file{path="pixelate.frag" src="/examples/shader/pixelate.frag"}
 
 ```java ShaderExample.java
+import org.openpatch.scratch.Window;
 
 public class ShaderExample extends Window {
   public ShaderExample() {
@@ -63,6 +64,8 @@ public class ShaderExample extends Window {
 ```
 
 ```java MyStage.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Stage;
 
 public class MyStage extends Stage {
 
@@ -134,6 +137,9 @@ public class MyStage extends Stage {
 ```
 
 ```java MySprite.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Operators;
+import org.openpatch.scratch.Sprite;
 
 public class MySprite extends Sprite {
   public MySprite() {
@@ -174,6 +180,7 @@ public class MySprite extends Sprite {
 ```
 
 ```java NormalSprite.java
+import org.openpatch.scratch.Sprite;
 
 public class NormalSprite extends Sprite {
   public NormalSprite() {
@@ -190,6 +197,7 @@ public class NormalSprite extends Sprite {
 ```
 
 ```java LightSprite.java
+import org.openpatch.scratch.Sprite;
 
 public class LightSprite extends Sprite {
   public LightSprite() {
@@ -204,4 +212,4 @@ public class LightSprite extends Sprite {
 
 ## Source Code
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/shader
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/shader

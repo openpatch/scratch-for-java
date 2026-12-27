@@ -17,7 +17,9 @@ public class StageWhenIReceive {
       }
     }
 
+    Window myWindow = new Window(600, 240);
     MyStage myStage = new MyStage();
+    myWindow.setStage(myStage);
     while (true) {
       myStage.broadcast("darker");
       myStage.waitSeconds(0.5);

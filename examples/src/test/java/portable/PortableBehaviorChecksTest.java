@@ -6,9 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.openpatch.scratch.internal.Game;
 
 /**
- * Runs the checks the online IDE runs unchanged (compatibility/checks, copied here by
- * scripts/release-catalogs.py). Sprites need a game in 7.0: a headless one, as the browser
- * runner has its own.
+ * Runs checks written the way a learner writes them, see course/behavior-checks.md. Sprites need
+ * a game: a headless one.
  */
 class PortableBehaviorChecksTest {
 

@@ -9,6 +9,8 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -16,40 +18,39 @@ import java.util.stream.Stream;
 
 /**
  * Fills the interactive examples on the pages under {@code docs/book/examples}
- * from the demos under {@code src/examples/java/demos}, so a demo is written once
+ * from the demos under {@code examples/src/main/java/demos}, so a demo is written once
  * and the page shows that demo rather than a copy of it that drifts.
  *
  * <p>
  * A page opts in with a comment naming its demo folder on the line above its
- * Online IDE block:
+ * Codebude block:
  *
  * <pre>
  * &lt;!-- demo: smartRocket --&gt;
- * :::onlineide{height="560px" libraries="scratch"}
+ * :::codebude{height="560px"}
  * ...
  * :::
  * </pre>
  *
  * The opening line of the block is the page's own - its height and speed are a
  * matter of taste - and everything between it and the closing {@code :::} is
- * generated: one {@code @file} line per asset of the demo, then one code
+ * generated: one {@code ::file} line per asset of the demo, then one code
  * block per source file of the demo.
  *
  * <p>
- * Each code block inside the directive is one file in the Online IDE's file
- * list, and the files are the demo's own, under their own names: the project
+ * Each code block inside the directive is one file in Codebude's file list, and
+ * the files are the demo's own, under their own names: the project
  * in the browser is the project a reader opens offline. The entry file, the
  * one with the {@code public static void main}, comes first, then the other
- * sources in the order someone reading through the program meets them. The
- * Online IDE has no packages and no imports, so each file loses its package
- * and imports, and the {@code demos/<folder>/} in front of its asset paths
- * goes, because the browser puts the assets next to the program. Nothing else
+ * sources in the order someone reading through the program meets them. Each
+ * file loses its package, and the {@code demos/<folder>/} in front of its asset
+ * paths goes, because a project has its assets next to the program. Nothing else
  * changes. Nothing here parses Java; the demos share one shape, and
  * {@code DocumentationSnippetsTest} compiles what comes out, file by file.
  *
  * <p>
  * The assets are copied to {@code docs/public/examples/<page>}, where the
- * {@code @file} lines point. The {@code generate-demo-assets} execution in the
+ * {@code ::file} lines point. The {@code generate-demo-assets} execution in the
  * pom does only that, on every build. Rewriting the pages is left to
  * {@code ./scripts/update-demo-pages.sh}, which passes {@code --write}: a build
  * should not edit files that are committed, and {@code DemoPagesTest} fails when
@@ -62,7 +63,7 @@ public final class GenerateDemoPages {
   private static final Path PUBLIC = Root.ROOT.resolve("docs/public/examples");
 
   private static final Pattern MARKER =
-      Pattern.compile("<!-- demo: (\\w+) -->\\n(:::onlineide\\b[^\\n]*\\n)(.*?\\n)(:::)(?=\\n|$)",
+      Pattern.compile("<!-- demo: (\\w+) -->\\n(:::codebude\\b[^\\n]*\\n)(.*?\\n)(:::)(?=\\n|$)",
           Pattern.DOTALL);
 
   private static final Pattern TYPE_DECLARATION = Pattern.compile(
@@ -108,7 +109,7 @@ public final class GenerateDemoPages {
     }
   }
 
-  /** The demo folders a page names, each with the Online IDE block it fills. */
+  /** The demo folders a page names, each with the Codebude block it fills. */
   static Map<String, String> demosOn(String text) {
     var demos = new LinkedHashMap<String, String>();
     Matcher marker = MARKER.matcher(text);
@@ -118,7 +119,7 @@ public final class GenerateDemoPages {
     return demos;
   }
 
-  /** The page with every marked Online IDE block filled from its demo. */
+  /** The page with every marked Codebude block filled from its demo. */
   static String render(Path page, String text) throws IOException {
     String name = pageName(page);
     Matcher marker = MARKER.matcher(text);
@@ -139,15 +140,15 @@ public final class GenerateDemoPages {
 
   // ---------------------------------------------------------------- the block
 
-  /** What goes between the opening line of the Online IDE block and its end. */
+  /** What goes between the opening line of the Codebude block and its end. */
   static String block(String demo, String page) throws IOException {
     Path folder = DEMOS.resolve(demo);
     var out = new StringBuilder("\n");
 
     List<String> assets = assets(folder);
     for (String asset : assets) {
-      out.append("@file dest=\"").append(asset).append("\" src=\"/examples/")
-          .append(page).append("/").append(asset).append("\"\n");
+      out.append("::file{path=\"").append(asset).append("\" src=\"/examples/")
+          .append(page).append("/").append(asset).append("\"}\n");
     }
     if (!assets.isEmpty()) {
       out.append("\n");
@@ -163,7 +164,10 @@ public final class GenerateDemoPages {
         .orElseThrow(() -> new IOException(folder + " has no main method"));
 
     for (Source source : inReadingOrder(entry, sources)) {
-      out.append("```java ").append(source.file).append("\n\n");
+      out.append("```java ").append(source.file).append("\n");
+      if (!source.imports.isEmpty()) {
+        out.append(String.join("\n", source.imports)).append("\n\n");
+      }
       out.append(source.types).append("\n");
       out.append("```\n\n");
     }
@@ -250,11 +254,12 @@ public final class GenerateDemoPages {
     }
   }
 
-  /** One demo file without its package and imports, and the classes it declares. */
+  /** One demo file without its package, its imports, and the classes it declares. */
   private static final class Source {
     final String file;
     final List<String> typeNames = new ArrayList<>();
     final List<String> bases = new ArrayList<>();
+    final Set<String> imports = new TreeSet<>();
     String types;
     boolean hasMain;
 
@@ -272,7 +277,11 @@ public final class GenerateDemoPages {
         int before = depth;
         depth += count(line, '{') - count(line, '}');
 
-        if (before == 0 && (line.startsWith("package ") || line.startsWith("import "))) {
+        if (before == 0 && line.startsWith("import ")) {
+          source.imports.add(line);
+          continue;
+        }
+        if (before == 0 && line.startsWith("package ")) {
           continue;
         }
         if (before == 1 && MAIN_METHOD.matcher(line).matches()) {

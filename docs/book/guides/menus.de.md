@@ -1,6 +1,6 @@
 ---
 name: Menüs und Pausemenüs
-translationOf: 2a56725b1b
+translationOf: f28b13e241
 ---
 
 # Menüs und Pausemenüs
@@ -13,9 +13,11 @@ jedes Element tut.
 
 Klicke auf die Bühne. Benutze dann die Maus oder die Pfeiltasten und Enter:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Settings.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.ui.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -87,9 +89,12 @@ Das Spiel steht still und scheint abgedunkelt durch. `close()` auf dem Menü lä
 das Spiel dort weiterlaufen, wo es stand. Klicke auf die Bühne und drücke
 Escape:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Pause.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.actions.*;
+import org.openpatch.scratch.ui.*;
 
 void main() {
   Window window = new Window(480, 360);

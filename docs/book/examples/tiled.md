@@ -12,21 +12,23 @@ This example show the handling of the tiled extension.
 ## Run it here
 
 <!-- demo: tiled -->
-:::onlineide{height="800px" libraries="scratch"}
+:::codebude{height="800px"}
 
-@file dest="Level1.tmx" src="/examples/tiled/Level1.tmx"
-@file dest="Level2.tmx" src="/examples/tiled/Level2.tmx"
-@file dest="assets/Bamboo.png" src="/examples/tiled/assets/Bamboo.png"
-@file dest="assets/Fireball.png" src="/examples/tiled/assets/Fireball.png"
-@file dest="assets/Retro Gaming.ttf" src="/examples/tiled/assets/Retro Gaming.ttf"
-@file dest="assets/ScrollFire.png" src="/examples/tiled/assets/ScrollFire.png"
-@file dest="assets/ScrollWater.png" src="/examples/tiled/assets/ScrollWater.png"
-@file dest="assets/Skeleton.png" src="/examples/tiled/assets/Skeleton.png"
-@file dest="assets/TilesetField.png" src="/examples/tiled/assets/TilesetField.png"
-@file dest="assets/TilesetFloor.png" src="/examples/tiled/assets/TilesetFloor.png"
-@file dest="assets/TilesetWater.png" src="/examples/tiled/assets/TilesetWater.png"
+::file{path="Level1.tmx" src="/examples/tiled/Level1.tmx"}
+::file{path="Level2.tmx" src="/examples/tiled/Level2.tmx"}
+::file{path="assets/Bamboo.png" src="/examples/tiled/assets/Bamboo.png"}
+::file{path="assets/Fireball.png" src="/examples/tiled/assets/Fireball.png"}
+::file{path="assets/Retro Gaming.ttf" src="/examples/tiled/assets/Retro Gaming.ttf"}
+::file{path="assets/ScrollFire.png" src="/examples/tiled/assets/ScrollFire.png"}
+::file{path="assets/ScrollWater.png" src="/examples/tiled/assets/ScrollWater.png"}
+::file{path="assets/Skeleton.png" src="/examples/tiled/assets/Skeleton.png"}
+::file{path="assets/TilesetField.png" src="/examples/tiled/assets/TilesetField.png"}
+::file{path="assets/TilesetFloor.png" src="/examples/tiled/assets/TilesetFloor.png"}
+::file{path="assets/TilesetWater.png" src="/examples/tiled/assets/TilesetWater.png"}
 
 ```java Tiled.java
+import org.openpatch.scratch.Text;
+import org.openpatch.scratch.Window;
 
 public class Tiled extends Window {
 
@@ -59,6 +61,13 @@ public class Tiled extends Window {
 ```
 
 ```java Level.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Layer;
+import org.openpatch.scratch.Sprite;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Window;
+import org.openpatch.scratch.tiled.MapObject;
+import org.openpatch.scratch.tiled.TiledMap;
 
 public class Level extends Stage {
 
@@ -143,6 +152,7 @@ public class Level extends Stage {
 ```
 
 ```java I18n.java
+import java.util.HashMap;
 
 public class I18n {
   private static String[] allowedLocales = { "en", "de" };
@@ -200,6 +210,8 @@ public class I18n {
 ```
 
 ```java GameState.java
+import java.io.IOException;
+import org.openpatch.scratch.save.SaveData;
 
 public class GameState {
   public String[] items = new String[0];
@@ -255,6 +267,8 @@ public class GameState {
 ```
 
 ```java Item.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.tiled.MapObject;
 
 public class Item extends Sprite {
   private String name;
@@ -295,6 +309,7 @@ public class Item extends Sprite {
 ```
 
 ```java UIItem.java
+import org.openpatch.scratch.Layer;
 
 /** An Item pinned to the user interface layer, used for the inventory. */
 public class UIItem extends Item {
@@ -308,6 +323,7 @@ public class UIItem extends Item {
 ```
 
 ```java Player.java
+import org.openpatch.scratch.*;
 
 public class Player extends Sprite {
 
@@ -407,6 +423,7 @@ public class Player extends Sprite {
 ```
 
 ```java Wall.java
+import org.openpatch.scratch.*;
 
 public class Wall extends Sprite {
   // The map puts it where its object is, and makes the object's area its hitbox.
@@ -418,6 +435,7 @@ public class Wall extends Sprite {
 ```
 
 ```java Water.java
+import org.openpatch.scratch.*;
 
 public class Water extends Sprite {
   // The map puts it where its object is, and makes the object's area its hitbox.
@@ -429,6 +447,8 @@ public class Water extends Sprite {
 ```
 
 ```java Warp.java
+import org.openpatch.scratch.*;
+import org.openpatch.scratch.tiled.MapObject;
 
 public class Warp extends Sprite {
   private String toMap;
@@ -463,6 +483,7 @@ public class Warp extends Sprite {
 ```
 
 ```java Enemy.java
+import org.openpatch.scratch.*;
 
 public class Enemy extends Sprite {
 
@@ -480,7 +501,6 @@ public class Enemy extends Sprite {
 ```
 
 ```java Bamboo.java
-
 public class Bamboo extends Enemy {
 
   protected double speed = 2;
@@ -528,6 +548,7 @@ public class Bamboo extends Enemy {
 ```
 
 ```java Fireball.java
+import org.openpatch.scratch.*;
 
 public class Fireball extends Sprite {
   private String dir;
@@ -571,4 +592,4 @@ public class Fireball extends Sprite {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/tiled
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/tiled

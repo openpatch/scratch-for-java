@@ -31,9 +31,10 @@ public void run() {
 Type an answer into the box at the bottom of the stage and press Enter.
 
 <!-- demo: quiz -->
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java Quiz.java
+import org.openpatch.scratch.*;
 
 /**
  * Asks a question and answers back, using ask() and getAnswer().
@@ -122,4 +123,4 @@ public class Quiz extends Stage {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/quiz
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/quiz

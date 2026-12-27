@@ -14,13 +14,15 @@ public class FileSave {
     System.out.println(loadedSettings.name);
   }
 
+  // static, because load makes the object. In a file of its own a class does
+  // not need it.
+  public static class Settings {
+
+    public String name;
+    public int value;
+  }
+
   public static void main(String[] args) {
     new FileSave();
   }
-}
-
-class Settings {
-
-  public String name;
-  public int value;
 }

@@ -14,14 +14,15 @@ The hands show the time of your computer. Hold space and the second hand sweeps
 smoothly instead of ticking.
 
 <!-- demo: clock -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="sprites/clock.png" src="/examples/clock/sprites/clock.png"
-@file dest="sprites/hour.png" src="/examples/clock/sprites/hour.png"
-@file dest="sprites/minute.png" src="/examples/clock/sprites/minute.png"
-@file dest="sprites/second.png" src="/examples/clock/sprites/second.png"
+::file{path="sprites/clock.png" src="/examples/clock/sprites/clock.png"}
+::file{path="sprites/hour.png" src="/examples/clock/sprites/hour.png"}
+::file{path="sprites/minute.png" src="/examples/clock/sprites/minute.png"}
+::file{path="sprites/second.png" src="/examples/clock/sprites/second.png"}
 
 ```java ClockStage.java
+import org.openpatch.scratch.*;
 
 public class ClockStage extends Stage {
 
@@ -53,6 +54,7 @@ public class ClockStage extends Stage {
 ```
 
 ```java ClockSprite.java
+import org.openpatch.scratch.*;
 
 public class ClockSprite extends Sprite {
   public ClockSprite() {
@@ -64,6 +66,9 @@ public class ClockSprite extends Sprite {
 ```
 
 ```java SecondHandSprite.java
+import org.openpatch.scratch.Clock;
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Sprite;
 
 public class SecondHandSprite extends Sprite {
 
@@ -86,6 +91,8 @@ public class SecondHandSprite extends Sprite {
 ```
 
 ```java MinuteHandSprite.java
+import org.openpatch.scratch.Clock;
+import org.openpatch.scratch.Sprite;
 
 public class MinuteHandSprite extends Sprite {
   public MinuteHandSprite() {
@@ -102,6 +109,8 @@ public class MinuteHandSprite extends Sprite {
 ```
 
 ```java HourHandSprite.java
+import org.openpatch.scratch.Clock;
+import org.openpatch.scratch.Sprite;
 
 public class HourHandSprite extends Sprite {
   public HourHandSprite() {
@@ -120,8 +129,8 @@ public class HourHandSprite extends Sprite {
 :::
 
 To run it on your own computer, copy the folder `sprites` of the
-[source code](https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/clock) next to the program.
+[source code](https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/clock) next to the program.
 
 ## Source Code
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/clock
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/clock

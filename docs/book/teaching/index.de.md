@@ -1,6 +1,6 @@
 ---
 name: Unterrichten
-translationOf: 7f9c3a148f
+translationOf: c47078f534
 ---
 
 # Für Lehrkräfte
@@ -22,7 +22,7 @@ Diese Seite hilft dir, eine Unterrichtsreihe damit zu planen.
 | **Studio** | Eine ganze Reihe auf Schulcomputern, offline | [Studio](/install#scratch-for-java-studio) installieren. Java und die Bibliothek sind dabei. |
 | **VS Code** | Kurse, die es schon benutzen, oder ein anderer Java-Editor | Die Bibliothek einbinden, wie unter [Installieren](/install#vs-code) beschrieben. |
 
-Fang im Browser an und nutze den [Studio-Export](/install#vom-browser-zu-studio),
+Fang im Browser an und nutze den [ZIP-Export](/install#vom-browser-zu-studio),
 wenn die Klasse zu Desktop-Projekten wechselt.
 
 :::alert{warn}

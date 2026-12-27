@@ -10,12 +10,11 @@ hide: true
 
 # {{ name }}
 
-{{#if browser.unavailable}}
+{{#if desktopOnly}}
 :::alert{info}
 
-Browser availability: **{{ browser.status }}**.
-
-{{ browser.reason }}
+This works in a project you run on your own computer, but not in the examples
+you can start in the browser.
 
 :::
 {{/if}}
@@ -27,11 +26,10 @@ Browser availability: **{{ browser.status }}**.
 
 {{#each examples}}
 {{#if online}}
-{{#if browserRunnable}}
-:::onlineide{height="460px" libraries="scratch"}
+:::codebude{height="460px"}
 
 {{#each onlineFiles}}
-@file dest="{{{ this }}}" src="/reference/{{{ this }}}"
+::file{path="{{{ this }}}" src="/reference/{{{ this }}}"}
 {{/each}}
 
 ```java Example.java
@@ -39,19 +37,6 @@ Browser availability: **{{ browser.status }}**.
 ```
 
 :::
-{{else}}
-This example requires the desktop runtime in the current browser revision.
-
-```java Example.java
-{{{ online }}}
-```
-{{#each browserFiles}}
-
-```java {{ name }}
-{{{ source }}}
-```
-{{/each}}
-{{/if}}
 {{else}}
 {{#if preview}}
 ![]({{ concat "/reference/" preview }})
@@ -62,9 +47,9 @@ This example requires the desktop runtime in the current browser revision.
 :::tab{title="{{{ src }}}" id="{{{ folder }}}.{{{ src }}}"}
 ```java
 {{#if lines}}
-{{{ rfile (concat "/src/examples/java/reference/" ../folder "/" src) lines "" }}}
+{{{ rfile (concat "/examples/src/main/java/reference/" ../folder "/" src) lines "" }}}
 {{else}}
-{{{ rfile (concat "/src/examples/java/reference/" ../folder "/" src) }}}
+{{{ rfile (concat "/examples/src/main/java/reference/" ../folder "/" src) }}}
 {{/if}}
 ```
 :::
@@ -72,7 +57,7 @@ This example requires the desktop runtime in the current browser revision.
 ::::
 {{/if}}
 
-[View on GitHub](https://github.com/openpatch/scratch-for-java/blob/main/src/examples/java/reference/{{#if folder}}{{ folder }}{{else}}{{#with (lookup files 0)}}{{ src }}{{/with}}{{/if}})
+[View on GitHub](https://github.com/openpatch/scratch-for-java/blob/main/examples/src/main/java/reference/{{#if folder}}{{ folder }}{{else}}{{#with (lookup files 0)}}{{ src }}{{/with}}{{/if}})
 {{/each}}
 {{/if}}
 

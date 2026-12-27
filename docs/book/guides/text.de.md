@@ -1,6 +1,6 @@
 ---
 name: Text
-translationOf: 9a596f8175
+translationOf: 0f47f959ed
 ---
 
 # Text
@@ -25,9 +25,10 @@ funktioniert genauso, mit einer Denkblase.
 Eine Java-Variable hat kein Häkchen wie in Scratch. `showVariable` zeigt sie
 oben links an und hält sie aktuell. Drücke die Leertaste:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Counter.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -59,9 +60,10 @@ gezeichnet wird.“ Deshalb bleibt sie aktuell.
 Ein `Text` wird wie eine Figur platziert. Du bestimmst Größe, Farbe und
 Schriftart:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Title.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

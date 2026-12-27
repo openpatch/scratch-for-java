@@ -1,7 +1,6 @@
 package reference;
 import org.openpatch.scratch.*;
 
-/** @example.online false */
 public class PenSetErasing {
   public PenSetErasing() {
     Window myWindow = new Window(600, 240);
@@ -23,7 +22,6 @@ public class PenSetErasing {
     myPen.down();
     myPen.setPosition(100, 100);
     myPen.up();
-    while (true) {}
   }
 
   public static void main(String[] args) {

@@ -13,9 +13,10 @@ An example which makes use of mouse events and timers.
 Move the mouse across the stage.
 
 <!-- demo: rainbowVine -->
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java RainbowVine.java
+import org.openpatch.scratch.*;
 
 public class RainbowVine extends Stage {
 
@@ -82,4 +83,4 @@ class LeafSprite extends Sprite {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/rainbowVine
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/rainbowVine

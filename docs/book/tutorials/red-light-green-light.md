@@ -166,9 +166,10 @@ second picture without you naming it twice.
 Here is the whole race. Nobody has to touch the keyboard for this one — watch the
 sign, and add a fourth racer to see that the referee really does not care:
 
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java RaceStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(600, 340);

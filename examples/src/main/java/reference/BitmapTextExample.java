@@ -3,13 +3,12 @@ package reference;
 import org.openpatch.scratch.*;
 import org.openpatch.scratch.drawing.BitmapText;
 
-/** @example.online false */
 public class BitmapTextExample {
   public BitmapTextExample() {
     Window window = new Window(400, 240);
     Stage stage = new Stage();
     stage.setColor(30, 40, 60);
-    BitmapText score = new BitmapText("src/examples/java/reference/assets/bitmap-font/%03d.png");
+    BitmapText score = new BitmapText("assets/bitmap-font/%03d.png");
     score.showText("0123456789");
     score.setAlign(TextAlign.CENTER);
     score.setLetterSpacing(1);

@@ -1,6 +1,6 @@
 ---
 name: Lauf los
-translationOf: f9b9427e9c
+translationOf: ef4a527248
 ---
 
 # Lauf los
@@ -153,12 +153,13 @@ public class WalkStage extends Stage {
 }
 ```
 
-Hier läuft es. Drücke **▶** und benutze dann die Pfeiltasten. Der Code lässt
+Hier läuft es. Drücke **Starten** und benutze dann die Pfeiltasten. Der Code lässt
 sich ändern: Ändere `3` in `8` und starte noch einmal.
 
-:::onlineide{height="520px" libraries="scratch"}
+:::codebude{height="520px"}
 
 ```java WalkStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(500, 260);

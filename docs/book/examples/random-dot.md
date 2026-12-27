@@ -14,9 +14,12 @@ A dot every tenth of a second, in the next colour along, wherever the sprite
 happened to land.
 
 <!-- demo: randomDot -->
-:::onlineide{height="640px" libraries="scratch"}
+:::codebude{height="640px"}
 
 ```java RandomDot.java
+import org.openpatch.scratch.Sprite;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Window;
 
 public class RandomDot extends Stage {
 
@@ -54,4 +57,4 @@ class RandomDotSprite extends Sprite {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/randomDot
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/randomDot

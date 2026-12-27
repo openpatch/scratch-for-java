@@ -8,7 +8,11 @@ import org.openpatch.scratch.Stage;
 import org.openpatch.scratch.extension.Extension;
 import org.openpatch.scratch.extension.ExtensionContext;
 
-/** Registers the tiled extension; found through ServiceLoader, learners never see it. */
+/**
+ * Registers the tiled extension; found through ServiceLoader, learners never see it.
+ *
+ * @ignore-in-docs
+ */
 public final class TiledExtension implements Extension {
 
   @Override

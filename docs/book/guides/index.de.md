@@ -1,6 +1,6 @@
 ---
 name: Anleitungen
-translationOf: 4b91c6f97d
+translationOf: 5a66a6bd95
 navigation: page
 ---
 
@@ -48,7 +48,7 @@ du kennen: eine Bühne, eine Figur und `run()`.
 | [Karten mit Tiled](/guides/tiled) | Level aus einem Karteneditor |
 
 :::alert{info}
-**So benutzt du die Kästen:** Drücke **▶**, um ein Programm zu starten. Klicke
+**So benutzt du die Kästen:** Drücke **Starten**, um ein Programm zu starten. Klicke
 auf die Bühne, bevor du Tasten drückst, damit sie die Tasten bekommt. Ändere den
-Code und drücke noch einmal **▶**. Deine Änderungen bleiben in diesem Browser.
+Code und drücke noch einmal **Starten**. Deine Änderungen bleiben in diesem Browser.
 :::

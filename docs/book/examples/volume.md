@@ -26,9 +26,10 @@ Click the stage so it takes the keyboard, then press space for the sound and
 the up and down arrows to change how loud it is.
 
 <!-- demo: volume -->
-:::onlineide{height="480px" libraries="scratch"}
+:::codebude{height="480px"}
 
 ```java Volume.java
+import org.openpatch.scratch.*;
 
 /**
  * Turning sounds up and down with setVolume() and changeVolume().
@@ -97,4 +98,4 @@ public class Volume extends Stage {
 
 ## Source Code:
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/volume
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/volume

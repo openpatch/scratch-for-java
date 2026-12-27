@@ -3,10 +3,11 @@ import org.openpatch.scratch.*;
 
 public class SpriteBroadcast {
   public SpriteBroadcast() {
+    Window myWindow = new Window(600, 240);
     Stage myStage = new ReceiveStage();
+    myWindow.setStage(myStage);
     myStage.add(new BroadcastSprite());
     myStage.add(new ReceiveSprite());
-    while (true) {}
   }
 
   public static void main(String[] args) {

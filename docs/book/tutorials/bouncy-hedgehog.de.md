@@ -1,6 +1,6 @@
 ---
 name: Hüpfender Igel
-translationOf: 87579e6bf4
+translationOf: 76a1d4b9ae
 ---
 
 # Hüpfender Igel
@@ -208,9 +208,10 @@ es dann und prüfe.
 
 Hier läuft es. Klicke auf die Bühne und benutze die Pfeiltasten.
 
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java BouncyHedgehogStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(480, 360);
@@ -271,9 +272,11 @@ class HedgehogSprite extends Sprite {
 Bisher war jedes Bild eingebaut. Deine eigenen gehen genauso: eine Zeichnung von
 dir, ein Foto oder ein Bild aus dem Internet, das du benutzen darfst.
 
-Dafür brauchst du Studio oder VS Code, weil der Editor im Browser keine Dateien
-von deinem Computer laden kann. Lade das Projekt mit einem Igel, einem
-Trampolin und einem Spielplatz als Bilddateien herunter:
+Im Browser drückst du neben den Dateinamen auf **Dateien hochladen**, um ein Bild
+hinzuzufügen. Lade für diesen Schritt das Projekt mit einem
+Igel, einem Trampolin und einem Spielplatz als Bilddateien herunter. Du kannst es in
+Studio, in VS Code oder mit **Projekt öffnen (ZIP)** unter dem Code im Browser
+öffnen:
 
 ::archive[Projekt: Hüpfender Igel]{name="bouncy-hedgehog"}
 

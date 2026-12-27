@@ -14,11 +14,15 @@ The cat walks and bounces off the edges. Press space and it leaves a stamp of
 itself behind.
 
 <!-- demo: cat -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="sprites/cat.png" src="/examples/cat/sprites/cat.png"
+::file{path="sprites/cat.png" src="/examples/cat/sprites/cat.png"}
 
 ```java CatSketch.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Sprite;
+import org.openpatch.scratch.Stage;
+import org.openpatch.scratch.Window;
 
 public class CatSketch extends Stage {
 
@@ -66,5 +70,5 @@ a folder `sprites` next to the program.
 
 ## Source Code
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/cat
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/cat
 - Scratch: https://scratch.mit.edu/projects/339257357/

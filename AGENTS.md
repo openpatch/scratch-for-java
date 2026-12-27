@@ -72,9 +72,10 @@ and the tests that compile them skip on anything older. CI runs 25.
   ```java block on the hand-written pages under `docs/book` — **if you change a public API, this
   tells you which tutorial you just broke**; `DemoPagesTest` checks that `docs/book/examples/*.md`
   match the demos they are generated from (a page opts in with `<!-- demo: <folder> -->` above its
-  `:::onlineide` block). **After changing a demo, run `./scripts/update-demo-pages.sh`** and commit
+  `:::codebude` block). **After changing a demo, run `./scripts/update-demo-pages.sh`** and commit
   the pages it touches (it also copies the demos' assets to `docs/public/examples`, ignored).
-  `OnlineExampleTest` compiles the interactive examples.
+  `OnlineExampleTest` compiles the reference pages' interactive examples as the page shows them and
+  starts them headless.
 
 ## Source layout
 
@@ -175,9 +176,8 @@ Releases are changeset-driven (see `.changeset/README.md`):
    would put a release note in front of readers about something they cannot see from the library.
 2. Merging to `main` triggers `.github/workflows/version.yml`, which bumps the version of every module
    (`mvn versions:set`, all poms in lockstep) and opens a version-bump PR (updates `CHANGELOG.md` too).
-   It also runs `scripts/sync-online-ide.sh` against online-ide main and opens a sync PR there (or
-   attaches a patch); that one is merged and released first (`RELEASING.md`). New API needs its
-   browser runtime in online-ide main before this, or it is released as awaiting browser support.
+   Codebude, the IDE in the browser that the documentation uses, is built from this library's
+   sources: release it with the new library first (`RELEASING.md`).
 3. Merging that PR triggers `.github/workflows/release.yml`, which publishes to Maven Central and
    creates a GitHub release with the fat jars (`-all`, `-nrw-all`) and Javadocs.
 

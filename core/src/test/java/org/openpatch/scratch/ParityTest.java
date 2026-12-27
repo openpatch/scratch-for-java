@@ -14,14 +14,13 @@ import org.junit.jupiter.api.Test;
 import org.openpatch.scratch.internal.Game;
 
 /**
- * Every value that has to read the same on the desktop and in the browser (6.x
- * {@code parity/ParityProbe}, now headless).
+ * Values learners read, which must not change by accident (6.x {@code parity/ParityProbe}, now
+ * headless).
  *
- * <p>The two implementations have drifted apart more than once, always in a way no signature could
- * catch: a transparency counting the other way round, a getWidth() measuring the rotated bounding
- * box, a hitbox in screen pixels. The values are recorded in
- * {@code src/test/resources/parity/expected.txt}; the online IDE runs the same probe against the
- * same file. Nothing here may depend on timing or randomness.
+ * <p>They have changed more than once in a way no signature could catch: a transparency counting
+ * the other way round, a getWidth() measuring the rotated bounding box, a hitbox in screen pixels.
+ * The values are recorded in {@code src/test/resources/parity/expected.txt}. Nothing here may
+ * depend on timing or randomness.
  *
  * <p>Re-record after a deliberate change: {@code mvn test -pl core -Dtest=ParityTest
  * -Dparity.record=true}, then read the diff of the file.

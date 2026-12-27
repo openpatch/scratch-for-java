@@ -15,13 +15,14 @@ stage, then press space for a new colour and H to show or hide the pens. The
 browser only plays the music after that first click.
 
 <!-- demo: pipes -->
-:::onlineide{height="560px" libraries="scratch" speed="-1"}
+:::codebude{height="560px"}
 
-@file dest="backdrops/chalk_board.jpg" src="/examples/pipes/backdrops/chalk_board.jpg"
-@file dest="sounds/bensound-enigmatic.ogg" src="/examples/pipes/sounds/bensound-enigmatic.ogg"
-@file dest="sprites/pen.png" src="/examples/pipes/sprites/pen.png"
+::file{path="backdrops/chalk_board.jpg" src="/examples/pipes/backdrops/chalk_board.jpg"}
+::file{path="sounds/bensound-enigmatic.ogg" src="/examples/pipes/sounds/bensound-enigmatic.ogg"}
+::file{path="sprites/pen.png" src="/examples/pipes/sprites/pen.png"}
 
 ```java Pipes.java
+import org.openpatch.scratch.*;
 
 public class Pipes extends Stage {
 
@@ -66,6 +67,9 @@ public class Pipes extends Stage {
 ```
 
 ```java PenSprite.java
+import org.openpatch.scratch.KeyCode;
+import org.openpatch.scratch.Random;
+import org.openpatch.scratch.Sprite;
 
 public class PenSprite extends Sprite {
 
@@ -138,4 +142,4 @@ folder `sounds` next to the program.
 
 ## Source Code
 
-- Java: https://github.com/openpatch/scratch-for-java/tree/main/src/examples/java/demos/pipes
+- Java: https://github.com/openpatch/scratch-for-java/tree/main/examples/src/main/java/demos/pipes

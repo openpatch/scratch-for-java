@@ -32,14 +32,14 @@ classes, and under Expert for Expert classes. All methods remain searchable.
 
 ## Library
 
-Browser versions, API availability and synchronization commands are documented in
-[compatibility/README.md](compatibility/README.md). The generated contract is
-[compatibility/contract.json](compatibility/contract.json).
+[Codebude](https://codebude.openpatch.org/), the IDE in the browser, is built from
+the sources in this repository, and the documentation's interactive examples run
+in it. What does not work there is tagged `@desktop-only` in the Javadoc.
 
 Game progress can be stored with
 [`SaveData<T>`](extensions/save/src/main/java/org/openpatch/scratch/save/SaveData.java).
-It saves public data fields as JSON in a stable user-data folder; the online IDE
-uses IndexedDB through the same Java API. Storage and decoding failures raise
+It saves public data fields as JSON in a stable user-data folder, in Codebude in
+the browser's storage. Storage and decoding failures raise
 `IOException`, and missing slots use caller-supplied defaults without writing.
 The [Coin Quest demo](examples/src/main/java/demos/saveSlots/README.md) uses built-in
 assets and three save slots. Run `demos.saveSlots.SaveSlotGame`, or use its
@@ -156,8 +156,8 @@ The Scratch for Java library is profiled using [Java Profiler](https://www.ej-te
 
 Javadoc generates the API catalog; atlas and example sources generate the asset
 and project catalogs. Run `scripts/release-catalogs.py` after documentation
-metadata generation. `--check`, `--studio` and `--online-ide` verify consumer
-snapshots without requiring a particular checkout layout. `--archive` creates
+metadata generation. `--check` and `--studio` verify the snapshots
+without requiring a particular checkout layout. `--archive` creates
 an offline artifact used by Studio's template synchronizer.
 
 Build the tutorial/Spielwerkstatt pack with:
@@ -167,6 +167,4 @@ python3 scripts/build-course-pack.py --curriculum /path/to/hyperbook-informatik 
   --output target/scratch-to-java-course.zip
 ```
 
-See `compatibility/portable-project.md`, `compatibility/behavioral-checks.md`
-and `course/` for transfer/test formats, teacher notes and the pending pilot form.
-The canonical behavioral check runs unchanged in desktop JUnit and Chromium.
+See `course/` for transfer/test formats, teacher notes and the pending pilot form.

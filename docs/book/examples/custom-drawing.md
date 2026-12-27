@@ -56,7 +56,8 @@ The map's top-left is (0,0), with positive x right and negative y down, matching
 stamping. Use `new TiledMap(path)` to read data without opening a window.
 
 These APIs are available in the desktop library and the browser. In the browser,
-put image glyphs and TMX/TSX maps into the workspace as assets or load them by URL.
+add image glyphs and TMX/TSX maps to the project as files.
 `map.spawn("Objects", Player.class, Wall.class)` also works in the browser: it
 makes the given sprite classes where an object's type names them, with
-constructors taking `MapObject`, `(double x, double y)`, or no arguments. Construction finishes before the sprite is added to the stage.
+constructors taking `MapObject`, `(double x, double y)`, or no arguments. In a file
+with `void main()` these classes must be `static`. Construction finishes before the sprite is added to the stage.

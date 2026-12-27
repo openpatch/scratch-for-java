@@ -1,6 +1,6 @@
 ---
 name: Bewegung
-translationOf: d4d68075d8
+translationOf: 6be6c04854
 ---
 
 # Bewegung
@@ -15,9 +15,10 @@ immer derselbe: Speichere die Geschwindigkeit in einem :t[Attribut]{#field} und
 Die Pfeiltasten ändern die **Geschwindigkeit** des Raumschiffs, nicht seine
 Position. Lässt du los, wird es langsam und bleibt stehen:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Slide.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -61,9 +62,10 @@ Schwerkraft ist eine Geschwindigkeit nach unten, die in jedem Bild ein wenig
 wächst. Ein Sprung setzt einmal eine Geschwindigkeit nach oben. Nimm die
 Pfeiltasten:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Jump.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -145,9 +147,10 @@ Läuft er über die Kante, fällt er von der Bühne und beginnt oben von vorn.
 Mit einer Geschwindigkeit für x und einer für y fliegt eine Figur in jede
 Richtung. Zum Abprallen drehst du eine Geschwindigkeit um: `ySpeed = -ySpeed`.
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Bounce.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -197,9 +200,10 @@ Zahl zur anderen liegt. Machst du das in jedem Bild, gleitet eine Figur zu ihrem
 Ziel: schnell, wenn es weit weg ist, langsam, wenn es nah ist. Bewege die Maus
 über die Bühne:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Follow.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

@@ -1,6 +1,6 @@
 ---
 name: Zeit und Ereignisse
-translationOf: c15b038efc
+translationOf: 7fd63388bb
 ---
 
 # Zeit und Ereignisse
@@ -29,9 +29,10 @@ Eine Figur kann nicht warten, weil `run()` in jedem Bild enden muss. Frag
 stattdessen einen Timer, ob genug Zeit vergangen ist. Jede Figur und jede Bühne
 hat einen:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Blink.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -76,9 +77,10 @@ Sie stehen also still, solange das Spiel pausiert ist.
 kehren sofort zurück. Die nächste Zeile wartet nicht. Wenn Dinge nacheinander
 passieren sollen, merk dir in einer Variablen, bei welchem Schritt du bist:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Steps.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -134,9 +136,10 @@ Zeile darüber: Dann sagt Java dir, wenn der Name falsch ist.
 `broadcast("start")` schickt eine Nachricht an die Bühne und an jede Figur
 darauf. Ihr `whenIReceive` läuft sofort:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Party.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);
@@ -187,9 +190,10 @@ Figur, die sie in einer Variablen hat.
 `ask` zeigt ein Feld zum Eintippen. `isAsking()` ist wahr, bis der Spieler Enter
 drückt. Dann steht der Text in `getAnswer()`:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Hello.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window window = new Window(480, 360);

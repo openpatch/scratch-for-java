@@ -1,6 +1,6 @@
 ---
 name: Ochs am Berg
-translationOf: d6f91e5f1b
+translationOf: b764b6eed7
 ---
 
 # Ochs am Berg
@@ -168,9 +168,10 @@ Hier ist das ganze Rennen. Diesmal musst du keine Taste drücken: Achte auf das
 Schild und füge einen vierten Läufer hinzu, um zu sehen, dass es dem
 Schiedsrichter wirklich egal ist:
 
-:::onlineide{height="560px" libraries="scratch"}
+:::codebude{height="560px"}
 
 ```java RaceStage.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window myWindow = new Window(600, 340);

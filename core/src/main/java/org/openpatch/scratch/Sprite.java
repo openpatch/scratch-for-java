@@ -103,6 +103,7 @@ public class Sprite implements Cloneable {
    * @param <T> the state
    * @return the sprite's one instance
    * @level expert
+   * @desktop-only
    */
   public <T> T extension(Class<T> type, java.util.function.Supplier<T> factory) {
     return this.attachments.get(type, factory);

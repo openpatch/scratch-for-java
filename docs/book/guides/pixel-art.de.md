@@ -1,6 +1,6 @@
 ---
 name: Pixel-Art und Vollbild
-translationOf: 45ba67d681
+translationOf: bf4c4c4013
 ---
 
 # Pixel-Art und Vollbild
@@ -22,9 +22,10 @@ Kleine Pixelbilder sehen verschwommen aus, wenn sie weich hochskaliert werden.
 Der Pixel-Art-Modus hält jedes Pixel als scharfes Quadrat. Rufe ihn **vor**
 `new Window` auf:
 
-:::onlineide{height="440px" libraries="scratch"}
+:::codebude{height="440px"}
 
 ```java Pixels.java
+import org.openpatch.scratch.*;
 
 void main() {
   Window.useSmoothPixelArt();

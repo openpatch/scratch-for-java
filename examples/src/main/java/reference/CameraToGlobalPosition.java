@@ -11,8 +11,8 @@ public class CameraToGlobalPosition {
     myWindow.setStage(myStage);
     for (int i = 0; i < 12; i++) {
       Sprite coin = new Sprite("coin", "coinGold");
-      coin.goToRandomPosition();
       myStage.add(coin);
+      coin.goToRandomPosition();
     }
     Camera myCamera = myStage.getCamera();
 
