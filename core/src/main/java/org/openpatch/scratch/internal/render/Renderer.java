@@ -972,6 +972,11 @@ public final class Renderer {
           continue;
         }
         if (slot.page() != page) {
+          // glyph() uploads a new glyph on the last page and leaves that page bound: draw the
+          // pending quads with the page they belong to, not with whatever the upload left bound.
+          if (page >= 0) {
+            glBindTexture(GL_TEXTURE_2D, this.glyphs.page(page));
+          }
           this.batch.flush();
           page = slot.page();
           glBindTexture(GL_TEXTURE_2D, this.glyphs.page(page));
