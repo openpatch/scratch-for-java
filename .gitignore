@@ -1,3 +1,4 @@
+.project
 .claude
 .classpath
 !examples/**/.vscode
